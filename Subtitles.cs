@@ -244,14 +244,9 @@ namespace FastViewer
             if (s == null || !s.IsVideo || s.Failed) return;
             bool wasPlaying = playing;
             if (playing) TogglePlay();
-            var dlg = new Microsoft.Win32.OpenFileDialog
-            {
-                Title = "Choose subtitles for " + Path.GetFileName(s.File),
-                InitialDirectory = Path.GetDirectoryName(s.File),
-                Filter = "Subtitles (*.srt, *.vtt)|*.srt;*.vtt|All files|*.*"
-            };
-            bool picked = dlg.ShowDialog(this) == true;
-            if (picked) UseSubtitleFile(s.File, dlg.FileName);
+            // (1.32.0: opens in the video's folder every time, FileDialogs.cs)
+            string chosen = FileDialogs.Open(this, "Choose subtitles for " + Path.GetFileName(s.File), Path.GetDirectoryName(s.File), "Subtitles (*.srt, *.vtt)|*.srt;*.vtt|All files|*.*");
+            if (chosen != null) UseSubtitleFile(s.File, chosen);
             if (wasPlaying && !playing && shown == s) TogglePlay();
         }
 

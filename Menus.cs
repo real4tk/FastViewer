@@ -270,6 +270,105 @@ namespace FastViewer
             ShowMenu("VideoMoreBtn", PlacementMode.Top, items.ToArray());
         }
 
+        // ---------------------------------------------------------------- right-click on the photo or video (1.32.0)
+        // A menu at the mouse with what the "..." menus hold, in the order and with the items picked in Settings > Buttons.
+        // A photo: the top menu. A video or song: the video menu first (what's wanted most while watching), then the top
+        // menu's File and View parts as smaller menus beside it, so the menu never gets taller than the screen.
+        // Only a plain right-click opens it: never while the left button is down (a hold for 2x, panning a zoomed picture,
+        // moving the mini player), while trimming or cropping (their own bars), in the grid or Settings.
+
+        bool stageRightDown;        // the right button went down on the photo/video (a press that started elsewhere opens nothing)
+        internal string lastStageMenu; // tests: what the last right-click menu held ("" = it didn't open)
+
+        void OnStageRightDown(object sender, MouseButtonEventArgs e)
+        {
+            stageRightDown = StageMenuAllowed();
+        }
+
+        void OnStageRightUp(object sender, MouseButtonEventArgs e)
+        {
+            bool pressedHere = stageRightDown;
+            stageRightDown = false;
+            if (!pressedHere || !StageMenuAllowed()) { lastStageMenu = ""; return; }
+            e.Handled = true;
+            ShowStageMenu();
+        }
+
+        bool StageMenuAllowed()
+        {
+            if (CurrentFile == null || shown == null || trimming || cropping || settingsOpen || gridOpen || DialogOpen) return false;
+            // Anything the left button is busy with comes first: a hold for 2x, a press that may become one, panning, the mini player's move.
+            bool leftDown = holdTestPressed || (huntTest ? false : Mouse.LeftButton == MouseButtonState.Pressed);
+            return !leftDown && !holding && !holdPending && !panning && !miniPressed;
+        }
+
+        void ShowStageMenu()
+        {
+            var s = shown;
+            bool media = s != null && s.IsVideo && !s.Failed;
+            var items = new List<Control>();
+            if (!media)
+            {
+                items.AddRange(ChosenItems(false, TopMenuItem));
+                items.AddRange(HiddenButtonItems(false));
+            }
+            else
+            {
+                items.AddRange(ChosenItems(true, VideoMenuItem));
+                items.AddRange(HiddenButtonItems(true));
+                // Crop sits in both menus: once is enough.
+                bool cropShown = !videoMenuHidden.Contains("crop") && !s.IsAudio;
+                var sides = new List<Control>();
+                for (int g = 0; g < TopGroups.Length; g++)
+                {
+                    int group = g;
+                    var part = new List<Control>();
+                    foreach (var id in topMenuOrder)
+                    {
+                        if (topMenuHidden.Contains(id) || (id == "crop" && cropShown)) continue;
+                        var c = TopChoices.First(x => x.Id == id);
+                        if (c.Group == group) part.AddRange(TopMenuItem(id).Where(x => x != null));
+                    }
+                    if (group == 1) part.AddRange(HiddenButtonItems(false)); // (Open, Fit, Full screen... when their buttons are off)
+                    while (part.Count > 0 && part[0] is Separator) part.RemoveAt(0);
+                    if (part.Count > 0) sides.Add(WithSub(SubItem(TopGroups[group], group == 0 ? "\uE8B7" : "\uE8B9", delegate { }), part));
+                }
+                if (sides.Count > 0)
+                {
+                    if (items.Count > 0) items.Add(new Separator());
+                    items.AddRange(sides);
+                }
+            }
+            if (items.Count > 0) items.Add(new Separator());
+            items.Add(Item("Settings", "", OpenSettings, KeyOf("settings")));
+            while (items.Count > 0 && items[0] is Separator) items.RemoveAt(0);
+
+            var menu = new ContextMenu { PlacementTarget = stage, Placement = PlacementMode.MousePoint };
+            foreach (var i in items) menu.Items.Add(i);
+            lastStageMenu = DescribeMenu(menu.Items.OfType<Control>());
+            if (huntMenuHook != null || (testRun && !testInFront)) { if (huntMenuHook != null) huntMenuHook(menu, null); return; } // tests: never a real menu on the screen (only a visible --front run shows it)
+            openMenus++; // (the controls don't fade under it)
+            menu.Closed += delegate { openMenus--; };
+            menu.IsOpen = true;
+        }
+
+        // Tests: a menu as text, "Item | Item | -- | Side > [A | B]".
+        static string DescribeMenu(IEnumerable<Control> items)
+        {
+            var parts = new List<string>();
+            foreach (var c in items)
+            {
+                if (c is Separator) { parts.Add("--"); continue; }
+                var mi = c as MenuItem;
+                if (mi == null) continue;
+                string head = mi.Header as string;
+                if (head == null) head = FindAll<TextBlock>(mi).Select(t => t.Text).FirstOrDefault() ?? "(row)";
+                if (mi.Items.Count > 0) head += " > [" + DescribeMenu(mi.Items.OfType<Control>()) + "]";
+                parts.Add(head);
+            }
+            return string.Join(" | ", parts);
+        }
+
         // ---------------------------------------------------------------- Settings > Buttons > "..." menus
 
         StackPanel menuRows;

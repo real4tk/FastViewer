@@ -291,21 +291,15 @@ namespace FastViewer
 
         string AskSaveVideo(string source, string suffix)
         {
-            var dlg = new Microsoft.Win32.SaveFileDialog
-            {
-                Title = "Save video",
-                FileName = Path.GetFileNameWithoutExtension(source) + suffix + ".mp4",
-                InitialDirectory = Path.GetDirectoryName(source),
-                DefaultExt = ".mp4",
-                Filter = "MP4 video|*.mp4"
-            };
-            if (dlg.ShowDialog(this) != true) return null;
-            if (string.Equals(Path.GetFullPath(dlg.FileName), Path.GetFullPath(source), StringComparison.OrdinalIgnoreCase))
+            // Save clip, compatible copy, copy with captions: next to the video every time (1.32.0, FileDialogs.cs).
+            string target = FileDialogs.Save(this, "Save video", Path.GetDirectoryName(source), Path.GetFileNameWithoutExtension(source) + suffix + ".mp4", ".mp4", "MP4 video|*.mp4");
+            if (target == null) return null;
+            if (string.Equals(Path.GetFullPath(target), Path.GetFullPath(source), StringComparison.OrdinalIgnoreCase))
             {
                 ShowToast("Pick a different name: the original can't be replaced while converting.", null, null, 5, null);
                 return null;
             }
-            return dlg.FileName;
+            return target;
         }
 
         bool closeWhenSaved;

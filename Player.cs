@@ -1269,6 +1269,10 @@ namespace FastViewer
                     int skipped = 0; double firstSkipped = 0;
                     var f = r.Opened ? r.Take(target + 0.0005, out skipped, out firstSkipped) : null;
                     // (After a jump or a start: the decoder's first picture may be a frame or two past the place asked for.)
+                    // 1.32.0: a small jump while paused whose time still falls in the picture that is up: that picture is the
+                    // right one, keep it. (Before, a new one was taken anyway: the next frame, so dragging a trim handle or
+                    // the time bar in small steps ran up to 0.1 s ahead of the place, and a handle showed a later frame.)
+                    if (f == null && needFrame && !hold && !play && hasPicture && !double.IsNaN(shownClock) && shownClock <= target + 0.0005 && target < shownClock + r.FrameSeconds - 0.0002) needFrame = false;
                     if (f == null && r.Opened && (needFrame || hold)) f = r.TakeFirst(target + Math.Max(0.1, 4 * r.FrameSeconds) * Math.Max(1, pace));
                     if (f != null)
                     {

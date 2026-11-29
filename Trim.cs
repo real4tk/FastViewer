@@ -21,7 +21,7 @@ namespace FastViewer
     {
         const double TrimHandle = 14;      // handle width; the filmstrip runs between the two handles' outer edges
         const double TrimMinSeconds = 0.2; // the shortest clip
-        const string TrimHintText = "Drag the handles to choose the part to keep";
+        const string TrimHintText = "Drag a handle to choose the part. Hold it still to zoom in";
         char trimDrag;          // what the mouse is dragging: 'A' (start), 'B' (end), 'P' (the playhead) or nothing
         char trimActive = 'A';  // the handle the arrow keys move
         double trimGrab;        // where on the handle the mouse took hold
@@ -41,16 +41,24 @@ namespace FastViewer
             bar.MouseRightButtonUp += delegate(object o, MouseButtonEventArgs e) { e.Handled = true; };
             var track = F<FrameworkElement>("TrimTrack");
             track.MouseLeftButtonDown += TrimMouseDown;
-            track.MouseMove += delegate(object o, MouseEventArgs e) { if (trimDrag != '\0' && track.IsMouseCaptured) TrimDragTo(e.GetPosition(track).X); };
+            track.MouseMove += delegate(object o, MouseEventArgs e)
+            {
+                if (trimDrag == '\0' || !track.IsMouseCaptured) return;
+                double x = e.GetPosition(track).X;
+                if (trimDrag != 'P') TrimZoomMoved(x); // (1.32.0, TrimZoom.cs: how fast the mouse goes decides the zoom)
+                TrimDragTo(x);
+            };
             track.MouseLeftButtonUp += delegate
             {
                 if (trimDrag == '\0') return;
+                char was = trimDrag;
                 trimDrag = '\0';
                 track.ReleaseMouseCapture();
                 TrimSeek(trimHeadAt, true); // the exact frame where the mouse let go
                 PlaceTrim();
+                TrimZoomEnd(was); // back to the whole video
             };
-            track.LostMouseCapture += delegate { trimDrag = '\0'; };
+            track.LostMouseCapture += delegate { char was = trimDrag; trimDrag = '\0'; if (was == 'A' || was == 'B') TrimZoomEnd(was); };
             track.SizeChanged += delegate { PlaceTrim(); };
             foreach (var name in new[] { "TrimHandleA", "TrimHandleB" })
             {
@@ -70,22 +78,30 @@ namespace FastViewer
 
         double TrimShortest { get { return Math.Min(TrimLength, Math.Max(TrimMinSeconds, shown != null ? shown.FrameSeconds : 0)); } }
 
+        // Where a moment sits on the bar, and back. Since 1.32.0 the bar may show only part of the video (zoomed in
+        // while a handle is held, TrimZoom.cs).
         double TrimX(double seconds)
         {
             double usable = F<FrameworkElement>("TrimTrack").ActualWidth - 2 * TrimHandle;
-            return TrimHandle + usable * seconds / Math.Max(0.001, TrimLength);
+            return TrimHandle + usable * (seconds - TrimViewStart) / TrimViewSpan;
         }
 
         double TrimTime(double x)
         {
             double usable = Math.Max(1, F<FrameworkElement>("TrimTrack").ActualWidth - 2 * TrimHandle);
-            return Math.Max(0, Math.Min(TrimLength, (x - TrimHandle) / usable * TrimLength));
+            return Math.Max(0, Math.Min(TrimLength, TrimViewStart + (x - TrimHandle) / usable * TrimViewSpan));
         }
 
         // 1:05.3 (a tenth of a second is about three frames: precise enough to see where a handle is)
         static string FmtExact(TimeSpan t)
         {
             return t.TotalHours >= 1 ? t.ToString(@"h\:mm\:ss\.f") : t.ToString(@"m\:ss\.f");
+        }
+
+        // Zoomed in: 1:05.32 (hundredths, as fine as the frames you're picking).
+        static string FmtFine(TimeSpan t)
+        {
+            return t.TotalHours >= 1 ? t.ToString(@"h\:mm\:ss\.ff") : t.ToString(@"m\:ss\.ff");
         }
 
         static string LengthText(TimeSpan t)
@@ -102,6 +118,7 @@ namespace FastViewer
             trimming = true;
             trimActive = 'A';
             trimDrag = '\0';
+            ResetTrimZoom();
             HideToast(null);
             loopA = TimeSpan.Zero;
             loopB = s.Video.NaturalDuration.TimeSpan;
@@ -124,6 +141,7 @@ namespace FastViewer
             if (!trimming) return;
             trimming = false;
             trimDrag = '\0';
+            ResetTrimZoom();
             if (filmCancel != null) filmCancel.Cancelled = true;
             if (filmFrames != null && filmFrames.Any(f => f == null)) filmKey = null; // not finished: start over next time
             Motion.Hide(F<FrameworkElement>("TrimBar"), 0, 8, 1, 150);
@@ -166,15 +184,19 @@ namespace FastViewer
             var handleB = F<FrameworkElement>("TrimHandleB");
             Canvas.SetLeft(handleA, a - TrimHandle);
             Canvas.SetLeft(handleB, b);
+            // Zoomed in (TrimZoom.cs), a handle can be off the shown part: it is hidden, the dimmed parts stop at the ends.
+            handleA.Visibility = a < TrimHandle - 0.5 || a > width - TrimHandle + 0.5 ? Visibility.Hidden : Visibility.Visible;
+            handleB.Visibility = b < TrimHandle - 0.5 || b > width - TrimHandle + 0.5 ? Visibility.Hidden : Visibility.Visible;
+            double ca = Math.Max(TrimHandle, Math.Min(width - TrimHandle, a)), cb = Math.Max(TrimHandle, Math.Min(width - TrimHandle, b));
             var sel = F<FrameworkElement>("TrimSel");
-            Canvas.SetLeft(sel, a);
-            sel.Width = Math.Max(0, b - a);
+            Canvas.SetLeft(sel, ca);
+            sel.Width = Math.Max(0, cb - ca);
             var dimLeft = F<FrameworkElement>("TrimDimLeft");
             Canvas.SetLeft(dimLeft, TrimHandle);
-            dimLeft.Width = Math.Max(0, a - TrimHandle);
+            dimLeft.Width = Math.Max(0, ca - TrimHandle);
             var dimRight = F<FrameworkElement>("TrimDimRight");
-            Canvas.SetLeft(dimRight, b);
-            dimRight.Width = Math.Max(0, width - TrimHandle - b);
+            Canvas.SetLeft(dimRight, cb);
+            dimRight.Width = Math.Max(0, width - TrimHandle - cb);
             // The handle the arrow keys move has the longer grip.
             ((FrameworkElement)((Border)handleA).Child).Height = trimActive == 'A' ? 26 : 16;
             ((FrameworkElement)((Border)handleB).Child).Height = trimActive == 'B' ? 26 : 16;
@@ -183,13 +205,14 @@ namespace FastViewer
             // Times under the handles; they make room for each other when the handles are close.
             var from = F<TextBlock>("TrimFromText");
             var to = F<TextBlock>("TrimToText");
-            from.Text = FmtExact(loopA.Value);
-            to.Text = FmtExact(loopB.Value);
+            bool fine = TrimZoomed;
+            from.Text = fine ? FmtFine(loopA.Value) : FmtExact(loopA.Value);
+            to.Text = fine ? FmtFine(loopB.Value) : FmtExact(loopB.Value);
             from.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
             to.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
             double fw = from.DesiredSize.Width, tw = to.DesiredSize.Width;
-            double fx = Math.Max(0, Math.Min(width - fw, a - TrimHandle / 2 - fw / 2));
-            double tx = Math.Max(0, Math.Min(width - tw, b + TrimHandle / 2 - tw / 2));
+            double fx = Math.Max(0, Math.Min(width - fw, ca - TrimHandle / 2 - fw / 2));
+            double tx = Math.Max(0, Math.Min(width - tw, cb + TrimHandle / 2 - tw / 2));
             if (fx + fw + 10 > tx)
             {
                 double middle = (fx + fw + tx) / 2;
@@ -211,7 +234,10 @@ namespace FastViewer
             var s = shown;
             if (!trimming || s == null || TrimLength <= 0) return;
             double at = trimDrag != '\0' ? trimHeadAt : VideoAt(s).TotalSeconds;
-            Canvas.SetLeft(F<FrameworkElement>("TrimHead"), TrimX(Math.Min(at, TrimLength)) - 2);
+            var head = F<FrameworkElement>("TrimHead");
+            double hx = TrimX(Math.Min(at, TrimLength)), trackW = F<FrameworkElement>("TrimTrack").ActualWidth;
+            Canvas.SetLeft(head, hx - 2);
+            head.Visibility = hx < TrimHandle - 1 || hx > trackW - TrimHandle + 1 ? Visibility.Hidden : Visibility.Visible; // (zoomed in: off the shown part)
             // While playing, the playhead moves every screen frame (the loop timer alone would be ~66 a second).
             if (playing && !Motion.Running("trimHead")) Motion.Run("trimHead", delegate { PlaceTrimHead(); return trimming && playing; });
             var icon = F<Glyph>("TrimPlayIcon");
@@ -237,6 +263,7 @@ namespace FastViewer
                 if (playing) TogglePlay(); // a handle shows its own frame
             }
             track.CaptureMouse();
+            if (trimDrag != 'P') TrimZoomBegin(x); // (1.32.0: holding the handle still zooms in, TrimZoom.cs)
             TrimDragTo(x);
             e.Handled = true;
         }
@@ -245,6 +272,8 @@ namespace FastViewer
         {
             if (!loopA.HasValue || !loopB.HasValue) return;
             double t = TrimTime(x - trimGrab);
+            if (TrimZoomed) t = Math.Max(TrimViewStart, Math.Min(TrimViewStart + TrimViewSpan, t)); // (zoomed: the bar scrolls on near its ends, TrimZoom.cs)
+            if ((trimDrag == 'A' || trimDrag == 'B') && TrimSingleFrames) t = SnapToFrameEdge(trimDrag, t);
             if (trimDrag == 'A' || trimDrag == 'B') SetTrimEnd(trimDrag, t, false);
             else
             {
@@ -261,10 +290,10 @@ namespace FastViewer
             double shortest = TrimShortest;
             if (which == 'A') t = Math.Max(0, Math.Min(t, loopB.Value.TotalSeconds - shortest));
             else t = Math.Min(TrimLength, Math.Max(t, loopA.Value.TotalSeconds + shortest));
-            if (which == 'A') loopA = TimeSpan.FromSeconds(t);
-            else loopB = TimeSpan.FromSeconds(t);
+            if (which == 'A') loopA = TimeSpan.FromTicks((long)Math.Round(t * 1e7)); // (1.32.0: not FromSeconds, which rounds to whole milliseconds)
+            else loopB = TimeSpan.FromTicks((long)Math.Round(t * 1e7));
             trimActive = which;
-            if (F<TextBlock>("TrimHint").Text != TrimHintText) KeyHint();
+            if (F<TextBlock>("TrimHint").Text != TrimHintText && trimZoomLevel == 0 && !TrimZoomed) KeyHint(); // (zoomed: the zoom hint stays)
             TrimSeek(t, exact);
             UpdateLoopUi();
             PlaceTrim();
@@ -279,7 +308,7 @@ namespace FastViewer
             if (!exact && (DateTime.UtcNow - trimSeekAt).TotalMilliseconds < 40) return;
             trimSeekAt = DateTime.UtcNow;
             s.Poster.Visibility = Visibility.Collapsed;
-            s.Video.Position = TimeSpan.FromSeconds(t);
+            s.Video.Position = TimeSpan.FromTicks((long)Math.Round(t * 1e7)); // (exact: a snapped handle sits a hair before a frame edge)
             UpdateTime();
         }
 

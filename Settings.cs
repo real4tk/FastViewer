@@ -1035,17 +1035,10 @@ namespace FastViewer
             string f = CurrentFile;
             if (f == null) return;
             string ext = Path.GetExtension(f);
-            var dlg = new Microsoft.Win32.SaveFileDialog
-            {
-                Title = "Save as",
-                FileName = Path.GetFileName(f),
-                InitialDirectory = Path.GetDirectoryName(f),
-                DefaultExt = ext,
-                Filter = ext.TrimStart('.').ToUpperInvariant() + " file|*" + ext + "|All files|*.*"
-            };
-            if (dlg.ShowDialog(this) != true) return;
-            if (string.Equals(Path.GetFullPath(dlg.FileName), Path.GetFullPath(f), StringComparison.OrdinalIgnoreCase)) return;
-            try { File.Copy(f, dlg.FileName, true); }
+            string target = FileDialogs.Save(this, "Save as", Path.GetDirectoryName(f), Path.GetFileName(f), ext, ext.TrimStart('.').ToUpperInvariant() + " file|*" + ext + "|All files|*.*");
+            if (target == null) return;
+            if (string.Equals(Path.GetFullPath(target), Path.GetFullPath(f), StringComparison.OrdinalIgnoreCase)) return;
+            try { File.Copy(f, target, true); }
             catch (Exception ex) { ShowToast("Couldn't save: " + ex.Message, null, null, 8, "error"); } // (an in-app message, not a Windows box)
         }
 
@@ -1093,20 +1086,14 @@ namespace FastViewer
             if (playing) TogglePlay();
             var pos = VideoAt(s);
             BitmapSource frame = FrameAsShown(s);
-            var dlg = new Microsoft.Win32.SaveFileDialog
-            {
-                Title = "Save a frame",
-                FileName = Path.GetFileNameWithoutExtension(s.File) + " frame " + pos.ToString(@"mm\-ss") + ".png",
-                InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
-                DefaultExt = ".png",
-                Filter = "PNG picture|*.png"
-            };
-            if (dlg.ShowDialog(this) != true) return;
+            // (1.32.0: next to the video, like every other save; it used to start in Pictures)
+            string target = FileDialogs.Save(this, "Save a frame", Path.GetDirectoryName(s.File), Path.GetFileNameWithoutExtension(s.File) + " frame " + pos.ToString(@"mm\-ss") + ".png", ".png", "PNG picture|*.png");
+            if (target == null) return;
             try
             {
                 var png = new PngBitmapEncoder();
                 png.Frames.Add(BitmapFrame.Create(frame));
-                using (var fs = File.Create(dlg.FileName)) png.Save(fs);
+                using (var fs = File.Create(target)) png.Save(fs);
             }
             catch (Exception ex) { ShowToast("Couldn't save: " + ex.Message, null, null, 8, "error"); } // (an in-app message, not a Windows box)
         }

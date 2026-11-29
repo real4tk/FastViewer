@@ -417,21 +417,15 @@ namespace FastViewer
             if (copy)
             {
                 if (video && playing) TogglePlay();
-                var dlg = new Microsoft.Win32.SaveFileDialog
-                {
-                    Title = "Save a cropped copy",
-                    FileName = Path.GetFileNameWithoutExtension(file) + " (cropped)" + saveExt,
-                    InitialDirectory = Path.GetDirectoryName(file),
-                    DefaultExt = saveExt,
-                    Filter = saveExt.TrimStart('.').ToUpperInvariant() + " file|*" + saveExt
-                };
-                if (dlg.ShowDialog(this) != true) return;
-                if (string.Equals(Path.GetFullPath(dlg.FileName), Path.GetFullPath(file), StringComparison.OrdinalIgnoreCase))
+                string picked = FileDialogs.Save(this, "Save a cropped copy", Path.GetDirectoryName(file), Path.GetFileNameWithoutExtension(file) + " (cropped)" + saveExt,
+                    saveExt, saveExt.TrimStart('.').ToUpperInvariant() + " file|*" + saveExt); // (1.32.0: next to the original every time)
+                if (picked == null) return;
+                if (string.Equals(Path.GetFullPath(picked), Path.GetFullPath(file), StringComparison.OrdinalIgnoreCase))
                 {
                     ShowToast("Pick a different name for the copy (Save is what replaces the original).", null, null, 5, null);
                     return;
                 }
-                target = dlg.FileName;
+                target = picked;
             }
             EndCrop();
             if (video) CropVideoFile(file, target, part);

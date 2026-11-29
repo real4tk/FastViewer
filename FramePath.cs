@@ -363,6 +363,7 @@ namespace FastViewer
             IMFSourceReader cur; // (replaced when Windows refuses a jump: the file is opened again)
             public volatile int Reopens;
             public double Length; // of the file, seconds (0: unknown)
+            public int Reseeks; // (tests: jumps started again from earlier)
             public double Shift;  // seconds Windows' reader times the picture late (an edit list it ignored), taken off
             bool startOfLoop;
             public readonly List<string> Recent = new List<string>(); // tests: what was decoded lately
@@ -468,15 +469,19 @@ namespace FastViewer
                     if (first)
                     {
                         // B-frame files made by x264/ffmpeg start their picture with an edit list. Windows' MP4 reader ignores
-                        // it for the picture: its times run that much late (2 frames) and it leaves out the first frames. When the
-                        // first frame it hands out is that late, the times are corrected (the sound is read with the edit list).
+                        // it for the picture: its times run late. When the first frame it hands out is that late, the times are
+                        // corrected (the sound is read with the edit list).
+                        // 1.32.0: the lateness is TWICE the edit list (as saving has known since 1.22, Convert.cs firstVideo):
+                        // checked frame by frame on a clip whose colours code each frame's number (--case framemap). The first
+                        // frame is not left out, as 1.30 thought: it comes stamped 2 x edit. With 1 x the picture showed 2 frames
+                        // early (67 ms at 30 fps), so a trim handle showed a frame 2 before the one the saved clip starts with.
                         double edit = VideoInfo.EditStart(File, "vide");
                         if (edit > 0.001 && edit < 1)
                         {
                             int ix, fl; long tm; IMFSample sm;
                             if (r.ReadSample(FIRST_VIDEO, 0, out ix, out fl, out tm, out sm) >= 0)
                             {
-                                if (sm != null) { Marshal.ReleaseComObject(sm); if (tm / 1e7 >= edit - FrameSeconds / 2) Shift = edit; }
+                                if (sm != null) { Marshal.ReleaseComObject(sm); Shift = VideoConverter.EditShift(tm / 1e7, edit, FrameSeconds); }
                                 Seek(r, 0);
                             }
                         }
@@ -523,6 +528,8 @@ namespace FastViewer
                 int k = 0;                 // the loop being read
                 double loopLen = 0, posClock = double.NegativeInfinity;
                 bool positioned = false;
+                double jumpedTo = double.NaN; // (1.32.0: the place of the last jump, until its first frame is in)
+                int reseeks = 0;
                 double lastAsk = double.NegativeInfinity;
                 long lastSeek = 0;
                 long wrapStart = 0;
@@ -552,9 +559,13 @@ namespace FastViewer
                         k = len > 0 ? Math.Max(0, (int)Math.Floor(c / len)) : 0;
                         double t = Math.Max(0, c - k * len);
                         if (Length > 0) t = Math.Min(t, Math.Max(0, Length - 2 * FrameSeconds)); // (the sound may run a moment past the picture: its last frame)
-                        SeekTo((long)((t + Shift) * 1e7));
+                        // (1.32.0: half a frame early. Asked for a frame's own time exactly, Windows' decoder can leave that frame
+                        // out (its time rounds a hair below), so the picture shown after a jump was the next one; frames before the
+                        // place are not kept anyway, see `keep` below.)
+                        SeekTo((long)(Math.Max(0, t + Shift - FrameSeconds / 2) * 1e7));
                         Note("jump to " + t.ToString("0.000") + " k" + k + " c" + c.ToString("0.000"));
                         posClock = c - 1;
+                        jumpedTo = t; reseeks = 0;
                         positioned = true;
                         ended = false;
                         lastSeek = Stopwatch.GetTimestamp();
@@ -592,6 +603,24 @@ namespace FastViewer
                     }
                     if (sample == null) continue;
                     Decoded++;
+                    // 1.32.0: Windows picks the key frame to start from by its decode time, so a jump to just before a key
+                    // frame (B-frame files) can start AT it, leaving out the frames before: the picture shown was then up to
+                    // 0.1 s late. When the first frame after a jump is already past the place, start again a little earlier.
+                    if (!double.IsNaN(jumpedTo))
+                    {
+                        double place = jumpedTo;
+                        jumpedTo = double.NaN;
+                        if (pts > place + FrameSeconds / 2 && place > FrameSeconds && reseeks < 2)
+                        {
+                            reseeks++;
+                            Marshal.ReleaseComObject(sample);
+                            Note("landed at " + pts.ToString("0.000") + " for " + place.ToString("0.000") + ": again from earlier");
+                            SeekTo((long)(Math.Max(0, place + Shift - 0.5 * reseeks) * 1e7));
+                            jumpedTo = place;
+                            Reseeks++;
+                            continue;
+                        }
+                    }
                     if (!double.IsNaN(lastPts) && raw > lastPts && raw - lastPts < 0.5)
                     {
                         gaps[gapAt] = raw - lastPts; gapAt = (gapAt + 1) % gaps.Length; if (gapCount < gaps.Length) gapCount++;

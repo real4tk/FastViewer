@@ -385,16 +385,9 @@ namespace FastViewer
         {
             if (!HasEnglish) return;
             var list = cues.Where(c => !string.IsNullOrEmpty(c.En)).Select(c => new Cue { From = c.From, To = c.To, Text = c.En }).ToList();
-            var dlg = new Microsoft.Win32.SaveFileDialog
-            {
-                Title = "Save the English subtitles",
-                FileName = Path.GetFileNameWithoutExtension(cuesFor) + ".en.srt",
-                InitialDirectory = Path.GetDirectoryName(cuesFor),
-                DefaultExt = ".srt",
-                Filter = "Subtitles (SubRip)|*.srt"
-            };
-            if (dlg.ShowDialog(this) != true) return;
-            try { File.WriteAllText(dlg.FileName, SubtitleFile.ToSrt(list), new UTF8Encoding(true)); ShowToast("Saved " + Path.GetFileName(dlg.FileName), null, null, 5, "done"); }
+            string target = FileDialogs.Save(this, "Save the English subtitles", Path.GetDirectoryName(cuesFor), Path.GetFileNameWithoutExtension(cuesFor) + ".en.srt", ".srt", "Subtitles (SubRip)|*.srt");
+            if (target == null) return;
+            try { File.WriteAllText(target, SubtitleFile.ToSrt(list), new UTF8Encoding(true)); ShowToast("Saved " + Path.GetFileName(target), null, null, 5, "done"); }
             catch (Exception ex) { ShowToast("Couldn't save: " + ex.Message, null, null, 6, "error"); }
         }
 

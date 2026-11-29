@@ -29,6 +29,9 @@ Mini player
 Trimming a video
   Ctrl + T (or video "..." -> Trim) shows the video as a filmstrip with a handle at each end.
   Drag the handles to the part you want to keep: the video shows the frame under the handle.
+  Hold a handle still while dragging (or move it slowly) and the bar zooms in, step by step, until each
+  picture in the strip is one frame: then the handle jumps a whole frame at a time, so you can pick the
+  exact first and last frame with the mouse. Move fast or let go to zoom back out.
   "Play selection" plays just that part; "Save clip" saves it as a new video.
   Keys: Left / Right move a handle one frame (Shift: one second), Tab picks the other handle,
   Space plays, Enter saves, Esc cancels.
@@ -129,7 +132,9 @@ Point at FastViewer's taskbar icon for Previous / Play-Pause / Next buttons.
 The Info pane (the (i) button at the bottom) shows a video's frame rate and video format (H.264, HEVC...).
 Something went wrong? Settings -> About -> Copy error report, then paste it into a message to whoever
 helps you with FastViewer. It holds no file names, and nothing is sent by itself.
-Right-click an MP3's music view to change its cover. Settings > Viewing > Show picks photos, videos and/or music.
+Right-click a photo, video or song for a menu with everything from the "..." menus (in your order from
+Settings -> Buttons). On an MP3 it has "Change cover". Settings > Viewing > Show picks photos, videos and/or music.
+Save windows (Save clip, GIF, crop, frames, subtitles...) always open in the folder of the file you're watching.
 Rotating a video or photo is remembered; Settings > Viewing can save the turn into the file (JPEG, MP4, MOV: no quality lost).
 Playback speed (0.25x to 5x): the slider at the top of the video "..." menu; click the speed next to it for 1x.
 Hold the left mouse button on a video or song to watch at 2x while you hold it; let go for the speed you had.

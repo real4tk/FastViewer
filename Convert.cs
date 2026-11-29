@@ -501,6 +501,25 @@ namespace FastViewer
         // high, turns it like the viewer shows it (rotation, clockwise), and hands it over: frame(i, w, h, pixels).
         public static void Filmstrip(string source, int count, int height, int rotation, Action<int, int, int, int[]> frame, CancelFlag cancel)
         {
+            FramesAt(source, length => Enumerable.Range(0, count).Select(i => length * (i + 0.5) / count).ToArray(), 0, height, rotation, frame, cancel);
+        }
+
+        // 1.32.0: small pictures at the given times (seconds, rising; times(length of the video) picks them). With
+        // frameSeconds > 0 each is that exact frame (the zoomed trim bar: the frame the viewer shows at that time), read on
+        // from the last one without seeking when it's less than a second further; else the frame near it (the filmstrip).
+        // 1.32.0: how late Windows' reader stamps the pictures of a file whose video track starts with an edit list it
+        // ignores (x264/ffmpeg B-frame files): twice the edit, measured frame by frame (--case framemap); once the edit when
+        // the first picture comes that late only (the 1.30 rule); else not at all.
+        internal static double EditShift(double firstPicture, double edit, double frameSeconds)
+        {
+            if (firstPicture >= 2 * edit - frameSeconds / 2) return 2 * edit;
+            if (firstPicture >= edit - frameSeconds / 2) return edit;
+            return 0;
+        }
+
+        internal static Action<string> FramesTrace; // tests
+        public static void FramesAt(string source, Func<double, double[]> times, double frameSeconds, int height, int rotation, Action<int, int, int, int[]> frame, CancelFlag cancel)
+        {
             Check(MFStartup(0x00020070, 0), "starting Windows' video tools");
             IMFSourceReader reader = null;
             try
@@ -539,21 +558,47 @@ namespace FastViewer
                 long duration = Duration(reader);
                 int pitch = Math.Max(w, Math.Abs(stride) / 4); // pixels per stored row (rows may be padded)
                 var px = new int[pitch * h];
-                for (int i = 0; i < count; i++)
+                bool exact = frameSeconds > 0;
+                double[] wantAt = times(duration / 1e7);
+                long half = exact ? (long)(frameSeconds * 1e7 * 0.9) : 20000000 / 30, shift = 0; // (exact: the frame whose time span holds the time asked)
+                if (exact)
+                {
+                    // B-frame files made by x264/ffmpeg: Windows' reader times their pictures late by the edit list (as in FramePath.cs, Shift).
+                    double edit = VideoInfo.EditStart(source, "vide");
+                    if (edit > 0.001 && edit < 1)
+                    {
+                        int ix, fl; long tm; IMFSample sm;
+                        if (reader.ReadSample(FIRST_VIDEO, 0, out ix, out fl, out tm, out sm) >= 0 && sm != null)
+                        {
+                            Marshal.ReleaseComObject(sm);
+                            shift = (long)(EditShift(tm / 1e7, edit, frameSeconds) * 1e7);
+                            if (FramesTrace != null) FramesTrace("edit list " + edit.ToString("0.0000") + " s, first picture timed " + (tm / 1e7).ToString("0.0000"));
+                        }
+                    }
+                }
+                long readAt = long.MinValue, lastTime = long.MinValue; // the reader's clock: last picture read / last one handed over
+                int[] lastPx = null;
+                int lastW = 0, lastH = 0;
+                bool mustSeek = true;
+                for (int i = 0; i < wantAt.Length; i++)
                 {
                     if (cancel.Cancelled) return;
-                    long at = (long)(duration * (i + 0.5) / count);
-                    try { Seek(reader, at); } catch { }
+                    long at = (long)(wantAt[i] * 1e7) + shift;
+                    if (exact && lastPx != null && lastTime >= at - half && lastTime <= at) { frame(i, lastW, lastH, lastPx); continue; } // (the same frame again)
+                    if (!exact || mustSeek || at <= readAt || at - readAt > 10000000) { try { Seek(reader, at); } catch { } }
+                    mustSeek = false;
                     IMFSample sample = null;
                     long time = 0;
-                    // The reader starts at the keyframe before `at`: decode on (at most ~a second) toward it.
-                    for (int k = 0; k < 40; k++)
+                    // The reader starts at the keyframe before `at`: decode on toward it (the filmstrip: at most ~a second).
+                    for (int k = 0, most = exact ? 1500 : 40; k < most; k++)
                     {
                         int index, flags;
                         if (sample != null) Marshal.ReleaseComObject(sample);
                         sample = null;
-                        if (reader.ReadSample(FIRST_VIDEO, 0, out index, out flags, out time, out sample) < 0 || (flags & 3) != 0) break;
-                        if (sample != null && time >= at - 20000000 / 30) break;
+                        if (reader.ReadSample(FIRST_VIDEO, 0, out index, out flags, out time, out sample) < 0 || (flags & 3) != 0) { mustSeek = true; break; }
+                        if (sample != null) readAt = time;
+                        if (sample != null && time >= at - half) break;
+                        if (cancel.Cancelled) break;
                     }
                     if (sample == null) continue;
                     IMFMediaBuffer buffer;
@@ -587,6 +632,8 @@ namespace FastViewer
                                 }
                                 turned[ny * tw + nx] = small[y * sw + x];
                             }
+                        lastPx = turned; lastW = tw; lastH = th; lastTime = time;
+                        if (FramesTrace != null) FramesTrace("asked " + (at / 1e7).ToString("0.0000") + " (shift " + (shift / 1e7).ToString("0.0000") + "), got the picture timed " + (time / 1e7).ToString("0.0000"));
                         frame(i, tw, th, turned);
                     }
                     Marshal.ReleaseComObject(sample);

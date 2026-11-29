@@ -4,6 +4,32 @@ FastViewer - what's new
 Version numbers: major.minor.patch. New features raise the middle number, bug fixes the last one.
 You can see which version you have in "..." -> Settings -> About.
 
+1.32.0  (29 Nov 2026)
+  New
+  - Right-click menu: right-click a photo, video or song for a menu at the mouse with everything from the "..." menus,
+    in the order and with the items you picked in Settings -> Buttons. A photo gets the top menu; a video or song gets
+    the video menu, with the top menu's File and View parts beside it (so it never gets taller than the screen; Crop
+    shows once). It never gets in the way of holding for 2x, dragging a zoomed photo, moving the mini player, trimming
+    or cropping. On an MP3 it holds "Change cover" (right-clicking a song used to show only that).
+  - Trimming to the exact frame with the mouse: hold a trim handle still while dragging (or move it slowly) and the bar
+    zooms in, a step every 0.3 s, centred on the handle (it stays under the mouse), until each picture in the filmstrip
+    is one frame. Then the handles snap to the edges between frames: the start handle sits just before the first frame
+    kept, the end handle just after the last, and the video shows exactly those frames. Moving fast zooms out a step,
+    letting go goes back to the whole video. Near the ends of a zoomed bar it scrolls on by itself; a thin line above
+    the strip shows where you are in the video, and the times show hundredths while zoomed. Checked on a test clip whose
+    colours code each frame's number: the frame under the handle, the frame the video shows and the first frame of the
+    saved clip are the same, and the saved clip holds exactly the frames between the handles.
+  Fixed
+  - Save windows open next to the file you're watching, every time. Windows used to open them in the last folder you
+    saved to (for example Downloads) whatever FastViewer asked for. Now: Save clip, Make GIF, compatible copy, the copy
+    with captions, Crop (copy), Save as, Save a frame (it started in Pictures before), captions, English subtitles,
+    subtitle editor, and choosing subtitles.
+  - The picture of videos made with x264 and B-frames (ffmpeg, OBS and many apps) was shown 2 frames early (67 ms at
+    30 fps): Windows stamps those pictures twice the file's start delay late and the player took off only once. Saving
+    was already right, so a trim handle showed a frame 2 before the one the clip started with.
+  - Pausing on a frame was sometimes off by up to 0.1 s: after a jump just before a key frame Windows started at that key
+    frame and left out the frames before it, and small steps while paused (dragging a handle or the time bar) moved on a
+    frame each time even when the picture up was already the right one.
 1.31.1  (24 Nov 2026)
   Fixed
   - Resizing fast: the video no longer lags behind the window. While you drag an edge, snap, maximize, or go in and out

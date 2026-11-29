@@ -772,7 +772,8 @@ namespace FastViewer
             stage.MouseLeftButtonDown += OnStageDown;
             stage.MouseMove += OnStageMove;
             stage.MouseLeftButtonUp += OnStageUp;
-            stage.MouseRightButtonUp += OnStageRightUp; // music: right-click the cover to change it
+            stage.MouseRightButtonDown += OnStageRightDown;
+            stage.MouseRightButtonUp += OnStageRightUp; // 1.32.0: the right-click menu (Menus.cs; on music it holds Change cover)
             Drop += OnDrop;
             // Dragging a file over the window: an outline shows it will open here.
             DragEnter += delegate(object o, DragEventArgs e) { if (e.Data.GetDataPresent(DataFormats.FileDrop)) Motion.Show(F<FrameworkElement>("DropOutline"), 0, 0, 0.98, Motion.Fast); };

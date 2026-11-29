@@ -117,6 +117,10 @@ namespace FastViewer
                 case "screen": HuntScreen(); break; // 1.31.0 (Hunt131.cs)
                 case "resizefast": HuntResizeFast(); break; // 1.31.1 (Hunt131.cs, --front only)
                 case "skiphold": HuntSkipHold(); break; // 1.31.1 (Hunt131.cs)
+                case "rightmenu": HuntRightMenu(); break; // 1.32.0 (Hunt132.cs)
+                case "trimzoom": HuntTrimZoom(); break; // 1.32.0
+                case "savefolder": HuntSaveFolder(); break; // 1.32.0
+                case "framemap": HuntFrameMap(); break; // 1.32.0
                 case "rotscreen": HuntRotScreen(); break;
                 case "solo": HuntSolo(); break;
                 case "thumbs": HuntThumbs(); break;
@@ -1434,8 +1438,8 @@ namespace FastViewer
                 bool reachesStage = false;
                 for (var d = hit; d != null; d = VisualTreeHelper.GetParent(d)) if (d == stage) reachesStage = true;
                 var right = new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Right) { RoutedEvent = UIElement.MouseRightButtonUpEvent };
-                stage.RaiseEvent(right);
-                HuntLog("right-click on the cover: hits " + (hit == null ? "nothing" : hit.GetType().Name) + ", reaches the music view " + reachesStage + ", opens Change cover " + right.Handled);
+                stage.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Right) { RoutedEvent = UIElement.MouseRightButtonDownEvent }); stage.RaiseEvent(right); // (1.32.0: a press and its release)
+                HuntLog("right-click on the cover: hits " + (hit == null ? "nothing" : hit.GetType().Name) + ", reaches the music view " + reachesStage + ", opens the menu " + right.Handled + ", with Change cover " + (lastStageMenu ?? "").Contains("Change cover"));
                 var saved = huntMenuHook;
                 huntMenuHook = (m, b) => HuntLog("music '...' menu: " + string.Join(" | ", m.Items.OfType<MenuItem>().Select(i => i.Header is string ? (string)i.Header : FindAll<TextBlock>(i).Select(x => x.Text).FirstOrDefault())));
                 ShowVideoMenu();

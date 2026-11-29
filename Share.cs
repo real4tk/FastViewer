@@ -328,17 +328,11 @@ namespace FastViewer
                 return;
             }
             if (playing) TogglePlay();
-            var dlg = new Microsoft.Win32.SaveFileDialog
-            {
-                Title = "Save GIF",
-                FileName = Path.GetFileNameWithoutExtension(s.File) + ".gif",
-                InitialDirectory = Path.GetDirectoryName(s.File),
-                DefaultExt = ".gif",
-                Filter = "GIF animation|*.gif"
-            };
-            if (dlg.ShowDialog(this) != true) return;
+            // (1.32.0: opens next to the video every time, FileDialogs.cs)
+            string target = FileDialogs.Save(this, "Save GIF", Path.GetDirectoryName(s.File), Path.GetFileNameWithoutExtension(s.File) + ".gif", ".gif", "GIF animation|*.gif");
+            if (target == null) return;
             EndTrim();
-            RunGif(s.File, dlg.FileName, from, to, side, ExportSpeed);
+            RunGif(s.File, target, from, to, side, ExportSpeed);
         }
 
         void RunGif(string source, string target, TimeSpan from, TimeSpan to, int side, double keep = 1)

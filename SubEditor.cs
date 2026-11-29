@@ -588,9 +588,8 @@ namespace FastViewer
             string target = SubSaveTarget; // tests
             if (target == null)
             {
-                var dlg = new Microsoft.Win32.SaveFileDialog { Title = "Save subtitles", InitialDirectory = folder, FileName = suggest, DefaultExt = ".srt", Filter = "Subtitles (*.srt)|*.srt" };
-                if (dlg.ShowDialog(this) != true) return;
-                target = dlg.FileName;
+                target = FileDialogs.Save(this, "Save subtitles", folder, suggest, ".srt", "Subtitles (*.srt)|*.srt"); // (1.32.0: next to the video every time)
+                if (target == null) return;
             }
             try
             {

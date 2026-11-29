@@ -327,15 +327,23 @@
           <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
             <TextBlock x:Name="TrimText" FontSize="14" FontWeight="SemiBold" Text="Trim" TextTrimming="CharacterEllipsis"/>
             <TextBlock x:Name="TrimHint" FontSize="12" Foreground="{DynamicResource TextDim}" TextTrimming="CharacterEllipsis"
-                       Text="Drag the handles to choose the part to keep"/>
+                       Text="Drag a handle to choose the part. Hold it still to zoom in"/>
           </StackPanel>
         </DockPanel>
         <!-- The filmstrip: the handles sit just outside the part they mark, the dimmed parts are cut off -->
         <Grid x:Name="TrimTrack" Grid.Row="1" Height="56" Margin="0,12,0,0" Background="Transparent">
           <Border x:Name="TrimFramesBox" Margin="14,4" CornerRadius="4" ClipToBounds="True" Background="{DynamicResource ThumbPlaceholder}">
-            <UniformGrid x:Name="TrimFrames" Rows="1"/>
+            <Grid>
+              <UniformGrid x:Name="TrimFrames" Rows="1"/>
+              <!-- 1.32.0 (TrimZoom.cs): while a handle is held still, the zoomed-in part of the video, down to single frames -->
+              <Canvas x:Name="TrimZoomFrames" Background="{DynamicResource ThumbPlaceholder}" Visibility="Collapsed" ClipToBounds="True"/>
+            </Grid>
           </Border>
           <Canvas x:Name="TrimCanvas">
+            <!-- 1.32.0: where the zoomed-in part is in the whole video (only while zoomed) -->
+            <Border x:Name="TrimZoomMap" Canvas.Top="-9" Height="3" CornerRadius="1.5" Background="{DynamicResource TextDim}" Opacity="0" IsHitTestVisible="False">
+              <Border x:Name="TrimZoomWin" HorizontalAlignment="Left" CornerRadius="1.5" Background="{DynamicResource Accent}" MinWidth="6"/>
+            </Border>
             <Rectangle x:Name="TrimDimLeft" Canvas.Top="4" Height="48" Fill="#A6000000"/>
             <Rectangle x:Name="TrimDimRight" Canvas.Top="4" Height="48" Fill="#A6000000"/>
             <Border x:Name="TrimSel" Height="56" BorderBrush="{DynamicResource Accent}" BorderThickness="0,3,0,3" IsHitTestVisible="False"/>

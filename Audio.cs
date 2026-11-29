@@ -130,18 +130,8 @@ namespace FastViewer
 
         string lastCoverResult; // tests: how the last cover change ended
 
-        void OnStageRightUp(object sender, MouseButtonEventArgs e)
-        {
-            var s = shown;
-            if (s == null || !s.IsAudio || s.Failed || trimming || settingsOpen || gridOpen) return; // anywhere on the music view (another layer sits over the cover itself)
-            e.Handled = true;
-            if (huntMenuHook != null) { Log("right-click on the cover: Change cover menu"); return; } // tests: never a real menu
-            var menu = new ContextMenu { PlacementTarget = stage, Placement = PlacementMode.MousePoint };
-            menu.Items.Add(Item("Change cover...", "\uE8D6", ChangeCover));
-            openMenus++;
-            menu.Closed += delegate { openMenus--; };
-            menu.IsOpen = true;
-        }
+        // (1.32.0: right-click on the music view opens the whole right-click menu, Menus.cs ShowStageMenu, with
+        // Change cover in it, where the video "..." menu has it.)
 
         static bool CanChangeCover(string file) { return file != null && IOPath.GetExtension(file).Equals(".mp3", StringComparison.OrdinalIgnoreCase); }
 
