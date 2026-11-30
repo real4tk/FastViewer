@@ -507,6 +507,7 @@ namespace FastViewer
                 if (args[i] == "--selftest" && i + 1 < args.Length) selfTestInterval = int.Parse(args[++i]);
                 else if (args[i] == "--snap" && i + 1 < args.Length) snapDir = args[++i];
                 else if (args[i] == "--front") testInFront = true;
+                else if (args[i] == "--switch-old") VideoBack.OldWay = true; // (1.32.1 test: the old hand-over between videos)
                 else if (args[i] == "--own-sound-off") ownSoundOff = true;     // sound as before 1.26, for comparing
                 else if (args[i] == "--waveout") Wasapi.Off = true; // 1.31.0: the old sound output, for comparing
                 else if (args[i] == "--player" && i + 1 < args.Length) { OwnVideo.Enabled = args[++i] == "own"; playerSwitchFixed = true; } // 1.31.0: FastViewer's own player (Player.cs) or Windows'

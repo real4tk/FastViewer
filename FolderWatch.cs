@@ -67,6 +67,9 @@ namespace FastViewer
                     .ToList();
             }
             catch { return; }
+            // A video being replaced (Replace.cs) is gone from the folder for a moment: it still counts as there.
+            if (replacingFile != null && string.Equals(Path.GetDirectoryName(replacingFile), folder, StringComparison.OrdinalIgnoreCase)
+                && !list.Contains(replacingFile, StringComparer.OrdinalIgnoreCase)) list.Add(replacingFile);
             list.Sort((a, b) => Ui.StrCmpLogicalW(Path.GetFileName(a), Path.GetFileName(b)));
             ApplyOrder(list);
             if (order == 0 && !shuffled)
@@ -91,7 +94,8 @@ namespace FastViewer
                 try { sorted = ExplorerOrder.Sort(folder, snapshot); }
                 catch { }
                 if (sorted == null) return;
-                sorted = sorted.Where(File.Exists).ToList(); // (a file deleted while Explorer was asked doesn't come back)
+                string replacing = replacingFile; // (being replaced: away for a moment, Replace.cs)
+                sorted = sorted.Where(f => File.Exists(f) || string.Equals(f, replacing, StringComparison.OrdinalIgnoreCase)).ToList(); // (a file deleted while Explorer was asked doesn't come back)
                 Dispatcher.BeginInvoke(new Action(delegate
                 {
                     if (token == openToken && string.Equals(folder, watchedFolder, StringComparison.OrdinalIgnoreCase))

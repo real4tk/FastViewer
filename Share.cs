@@ -125,7 +125,9 @@ namespace FastViewer
             {
                 var hook = huntMenuHook;
                 string text = "no menu";
-                huntMenuHook = (m, b) => { text = string.Join(" | ", m.Items.OfType<MenuItem>().Select(i => i.Header + (i.Icon != null ? " (ticked)" : ""))); seen.Clear(); seen.AddRange(m.Items.OfType<MenuItem>().Select(i => i.Header.ToString())); };
+                // (1.32.1: since 1.28 Keep speed is a switch row, whose header is a Grid: its screen-reader name says "..., on/off")
+                Func<MenuItem, string> said = i => i.Header is string ? (string)i.Header : System.Windows.Automation.AutomationProperties.GetName(i);
+                huntMenuHook = (m, b) => { text = string.Join(" | ", m.Items.OfType<MenuItem>().Select(said)); seen.Clear(); seen.AddRange(m.Items.OfType<MenuItem>().Select(said)); };
                 open();
                 huntMenuHook = hook;
                 return text;
@@ -147,12 +149,12 @@ namespace FastViewer
                 SetSpeed(1.25);
                 string gifMenu = menu(ShowGifMenu), discord = menu(ShowDiscordMenu), save = menu(SaveClipClicked);
                 HuntLog("at 1.25x, not ticked: GIF: " + gifMenu + " // Discord: " + discord + " // Save clip: " + save + ", saves at " + ExportSpeed + "x" +
-                    (gifMenu.Contains("Keep speed (1.25x)") && discord.Contains("Keep speed (1.25x)") && save.Contains("Keep speed (1.25x)") && save.Contains("normal speed") && ExportSpeed == 1 ? "" : " FAIL"));
+                    (gifMenu.Contains("Keep speed (1.25x), off") && discord.Contains("Keep speed (1.25x), off") && save.Contains("Keep speed (1.25x), off") && save.Contains("Save clip") && !gifMenu.Contains("at 1.25x") && ExportSpeed == 1 ? "" : " FAIL"));
                 keepSpeed = true;
                 SaveSettings(true);
                 gifMenu = menu(ShowGifMenu); save = menu(SaveClipClicked);
                 HuntLog("ticked: GIF: " + gifMenu + " // Save clip: " + save + ", saves at " + ExportSpeed + "x, " + line() +
-                    (gifMenu.Contains("Keep speed (1.25x) (ticked)") && save.Contains("Save clip at 1.25x") && ExportSpeed == 1.25 && line() == "keepSpeed=1" ? "" : " FAIL"));
+                    (gifMenu.Contains("Keep speed (1.25x), on") && gifMenu.Contains("at 1.25x") && save.Contains("Keep speed (1.25x), on") && save.Contains("Save clip") && ExportSpeed == 1.25 && line() == "keepSpeed=1" ? "" : " FAIL"));
                 EndTrim();
                 lastShareResult = null;
                 RunGif(file, gif, TimeSpan.Zero, TimeSpan.FromSeconds(length), 320, ExportSpeed);

@@ -121,6 +121,9 @@ namespace FastViewer
                 case "trimzoom": HuntTrimZoom(); break; // 1.32.0
                 case "savefolder": HuntSaveFolder(); break; // 1.32.0
                 case "framemap": HuntFrameMap(); break; // 1.32.0
+                case "replace": HuntReplace(); break; // 1.32.1 (Replace.cs)
+                case "replacebar": HuntReplaceBar(); break; // 1.32.1
+                case "switchflash": HuntSwitchFlash(); break; // 1.32.1 (Hunt1321.cs)
                 case "rotscreen": HuntRotScreen(); break;
                 case "solo": HuntSolo(); break;
                 case "thumbs": HuntThumbs(); break;

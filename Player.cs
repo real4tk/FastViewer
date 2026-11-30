@@ -343,9 +343,93 @@ namespace FastViewer
         public bool Attach(OwnVideo v, IntPtr visual)
         {
             if (!Make()) return false;
-            if (!showing.Contains(v)) { showing.Add(v); if (bgOuter != IntPtr.Zero) Comp.AddAbove(root, visual, bgOuter); else Comp.Add(root, visual); Comp.Commit(); }
+            int at = leaving.FindIndex(l => l.Key == v);
+            if (at >= 0) { leaving.RemoveAt(at); showing.Add(v); Comp.Commit(); } // (back on top before it went: its visual never left; its new place goes out now)
+            else if (!showing.Contains(v))
+            {
+                showing.Add(v);
+                if (bgOuter != IntPtr.Zero) Comp.AddAbove(root, visual, bgOuter); else Comp.Add(root, visual);
+                // (1.32.1 fix) The video that was on screen goes in this same composition step: one picture follows the other.
+                if (leaving.Count > 0) { foreach (var l in leaving) Comp.Remove(root, l.Value); leaving.Clear(); Handovers++; }
+                Comp.Commit();
+            }
             Sync();
             return true;
+        }
+
+        // ---- (1.32.1 fix: a black frame between two videos) Before, a video going behind the cover was taken off at once and,
+        // with no other video on, the whole video window was hidden; the next video was put on at WPF's next frame. In between
+        // Windows showed a frame of what is behind FastViewer's see-through hole (the desktop: black). Now a video that leaves
+        // the screen stays on until the next one is put on (Attach swaps them in one step) or, when no video follows (a
+        // photo, the grid), until WPF has drawn its frame without the hole (2 frames), or a video that is about to show
+        // (opening, no picture yet: Expect) has had 300 ms.
+        readonly List<KeyValuePair<OwnVideo, IntPtr>> leaving = new List<KeyValuePair<OwnVideo, IntPtr>>();
+        int leavingFrames;
+        long expectAt, leftAt;
+        bool flushHooked;
+        public static int Handovers, Flushes, Hides, EmptyCommits; // (tests: --case switchflash)
+        public static bool OldWay;                   // (tests: --switch-old, the hand-over as before 1.32.1, to show the test catches it)
+
+        public void DetachSoon(OwnVideo v, IntPtr visual)
+        {
+            if (!showing.Remove(v)) return;
+            leaving.Add(new KeyValuePair<OwnVideo, IntPtr>(v, visual));
+            leavingFrames = 0;
+            leftAt = Stopwatch.GetTimestamp();
+            UpdateHoles(); // (WPF fills where it was in its next frame, unless the next video's hole is there by then)
+            // FastViewer's window hidden or minimized: no next video to wait for, and WPF may draw no more frames: off now.
+            if (!IsWindowVisible(hwnd) || IsIconic(hwnd)) { DropLeaving(); return; }
+            if (!flushHooked) { CompositionTarget.Rendering += FlushLeaving; flushHooked = true; }
+            if (flushTimer == null)
+            {
+                flushTimer = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(100) };
+                flushTimer.Tick += delegate
+                {
+                    long t = Stopwatch.GetTimestamp();
+                    if (leaving.Count == 0) { flushTimer.Stop(); return; }
+                    if (!IsWindowVisible(hwnd) || IsIconic(hwnd) || ((t - leftAt) / (double)Stopwatch.Frequency > 0.35 && (t - expectAt) / (double)Stopwatch.Frequency > 0.05)) DropLeaving();
+                };
+            }
+            flushTimer.Stop(); flushTimer.Start(); // (in case WPF draws no frames: the window covered, a busy moment)
+        }
+        System.Windows.Threading.DispatcherTimer flushTimer;
+        public int LeavingCount { get { return leaving.Count; } }                          // (tests)
+
+        // A video on top that can't be put on yet (its first picture is on its way): the one leaving waits for it.
+        public void Expect() { expectAt = Stopwatch.GetTimestamp(); }
+
+        void FlushLeaving(object sender, EventArgs e)
+        {
+            if (leaving.Count == 0) { CompositionTarget.Rendering -= FlushLeaving; flushHooked = false; return; }
+            if (++leavingFrames < 3) return;
+            long now = Stopwatch.GetTimestamp();
+            double sinceExpect = (now - expectAt) / (double)Stopwatch.Frequency, sinceLeft = (now - leftAt) / (double)Stopwatch.Frequency;
+            if (sinceExpect < 0.05 && sinceLeft < 0.3) return;
+            DropLeaving();
+        }
+
+        void DropLeaving()
+        {
+            if (leaving.Count == 0) return;
+            foreach (var l in leaving) Comp.Remove(root, l.Value);
+            leaving.Clear();
+            if (flushTimer != null) flushTimer.Stop();
+            Flushes++;
+            if (showing.Count == 0) EmptyCommits++;
+            Comp.Commit();
+            Sync();
+            UpdateHoles();
+        }
+
+        // A player closing: its visual goes now, whether it was showing or leaving.
+        public void Forget(OwnVideo v, IntPtr visual)
+        {
+            int at = leaving.FindIndex(l => l.Key == v);
+            if (at < 0) return;
+            Comp.Remove(root, leaving[at].Value);
+            leaving.RemoveAt(at);
+            Comp.Commit();
+            Sync();
         }
 
         // ---- (1.31.1 fix) The video window's own background: the look's colour behind the picture, filling the whole window.
@@ -445,8 +529,9 @@ namespace FastViewer
 
         public void Detach(OwnVideo v, IntPtr visual)
         {
-            if (!showing.Remove(v)) return;
+            if (!showing.Remove(v)) { Forget(v, visual); return; }
             Comp.Remove(root, visual);
+            if (showing.Count == 0 && leaving.Count == 0) EmptyCommits++;
             Comp.Commit();
             Sync();
             UpdateHoles();
@@ -464,7 +549,7 @@ namespace FastViewer
         {
             if (owner == null) return;
             IntPtr o = owner.Handle;
-            bool want = showing.Count > 0 && IsWindowVisible(hwnd) && !IsIconic(hwnd);
+            bool want = (showing.Count > 0 || leaving.Count > 0) && IsWindowVisible(hwnd) && !IsIconic(hwnd);
             if (want)
             {
                 RECT c, w;
@@ -484,7 +569,7 @@ namespace FastViewer
                 else if (frameOff && !Blur && Frame != null && !Looks.HasBigRegion(hwnd)) Frame(true); // (1.31.1: the region was cleared by WPF: again)
                 Shadow(wantShadow);
             }
-            else if (IsWindowVisible(o)) { ShowWindow(o, 0); FrameDrawn(true); OwnPreviews(false); if (Showing != null) Showing(false); }
+            else if (IsWindowVisible(o)) { ShowWindow(o, 0); Hides++; FrameDrawn(true); OwnPreviews(false); if (Showing != null) Showing(false); }
             bool blur = Blur && want;
             if (blur != blurOn) { blurOn = blur; try { Looks.SetBlurBehind(o, blur); } catch { } }
             Presenter.Monitor = MonitorFromWindow(hwnd, 2);
@@ -1127,6 +1212,7 @@ namespace FastViewer
             pendingSeek = double.NaN;
             Presenter.Remove(this);
             if (attached) Detach();
+            else if (outer != IntPtr.Zero) { var w = Window.GetWindow(this); if (w != null) VideoBack.For(w).Forget(this, outer); } // (1.32.1: leaving, not yet off)
             var r = reader;
             reader = null;
             if (r != null) r.Quit();
@@ -1463,9 +1549,11 @@ namespace FastViewer
             if (zWatch == null && Host != null)
             {
                 zWatch = System.ComponentModel.DependencyPropertyDescriptor.FromProperty(Panel.ZIndexProperty, typeof(UIElement));
-                zWatch.AddValueChanged(Host, delegate { if (attached && Panel.GetZIndex(Host) < 2) Detach(); Unsettle(); }); // (going behind the cover: off screen in the same frame)
+                // (Going behind the cover: off screen, but only once the next video is on (1.32.1, VideoBack.DetachSoon). Coming
+                // on top: put on at once, in the same step as the switch, not at WPF's next frame.)
+                zWatch.AddValueChanged(Host, delegate { if (attached && Panel.GetZIndex(Host) < 2) DetachSoon(); else PlaceNow(); Unsettle(); });
                 opWatch = System.ComponentModel.DependencyPropertyDescriptor.FromProperty(UIElement.OpacityProperty, typeof(UIElement));
-                opWatch.AddValueChanged(Host, delegate { Unsettle(); });
+                opWatch.AddValueChanged(Host, delegate { PlaceNow(); Unsettle(); });
                 // (Zoom, pan, turns and slides are transforms on the slot's layers; the window and the stage may change size.
                 // Only these move the video: anything else in the window that lays itself out again doesn't wake this up.)
                 for (DependencyObject d = this; d != null && !(d is Window); d = VisualTreeHelper.GetParent(d))
@@ -1513,8 +1601,14 @@ namespace FastViewer
         {
             wantCheck = false;
             var win = Window.GetWindow(this);
-            bool want = mode == 2 && outer != IntPtr.Zero && hasPicture && IsVisible && win != null && win.IsVisible && ActualWidth > 0.5 && ActualHeight > 0.5 && OnTop();
-            if (!want) { if (attached) { Detach(); return true; } return false; }
+            bool could = mode == 2 && outer != IntPtr.Zero && IsVisible && win != null && win.IsVisible && ActualWidth > 0.5 && ActualHeight > 0.5 && OnTop();
+            bool want = could && hasPicture;
+            if (!want)
+            {
+                if (attached) { if (win != null && win.IsVisible) DetachSoon(); else Detach(); return true; } // (window gone: off at once)
+                if (could) VideoBack.For(win).Expect(); // (on top, first picture on its way: the video leaving waits for it)
+                return false;
+            }
             var src = PresentationSource.FromVisual(win);
             if (src == null || src.CompositionTarget == null) return false;
             Matrix dev = src.CompositionTarget.TransformToDevice;
@@ -1562,7 +1656,7 @@ namespace FastViewer
                 }
             }
             Rect vis = Rect.Intersect(bounds, clip);
-            if (vis.IsEmpty || vis.Width < 1 || vis.Height < 1) { if (attached) { Detach(); return true; } return false; }
+            if (vis.IsEmpty || vis.Width < 1 || vis.Height < 1) { if (attached) { DetachSoon(); return true; } return false; }
             bool changed = !attached || full != lastM || clip != lastClip;
             if (!changed) return false;
             lastM = full; lastClip = clip;
@@ -1585,6 +1679,23 @@ namespace FastViewer
             lastM = new Matrix(0, 0, 0, 0, 0, 0);
             var win = Window.GetWindow(this);
             if (win != null) VideoBack.For(win).Detach(this, outer);
+        }
+
+        // Off screen, but its picture stays on the video window until the next video is put on (1.32.1, see VideoBack).
+        void DetachSoon()
+        {
+            if (VideoBack.OldWay) { Detach(); return; }
+            attached = false;
+            Hole = Rect.Empty;
+            lastM = new Matrix(0, 0, 0, 0, 0, 0);
+            var win = Window.GetWindow(this);
+            if (win != null) VideoBack.For(win).DetachSoon(this, outer);
+        }
+
+        void PlaceNow()
+        {
+            if (mode != 2 || outer == IntPtr.Zero || VideoBack.OldWay) return;
+            try { Place(); } catch { }
         }
 
         static void Note(string what) { var l = LogLine; if (l != null) l(what); }

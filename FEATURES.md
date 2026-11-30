@@ -1,5 +1,5 @@
 <!-- Read this first in every new conversation about FastViewer. Updated with every release (see the release routine). -->
-# FastViewer: complete feature list (version 1.32.0)
+# FastViewer: complete feature list (version 1.32.1)
 
 FastViewer is a fast photo and video viewer for Windows 10/11 that looks like the Windows 11 Photos app.
 Its main point is that switching between files is instant (median about 1 ms, p90 about 11 ms per switch
@@ -12,7 +12,7 @@ in the built-in stress test). Public on GitHub: github.com/real4tk/FastViewer (M
   AssemblyInfo.cs, Playback.cs, Convert.cs, Extras.cs, FeatureTest.cs, Updates.cs, Shortcuts.cs,
   FolderWatch.cs, Background.cs, Thumbs.cs, Gallery.cs, Looks.cs, Appearance.cs, BugHunt.cs, Motion.cs
   (the shared animation system), Animations.cs (the window's animations and the Animations setting),
-  Trim.cs (the trim bar), CustomLook.cs (the custom look and its colour picker), Audio.cs (music files: the cover card, tags from Windows), Rotations.cs (remembered turns, rotations.txt; video turn saved into the MP4/MOV), GridSearch.cs (grid search and sort), Menus.cs (the customizable "..." menus), Gif.cs (own GIF writer), Share.cs (Make GIF, Send to Discord), Crop.cs (cropping photos and videos), HuntCrop.cs (their tests), Away.cs (1.23.0: hidden video players let go while the window is away, and its test), Addons.cs (1.24.0: optional one-time downloads, the Helper that runs programs out of sight), Tools.cs (Convert to JPG/PNG, Smoother video, the graphics card verdict), Subtitles.cs, Captions.cs (Whisper, the speech .wav), HuntAddons.cs (their tests), Burn.cs (1.25.0: captions drawn into a copy), Vocals.cs (1.25.0: voice isolation, built but not offered), SideMenu.cs, Tracks.cs (1.26.0: what a file's sound tracks are, the mixer, the trim bar's Sound menu), SoundFix.cs (1.26.0: sound that stops a file from playing, the playable copy), SoundPlay.cs (1.26.0: FastViewer's own sound for multi-track videos and volume over 100%), Welcome.cs (1.27.0: the welcome screen, recent.txt, default viewer), SubEditor.cs (1.27.0: the subtitle editor), Hunt127.cs (1.27.0 tests), Report.cs (1.28.0: the error report), Translate.cs (1.28.0: English translation), Hunt128.cs (1.28.0 tests), Parakeet.cs (1.28.0: Parakeet captions), Loudness.cs (1.29.0: Even out volume), Hold.cs (1.29.0: hold for 2x), Stretch.cs (1.29.0: same pitch at any speed (WSOLA), speed changes timed with the picture), TestSilence.cs (1.29.0: test runs at Windows volume 0), Hunt129.cs (1.29.0: pitch / let-go / Keep speed / loops / decodeinfo tests), FramePath.cs (1.30.0, since 1.31.0 only the picture decoding of the own player: FrameReader, Gpu; the 1.30 experiment's window code is gone), Hunt130.cs (1.30.0 tests still used: narrowsettings, clicks, clickspam, skipjam, jamrepair), Player.cs (1.31.0: FastViewer's own player, its video window behind the window, the Present thread), Speakers.cs (1.31.0: WASAPI sound output), Hunt131.cs (1.31.0 tests: player, screen, memprobe; 1.31.1: resizefast, skiphold), Jam.cs (1.30.0: a jammed video player is made again), Stats.cs (1.30.0: playback stats, Ctrl+Shift+P), TrimZoom.cs (1.32.0: the trim bar zooming in to single frames), FileDialogs.cs (1.32.0: save/open windows that open in the folder asked for), Hunt132.cs (1.32.0 tests: rightmenu, trimzoom, savefolder, framemap);
+  Trim.cs (the trim bar), CustomLook.cs (the custom look and its colour picker), Audio.cs (music files: the cover card, tags from Windows), Rotations.cs (remembered turns, rotations.txt; video turn saved into the MP4/MOV), GridSearch.cs (grid search and sort), Menus.cs (the customizable "..." menus), Gif.cs (own GIF writer), Share.cs (Make GIF, Send to Discord), Crop.cs (cropping photos and videos), HuntCrop.cs (their tests), Away.cs (1.23.0: hidden video players let go while the window is away, and its test), Addons.cs (1.24.0: optional one-time downloads, the Helper that runs programs out of sight), Tools.cs (Convert to JPG/PNG, Smoother video, the graphics card verdict), Subtitles.cs, Captions.cs (Whisper, the speech .wav), HuntAddons.cs (their tests), Burn.cs (1.25.0: captions drawn into a copy), Vocals.cs (1.25.0: voice isolation, built but not offered), SideMenu.cs, Tracks.cs (1.26.0: what a file's sound tracks are, the mixer, the trim bar's Sound menu), SoundFix.cs (1.26.0: sound that stops a file from playing, the playable copy), SoundPlay.cs (1.26.0: FastViewer's own sound for multi-track videos and volume over 100%), Welcome.cs (1.27.0: the welcome screen, recent.txt, default viewer), SubEditor.cs (1.27.0: the subtitle editor), Hunt127.cs (1.27.0 tests), Report.cs (1.28.0: the error report), Translate.cs (1.28.0: English translation), Hunt128.cs (1.28.0 tests), Parakeet.cs (1.28.0: Parakeet captions), Loudness.cs (1.29.0: Even out volume), Hold.cs (1.29.0: hold for 2x), Stretch.cs (1.29.0: same pitch at any speed (WSOLA), speed changes timed with the picture), TestSilence.cs (1.29.0: test runs at Windows volume 0), Hunt129.cs (1.29.0: pitch / let-go / Keep speed / loops / decodeinfo tests), FramePath.cs (1.30.0, since 1.31.0 only the picture decoding of the own player: FrameReader, Gpu; the 1.30 experiment's window code is gone), Hunt130.cs (1.30.0 tests still used: narrowsettings, clicks, clickspam, skipjam, jamrepair), Player.cs (1.31.0: FastViewer's own player, its video window behind the window, the Present thread), Speakers.cs (1.31.0: WASAPI sound output), Hunt131.cs (1.31.0 tests: player, screen, memprobe; 1.31.1: resizefast, skiphold), Jam.cs (1.30.0: a jammed video player is made again), Stats.cs (1.30.0: playback stats, Ctrl+Shift+P), TrimZoom.cs (1.32.0: the trim bar zooming in to single frames), FileDialogs.cs (1.32.0: save/open windows that open in the folder asked for), Hunt132.cs (1.32.0 tests: rightmenu, trimzoom, savefolder, framemap), Replace.cs (1.32.1: Replace original after a trim, the safe swap, VideoInfo.MovieTimes, tests replace / replacebar), Hunt1321.cs (1.32.1: --case switchflash and its screen recorder);
   Theme.xaml, Window.xaml, Icons.Lines.xaml, Looks.Photos/Clean/Glass/Midnight.xaml; fonts\Inter-*.ttf.
 - One portable FastViewer.exe (about 1.6 MB). Release zip FastViewer-<version>.zip contains FastViewer.exe,
   "How to use FastViewer.txt", "What's new.txt" and the Inter font license.
@@ -157,7 +157,7 @@ in the built-in stress test). Public on GitHub: github.com/real4tk/FastViewer (M
   top. "Play selection" plays just that part over and over. Keys: left/right move the chosen handle by a
   frame (Shift: a second), Tab picks the other handle, [ and ] put a handle at the current moment, Space
   plays, Enter saves, Esc leaves; next/previous file is off while trimming. Handles can't cross; the
-  shortest clip is 0.2 s. "Save clip" saves the part as a new .mp4. A narrow window keeps every button
+  shortest clip is 0.2 s. "Save clip" saves the part as a new .mp4; "Replace original" (1.32.1, see its section) puts it in the original's place. A narrow window keeps every button
   (icons only). Trimming the same video again shows its filmstrip at once. Since 1.32.0 holding a handle still zooms the bar in
   down to single frames (see the 1.32.0 section).
 - Make compatible copy: re-encodes to a standard H.264/AAC .mp4 that plays everywhere, upright.
@@ -1319,6 +1319,92 @@ in the built-in stress test). Public on GitHub: github.com/real4tk/FastViewer (M
   such a desktop at all, so the "before" isn't shown there.)
 - Tests: --case rightmenu, trimzoom (frames.mp4, or --pattern <file>: held still -> steps, handle jump, one picture = one frame,
   strip = viewer = first kept frame, saved clip.mp4, scroll at the end, fast move out, let go), savefolder, framemap.
+## No black frame between two videos (1.32.1)
+- The user saw one frame of black between two videos on the real screen. Found with a frame-by-frame screen recorder (Windows'
+  Desktop Duplication: every frame the screen showed, only inside the test window's viewing area, frames where another window
+  covers it skipped; a frame whose luminance spread is under 4 of 255 = one colour = a flash): 30 switches (selftest: 20 next,
+  10 previous, every 700 ms) through copies of the user's clips (Medal 2 and 4 tracks, iPhone H.264 and HEVC, two downloads)
+  in the 4tk look, preload 1: 1.30.0 0 / 0 (playing / paused), 1.31.0 6 / 6, 1.31.1 8 / 7, 1.32.0 7 / 7, 1.32.1 before the fix
+  10 / 7, after 0 / 0 (three runs). The flat frames were Windows' grey frame colour (43) or the look's #121212.
+- Cause (since 1.31.0, Player.cs): Reveal puts the old slot behind the cover first; its OwnVideo's zWatch took it off the video
+  window at once (Comp.Remove + Commit) and, with no other video on, VideoBack.Sync hid the whole video window (and put Windows'
+  frame back, FrameDrawn); the new slot's video was put on only at WPF's next frame (Unsettle -> CompositionTarget.Rendering ->
+  Place). DirectComposition commits take effect at once, so a screen frame fell between: FastViewer's see-through hole with
+  nothing behind it.
+- Fix: VideoBack.DetachSoon: a video that leaves the screen (behind the cover, not on top, outside the stage) stays on the video
+  window in a "leaving" list (its hole goes at once, so WPF fills there in its next frame unless the next video's hole is there);
+  Attach of the next video removes the leaving ones in the same Commit (Handovers). The coming slot is placed at once
+  (OwnVideo.PlaceNow from zWatch / opWatch: the switch and the new picture are one step). No video follows (a photo, the
+  grid): the leaving one goes after 3 WPF frames, or when a video on top is still waiting for its first picture (Expect), up
+  to 0.3 s; a 100 ms timer does the same when WPF draws no frames; FastViewer's window hidden or minimized: at once. A video
+  coming straight back (mini player, full screen) is taken out of the list and its new place committed. CloseOwn forgets a
+  leaving player's visual (Forget). Crossfade (fileTransition=Crossfade) already kept both on during the fade: unchanged.
+- Test: --case switchflash (Hunt1321.cs; folder of videos with a photo, --settings with the look): 2 x 30 switches (autoplay on,
+  then off): no video-to-video switch may hide the video window or leave it empty (VideoBack.Hides / EmptyCommits), then video ->
+  photo (the video window lets go) and minimize / restore. With --front the screen is recorded in the process (SwitchRecorder,
+  same method as above) and one frame of one colour fails it; flat_*.png pictures of such a frame and the frames around it.
+  --switch-old brings back the old hand-over (to show the test catches it): hidden 44 of 44 switches FAIL, on screen 14 flat
+  frames; the fix: 0 and 0 (hidden and --front, also with Crossfade and --motion full).
+- Speed (hidden --selftest 150, 4 rounds alternating, same folder): before median 3 ms / p90 4 ms, after 1 ms / 2 ms (the video
+  window is no longer hidden and shown again, nor Windows' frame put back, at every switch). Torture (400 switches every 60 ms):
+  clean, memory as before. Also checked: solo, screen, player; resizefast --front twice each, back to back with the old 1.32.1: the same (left/top edge drags 9 and 3 vs 2 and 14 pictures with the backdrop: noise; one picture when leaving the mini player in both builds, also entering it in the old one).
+
+## Replace original after a trim (1.32.1)
+- Replace.cs. Trim bar button TrimReplaceBtn ("Replace original", icon E8AB, style Outlined so it never looks like the accent Save
+  clip; between Cancel and Save clip; icon only under a 900 px bar). A click only opens a menu above it (ReplaceClicked): at another
+  speed the Keep speed switch row first, then a note (NoteRow: MenuHeading style, 12 px, TextDim, wrapped at 300) "The clip takes
+  the original's name and dates, so it stays in the same place in the folder, and keeps every sound track as it is. The original
+  goes to the Recycle Bin." and one item
+  "Replace <name>" (trimmed at 300 px, full name in its tip). No key does it; Enter stays Save clip. When it can't be done the menu
+  holds only the reason (CantReplace): not .mp4/.m4v/.mov/.3gp/.3g2 (the clip is an MP4; Windows reads all of these with its MP4
+  reader, so a .mov keeps its name), read-only, a network path, a drive that isn't Fixed (no Recycle Bin), not NTFS.
+- ReplaceOriginal: pauses, takes the handles, ExportSpeed and the remembered turn, EndTrim, then RunJob ("Replacing <name>", progress
+  and Cancel in the message): VideoConverter.Convert to "<file>.fvtrim.tmp" with ConvertOptions { Speed = ExportSpeed, KeepTracks =
+  true }: every sound track saved as its own track exactly as in the original, whatever the Sound setting says (user, 1.32.1:
+  replacing must never lose tracks; Save clip still follows the setting and mixes by default); check: Windows reads it (Probe),
+  length within max(0.3 s, 3%) of the part / speed, the same number of sound tracks as the original; VideoInfo.MovieTimes/WriteMovieTimes copy the original's mvhd creation and
+  modification times into the new file's mvhd, every tkhd and mdhd (in place, fixed-size fields: File Explorer's "Media created");
+  then on the window's thread every slot holding the file lets go (Stop, Source null) and FastViewer's own sound ends (EndOwnSound);
+  replacingFile is set so FolderWatch (RescanFolder and the Explorer-order answer) counts the file as there during the swap; the
+  swap runs as a foreground thread.
+- SwapReplace (the safe swap): created/modified/attributes read; CreateHardLink "<file>.fvkeep" (a second name for the original's
+  data; LinkCount via GetFileInformationByHandle must be 2; error 32/33 = "in use"); Recycle(file) (SHFileOperation allow-undo, the
+  same as Delete and Crop; retried 50 x 100 ms while a player lets go); link count still 2 = the bin holds it (1 = Windows deleted
+  it for good, e.g. too big for the bin: PutBack renames the link back, "kept as it is"); File.Move(temp, file) (retried 30 x 100 ms;
+  failure -> PutBack, the original back byte for byte with its dates, plus a note that the bin also holds a copy); SetCreationTimeUtc /
+  SetLastWriteTimeUtc exactly (not +10 ms: the new file is a new file record, so Windows' thumbnail cache sees a new file anyway;
+  RebuildCachedThumbnails runs as after a crop) and the attributes, read back; the link is deleted only while the bin still holds the
+  data under the other name. Every failure throws a message for the user; the temp file is always removed.
+- After: rotations / TurnMemory / resume place (ForgetPosition) / Info frame-rate cache / filmstrip and trim-zoom caches of that path
+  are dropped; the held slots load the file again from 0, paused (the trimmed clip, or after a failure the untouched original);
+  UpdateFacts; message "Replaced <name> with the clip (6.0 s). The original is in the Recycle Bin." with Show in folder, or "Couldn't
+  replace <name>: <reason>" / "Cancelled. <name> wasn't changed.". Songs: Trim isn't offered for music, so neither is this.
+- Trim bar sizing (SizeTrimBar): width up to 1100 (was 900); the buttons are measured after a layout pass and the rest goes to the
+  title (shown from 40 px), its icon (from 70 px) and the hint (from 260 px); under a 480 px bar Cancel is an X glyph (E711) and the
+  gaps are 4 px. Before, fixed widths left the title 13-20 px in a 420 px window.
+- Tests (hidden): --case replace (scratch folder from mkrp.ps1: gen.mp4 6 s red + 2 s blue with a tone and a creation_time, medal.mp4
+  2 tracks, medal3.mp4 3 tracks, tiktok.mp4 sound track first, iphone.mov H.264 turned, iphonehevc.mov HEVC, other.mkv, photos with
+  interleaved created/modified dates to 100 ns): the menu; five forced failures on gen.mp4 (replaceFailAt "convert" halfway, "check",
+  the file held open = in use, "move" after the original went to the bin, Cancel): each leaves the original's SHA-256, both dates,
+  attributes and Media created identical, nothing left behind, nothing in the bin (move: the one expected copy), the original on screen
+  again; then each video replaced for real (gen 1x, Medal 2 and 3 tracks, TikTok at 1.25x with Keep speed, both iPhone files): name,
+  created and modified to the tick, Media created, place by date / created / name and in the window's list unchanged, the bin copy =
+  the original's bytes under its own name with its dates, length right, the viewer showing the clip from 0 within 0.2-0.5 s, Windows'
+  thumbnail of gen.mp4 = the clip's blue (waits up to 8 s for the background rebuild), sound tracks kept (Medal 2 of 2, 4 of 4;
+  ffmpeg RMS per track over the same part: each track equals the original's own, -20.8/-20.8/silent/silent), and a Save clip of
+  the 4-track clip still comes out as 1 mixed track. All ok. --pattern realbin --real-bin did the same through the real Recycle Bin (checked
+  there with Shell.Application: own name, original folder, size and date; then moved back out). --case replacebar (per look via
+  barlooks.ps1: Photos dark/light, Clean, Glass, Midnight, the user's 4tk Custom; a 3-track clip so Sound shows): 9 window widths
+  1700-360, buttons fit and Save clip ends inside the bar, title never squeezed; pictures bar_<look>_<w>.png and menu_<look>.png.
+  Regression: trim, trimzoom, deletenext ok. keepspeed's check (Share.cs HuntKeepSpeed) read the 1.28 switch row's header as text and
+  expected the pre-1.28 "Save clip at 1.25x / normal speed" items (failed in 1.32.0 too): it now reads the row's screen-reader name
+  ("Keep speed (1.25x), off/on") and checks the current menus; all ok.
+- Visible test (30 Nov 00:24, user away, silent --front build, real Recycle Bin): scratch folder in a real File Explorer window sorted by
+  Date modified; real trim bar and real menu with the mouse; medal3.mp4 (4 tracks, 70 MB) -> 16 s clip in ~10 s (Explorer showed
+  medal3.mp4.fvtrim.tmp at the top while saving), same row and date after, 44.9 MB, 4 tracks; gen.mp4 -> its blue end: Explorer's
+  thumbnail turned from red to blue at once, same place. Both originals in the real bin with their own names, folder, size and date
+  (then moved back out, byte-identical).
+- Not verified: a drive where Windows asks before deleting for good (too big for the bin); the user's own Downloads folder view.
 ## Custom look (1.17.1, Settings > Custom look)
 - A fifth look built from any of the four (Start from) plus only what you change; "Like the look" leaves a
   setting to the base look. Stored in settings.ini (customBase, customName, custom.<part>=value) and synced
@@ -1386,7 +1472,7 @@ in the built-in stress test). Public on GitHub: github.com/real4tk/FastViewer (M
 - --hunt <dir> --case <name>: torture (thousands of fast switches with checks), edge, churn, big, dump,
   keys, dialog, rotate, loop, sizes, ghost, positions, saveclose, trim (drags, keys, play selection, saving), rates (every animation simulated at 60/144/240/500 Hz), toggles (menu buttons close their menu, keys undo themselves), scrub (fast time bar drags, the dot's smoothness), custom (the custom look end to end, with --settings), showcase (pictures of an example custom look), wheel (very fast switching through videos with the controls showing: delay per press, frame times, frame grabs), minivol (mini player volume number), tips (the tips switch, with --settings), miniclear (folder with a see-through PNG, a photo and a video: the mini player measured over white and black is fully clear around the PNG, normal for the rest, and no Windows frame in mini/full screen), preloadghost (every look: the window drawn with and without the hidden preloaded players must be pixel-identical, on a see-through PNG, photos and paused videos, in the window and the mini player), squishall (presses all ~220 buttons in the window and every Settings page: each must shrink and end exactly where it started; --look Glass --motion full), skipicons (saves the skip buttons at 4x per look), rotsave (1.20.0, scratch folder with plain.jpg 400x200 red square top-left, photo.png, photo.bmp; makes tag1.jpg, tag6.jpg and a 4000x3000 sideways phone.jpg with an embedded preview itself: rotates each with saving on, checks the file decoded fresh, orientation tag, date, Windows' thumbnail, Explorer's cache at 96 and 256 (Thumbs.FromCache; plain.jpg and photo.png skip the rebuild for comparison) and the reopened window), showmigrate (old Show lines -> new choice, what each choice lets through), taskbar, vturn (1.21.0, run twice with --rotations: video turns remembered and saved into MP4s at 90/180/270, Explorer thumbnail, date, playing position, leftovers), gridsearch (1.21.0), menus (1.21.0, also icons_<look>.png of the menu icons), switches (1.21.0), cover (1.20.0, scratch copies only: changes the cover of an ID3 2.3 song with a cover, a 2.4 song without, an untagged MP3 and a locked one; logs the cover read back by its own ID3 reader and by Windows, tags, playing position, leftover temp files, the music menu and Show music files; check the sound with ffmpeg -map 0:a -c copy -f md5 before/after), music (1.20.0: music shows at once, plays, tags/cover, 0.25x/5x on music and video, Copy frame logged, speed stepping, Speeds buttons saved; folder with song.mp3 (tagged, cover), plain.wav, clip.mp4, photo.jpg; use --settings), squish (Liquid Glass button squish frame by frame for taps of 0-278 ms, plus each Custom motion style's timing and curve; use --look Glass --motion full), share, crop, tracks (1.22.0, see Videos),
   away (1.23.0, see Polish release), convert, subs, addons, captions, smooth (1.24.0, see their section), burn, videomenu, captionsall (1.25.0),
-  sound, soundfix, ownsound, trimsound, keepspeed, speedstorm, speeddrag, loopsound (1.26.0, see Sound), rightmenu, trimzoom, savefolder, framemap (1.32.0),
+  sound, soundfix, ownsound, trimsound, keepspeed, speedstorm, speeddrag, loopsound (1.26.0, see Sound), rightmenu, trimzoom, savefolder, framemap (1.32.0), replace, replacebar, switchflash [--front] [--switch-old] (1.32.1),
   settingsplay, welcome, deletenext, skipnumbers, subedit, subeditfit, customcard, safetynet (--errors <file>), settingsclear, handover (1.27.0),
   overlap, audit (--pattern
   full|sizes|scales|contrast: renders every screen in all four looks and checks overlaps, clipped text, contrast,

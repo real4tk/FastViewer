@@ -4,6 +4,31 @@ FastViewer - what's new
 Version numbers: major.minor.patch. New features raise the middle number, bug fixes the last one.
 You can see which version you have in "..." -> Settings -> About.
 
+1.32.1  (29 Nov 2026)
+  New
+  - "Replace original" in the trim bar, next to Save clip: keep just the part between the handles under the
+    video's own name, instead of getting a separate file. The button only opens a small menu that says what
+    will happen; the replacing is the one item in it (Enter still means Save clip, so it never happens by
+    accident). The clip is saved and checked first; only then the video stops, the original goes to the
+    Recycle Bin (never deleted for good) and the clip takes its exact name, its created and modified dates and
+    the "Media created" date inside the file, so it keeps its place in a folder sorted by date or name.
+    FastViewer shows the trimmed video right away, at the same spot in the folder. Every sound track stays
+    exactly as in the original (a Medal clip keeps its game and mic tracks apart, whatever the Sound setting
+    says; Save clip still mixes them as before). Works at another speed with "Keep speed", for Medal clips,
+    iPhone videos (H.264 and HEVC) and any MP4 or MOV.
+    If anything goes wrong on the way (saving, the check, the file in use by another program, Cancel), the
+    original is left exactly as it was and a message says why. Songs can't be trimmed in FastViewer yet, so
+    this is for videos. For MKV/WebM/AVI (the clip is an MP4) and drives without a Recycle Bin the menu says why not.
+  Fixed
+  - Going from one video to the next or previous showed one frame of black (or grey) in between. Since 1.31.0 the
+    video plays in a window of its own behind FastViewer's, and on a switch the old video was taken off before the new
+    one was put on, so for one screen frame Windows showed what was behind the window. Now the next video is put on in
+    the same step that takes the last one off. Recorded frame by frame on the screen (30 switches through Medal clips,
+    iPhone videos and downloads, playing and paused, 4tk look): 1.31.0 to 1.32.1 showed 6 to 10 such frames per 30
+    switches; now none. 1.30.0 had none either. Switching got a little quicker too (median 1 ms instead of 3).
+  Changed
+  - The trim bar can be a little wider (up to 1100 instead of 900) and gives its title and hint the room the
+    buttons leave, so nothing is squeezed in a narrow window; in a very narrow one Cancel becomes an X.
 1.32.0  (29 Nov 2026)
   New
   - Right-click menu: right-click a photo, video or song for a menu at the mouse with everything from the "..." menus,

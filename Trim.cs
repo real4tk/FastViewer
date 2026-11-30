@@ -35,6 +35,7 @@ namespace FastViewer
         {
             OnClick("TrimPlayBtn", PlaySelection);
             OnClick("TrimSaveBtn", SaveClipClicked);
+            OnClick("TrimReplaceBtn", ReplaceClicked); // (Replace.cs, 1.32.1)
             OnClick("TrimCancelBtn", EndTrim);
             var bar = F<FrameworkElement>("TrimBar");
             bar.MouseLeftButtonDown += delegate(object o, MouseButtonEventArgs e) { e.Handled = true; }; // not a click on the video
@@ -154,13 +155,15 @@ namespace FastViewer
         void SizeTrimBar()
         {
             var bar = F<FrameworkElement>("TrimBar");
-            bar.Width = Math.Max(260, Math.Min(900, stage.ActualWidth - 32));
+            bar.Width = Math.Max(260, Math.Min(1100, stage.ActualWidth - 32)); // (1.32.1: 1100, was 900, for Replace original)
             bool narrow = bar.Width < 720;
+            // Replace original (1.32.1): its words go under 900 (the icon stays, its tip and name say it).
+            F<FrameworkElement>("TrimReplaceText").Visibility = bar.Width < 900 ? Visibility.Collapsed : Visibility.Visible;
+            F<FrameworkElement>("TrimReplaceIcon").Margin = new Thickness(0, 0, bar.Width < 900 ? 0 : 8, 0);
             // Sound (Tracks.cs): one more button, for a video with tracks to balance. The hint makes room for it; a
             // very narrow window has none (the remembered volumes still count).
             bool sound = trimLayout != null && trimLayout.Sources.Length >= 2 && bar.Width >= 370;
             F<FrameworkElement>("TrimSoundBtn").Visibility = sound ? Visibility.Visible : Visibility.Collapsed;
-            F<FrameworkElement>("TrimHint").Visibility = bar.Width < 880 || sound ? Visibility.Collapsed : Visibility.Visible;
             F<FrameworkElement>("TrimSoundText").Visibility = bar.Width < 800 ? Visibility.Collapsed : Visibility.Visible;
             F<FrameworkElement>("TrimSoundIcon").Margin = new Thickness(0, 0, bar.Width < 800 ? 0 : 8, 0);
             F<FrameworkElement>("TrimPlayText").Visibility = narrow ? Visibility.Collapsed : Visibility.Visible;
@@ -168,8 +171,22 @@ namespace FastViewer
             F<TextBlock>("TrimGifText").Text = narrow ? "GIF" : "Make GIF";
             F<FrameworkElement>("TrimShareText").Visibility = narrow ? Visibility.Collapsed : Visibility.Visible;
             F<FrameworkElement>("TrimShareIcon").Margin = new Thickness(0, 0, narrow ? 0 : 8, 0);
-            F<FrameworkElement>("TrimText").Visibility = sound && bar.Width < 400 ? Visibility.Collapsed : Visibility.Visible; // (the times under the handles still say it)
-            F<FrameworkElement>("TrimIcon").Visibility = bar.Width < (sound ? 480 : 440) ? Visibility.Collapsed : Visibility.Visible;
+            // 1.32.1: the title, its icon and the hint get what the buttons leave (measured, so every look's font fits):
+            // the hint only with room for most of it, the icon from 70 px, the title from 40 (the times under the handles
+            // still say it). Before, fixed widths squeezed the title to 13 px in a narrow window.
+            var buttons = (StackPanel)F<FrameworkElement>("TrimSaveBtn").Parent;
+            // A very narrow bar: Cancel is an X (its tip and name still say Cancel) and the gaps shrink to 4.
+            bool tight = bar.Width < 480;
+            var cancel = F<Button>("TrimCancelBtn");
+            if (tight != cancel.Content is Glyph) cancel.Content = tight ? (object)new Glyph { Code = "", Size = 12 } : "Cancel";
+            System.Windows.Automation.AutomationProperties.SetName(cancel, "Cancel");
+            foreach (var b in buttons.Children.OfType<FrameworkElement>().Skip(1)) b.Margin = new Thickness(tight ? 4 : 6, 0, 0, 0);
+            buttons.UpdateLayout(); // (the words just hidden or shown above count only after a layout pass)
+            buttons.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            double room = bar.Width - 30 - buttons.DesiredSize.Width - 12; // padding + edge, the title's own margin
+            F<FrameworkElement>("TrimHint").Visibility = room - 26 < 260 ? Visibility.Collapsed : Visibility.Visible;
+            F<FrameworkElement>("TrimIcon").Visibility = room < 70 + 26 ? Visibility.Collapsed : Visibility.Visible;
+            F<FrameworkElement>("TrimText").Visibility = room < 40 ? Visibility.Collapsed : Visibility.Visible;
         }
 
         // Puts the handles, the dimmed parts, the playhead and the times where they belong.

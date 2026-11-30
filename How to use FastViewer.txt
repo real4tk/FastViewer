@@ -33,6 +33,11 @@ Trimming a video
   picture in the strip is one frame: then the handle jumps a whole frame at a time, so you can pick the
   exact first and last frame with the mouse. Move fast or let go to zoom back out.
   "Play selection" plays just that part; "Save clip" saves it as a new video.
+  "Replace original" (next to Save clip) keeps just that part under the video's own name instead: it asks
+  first, then the clip takes the original's name and dates (so it stays in the same place in a folder sorted
+  by date), every sound track is kept as it is (Medal's game and mic stay apart), and the original goes to
+  the Recycle Bin. If anything goes wrong, the original stays as it was.
+  For MP4 and MOV videos on your own drives.
   Keys: Left / Right move a handle one frame (Shift: one second), Tab picks the other handle,
   Space plays, Enter saves, Esc cancels.
   "Make GIF" saves that part as an animated GIF. "Send to Discord" makes it fit in 20, 50 or 500 MB
@@ -103,7 +108,7 @@ Handy keys
   J / L                skip back / forward (length set in Settings)
   , / .                one frame back / forward
   [  ]  \              A-B loop: set start, set end, stop
-  Ctrl + T             trim: save part of a video as a new file, a GIF or a Discord-sized copy
+  Ctrl + T             trim: save part of a video as a new file (or in its place), a GIF or a Discord-sized copy
   C                    crop a photo or video
   S                    subtitles on / off
   Ctrl + E             edit subtitles
