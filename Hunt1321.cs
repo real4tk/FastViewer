@@ -151,12 +151,25 @@ namespace FastViewer
 
         readonly IntPtr hwnd;
         readonly string outDir;
+        public string OutDir { get { return outDir; } }
         volatile bool stop;
         Thread thread;
         public int Frames, Flat, Covered, Saved;
+        public Stopwatch Clock;                      // (1.33.0: the test's own clock, so frame times match its marks)
+        public bool Follow;                          // (1.33.0, --case miniflash: the window's area looked up every frame, it changes size)
         public bool Ran;
+        // (1.33.0 diagnosis: DumpArea = a fixed screen area (e.g. the big window and some room around it); each Dump() saves
+        // that area at half size for the next DumpCount frames, plus the frame before, as d<step>_<ms>.png.)
+        public bool HasDumpArea; public int DumpL, DumpT, DumpR, DumpB, DumpCount = 10;
+        volatile int dumpLeft; volatile string dumpTag;
+        public void Dump(string tag) { dumpTag = tag; dumpLeft = DumpCount; }
+        public int Ambiguous;
+        public long JudgeFrom;                       // (1.33.0) frames before this time (the window opening) aren't judged
+        public int Mostly;                           // (1.33.0) frames where one colour covers over 60% of the area (a partial dark frame)
+        readonly List<string> mostlyAt = new List<string>();                        // frames taken while the window changed size: not judged
         public string Trouble;
         readonly List<string> flatAt = new List<string>();
+        byte[] lastDump; long lastDumpAt;
 
         public SwitchRecorder(IntPtr window, string folder) { hwnd = window; outDir = folder; }
         public void Start() { thread = new Thread(Run) { IsBackground = true, Name = "Screen recorder" }; thread.Start(); }
@@ -165,8 +178,9 @@ namespace FastViewer
         {
             get
             {
-                return Trouble != null ? "recorder failed: " + Trouble : Frames + " frames recorded, " + Flat + " of one colour, " + Covered + " covered" +
-                    (flatAt.Count > 0 ? " (one-colour frames at " + string.Join(", ", flatAt.Take(20)) + ")" : "");
+                return Trouble != null ? "recorder failed: " + Trouble : Frames + " frames recorded, " + Flat + " of one colour, " + Covered + " covered, " + Ambiguous + " taken while the window changed size (not judged)" +
+                    (flatAt.Count > 0 ? " (one-colour frames at " + string.Join(", ", flatAt.Take(20)) + ")" : "") +
+                    "; " + Mostly + " mostly one colour" + (mostlyAt.Count > 0 ? " (at " + string.Join(", ", mostlyAt.Take(20)) + ")" : "");
             }
         }
 
@@ -186,23 +200,24 @@ namespace FastViewer
                 int hr = Fn<DupOut>(output1, 22)(output1, device, out dup);
                 if (hr < 0) throw new Exception("duplication refused 0x" + hr.ToString("X8"));
                 Ran = true;
-                RECT area = new RECT(); var clock = Stopwatch.StartNew(); long areaAt = -1000; bool covered = false;
+                RECT area = new RECT(); var clock = Clock ?? Stopwatch.StartNew(); long areaAt = -1000; bool covered = false;
                 uint stW = 0, stH = 0;
                 byte[] prev = null; int prevW = 0, prevH = 0; string pending = null;
                 while (!stop)
                 {
-                    if (clock.ElapsedMilliseconds - areaAt > 300)
+                    if (Follow || clock.ElapsedMilliseconds - areaAt > 300)
                     {
                         areaAt = clock.ElapsedMilliseconds;
                         RECT c; GetClientRect(hwnd, out c);
                         var pt = new POINT(); ClientToScreen(hwnd, ref pt);
-                        area = new RECT { Left = Math.Max(dl, pt.X + 70), Top = Math.Max(dt, pt.Y + 60), Right = Math.Min(dr, pt.X + c.Right - 70), Bottom = Math.Min(db, pt.Y + c.Bottom - 120) };
+                        area = JudgeArea(pt.X, pt.Y, c.Right, c.Bottom, dl, dt, dr, db);
                         covered = !IsWindowVisible(hwnd);
                         foreach (var p in new[] { new POINT { X = (area.Left + area.Right) / 2, Y = (area.Top + area.Bottom) / 2 }, new POINT { X = area.Left + 5, Y = area.Top + 5 }, new POINT { X = area.Right - 5, Y = area.Bottom - 5 } })
                             if (GetAncestor(WindowFromPoint(p), 2) != hwnd) covered = true;
                     }
                     int w = area.Right - area.Left, h = area.Bottom - area.Top;
-                    if (w < 40 || h < 40) { Thread.Sleep(20); continue; }
+                    bool judge = w >= 40 && h >= 40; // (the mini player: too small to judge, but dumped)
+                    if (!judge && !HasDumpArea) { Thread.Sleep(20); continue; }
                     IntPtr res;
                     hr = Fn<Acquire>(dup, 8)(dup, 100, info, out res);
                     if (hr == unchecked((int)0x887A0027)) continue;
@@ -215,30 +230,63 @@ namespace FastViewer
                         if (Fn<QI>(res, 0)(res, ref iidTex, out tex) < 0) continue;
                         try
                         {
-                            if (staging == IntPtr.Zero || stW < w || stH < h)
+                            int fw = dr - dl, fh = db - dt;
+                            if (staging == IntPtr.Zero || stW < fw || stH < fh)
                             {
                                 Release(staging);
-                                var d = new TexDesc { Width = (uint)w, Height = (uint)h, MipLevels = 1, ArraySize = 1, Format = 87, SampleCount = 1, Usage = 3, CPUAccessFlags = 0x20000 };
+                                var d = new TexDesc { Width = (uint)fw, Height = (uint)fh, MipLevels = 1, ArraySize = 1, Format = 87, SampleCount = 1, Usage = 3, CPUAccessFlags = 0x20000 };
                                 if (Fn<CreateTex>(device, 5)(device, ref d, IntPtr.Zero, out staging) < 0) throw new Exception("no staging texture");
-                                stW = (uint)w; stH = (uint)h;
+                                stW = (uint)fw; stH = (uint)fh;
                             }
-                            var box = new Box { Left = (uint)(area.Left - dl), Top = (uint)(area.Top - dt), Right = (uint)(area.Right - dl), Bottom = (uint)(area.Bottom - dt), Back = 1 };
+                            var box = new Box { Left = 0, Top = 0, Right = (uint)fw, Bottom = (uint)fh, Back = 1 }; // (the whole screen: the area is looked up again after the frame)
                             Fn<CopyRegion>(context, 46)(context, staging, 0, 0, 0, 0, tex, 0, ref box);
                         }
                         finally { Release(tex); }
                     }
                     finally { Release(res); Fn<Fn0>(dup, 14)(dup); }
                     if (present == 0) continue;
+                    // The window's area now, after the frame: changed meanwhile = the frame may show either: not judged.
+                    RECT a2;
+                    {
+                        RECT c2; GetClientRect(hwnd, out c2);
+                        var pt2 = new POINT(); ClientToScreen(hwnd, ref pt2);
+                        a2 = JudgeArea(pt2.X, pt2.Y, c2.Right, c2.Bottom, dl, dt, dr, db);
+                    }
+                    bool ambiguous = a2.Left != area.Left || a2.Top != area.Top || a2.Right != area.Right || a2.Bottom != area.Bottom;
                     Mapped m;
                     if (Fn<MapFn>(context, 14)(context, staging, 0, 1, 0, out m) < 0) continue;
+                    if (HasDumpArea)
+                    {
+                        int L = Math.Max(dl, DumpL), T = Math.Max(dt, DumpT), R = Math.Min(dr, DumpR), B = Math.Min(db, DumpB);
+                        int qw = (R - L) / 2, qh = (B - T) / 2;
+                        var dp = new byte[qw * qh * 3];
+                        var drow = new byte[(R - L) * 4];
+                        for (int y = 0; y < qh; y++)
+                        {
+                            int sy = T - dt + y * 2;
+                            Marshal.Copy(m.Data + (int)(sy * m.RowPitch) + (L - dl) * 4, drow, 0, drow.Length);
+                            for (int x = 0; x < qw; x++) { int o = (y * qw + x) * 3, i = x * 8; dp[o] = drow[i]; dp[o + 1] = drow[i + 1]; dp[o + 2] = drow[i + 2]; }
+                        }
+                        string tag = dumpTag;
+                        if (dumpLeft > 0 && tag != null)
+                        {
+                            if (dumpLeft == DumpCount && lastDump != null) SavePng(Path.Combine(outDir, "d" + tag + "_" + lastDumpAt + "_prev.png"), lastDump, qw, qh);
+                            SavePng(Path.Combine(outDir, "d" + tag + "_" + clock.ElapsedMilliseconds + (ambiguous ? "_amb" : "") + ".png"), dp, qw, qh);
+                            dumpLeft--;
+                        }
+                        lastDump = dp; lastDumpAt = clock.ElapsedMilliseconds;
+                    }
+                    if (!judge) { Fn<UnmapFn>(context, 15)(context, staging, 0); continue; }
                     double sum = 0, sum2 = 0; int n = 0, cx = w / 2, cy = h / 2, sw = w / 4, sh = h / 4;
+                    var bins = new int[32];
+                    int ox = area.Left - dl, oy = area.Top - dt;
                     var pic = new byte[sw * sh * 3];
                     var row = new byte[w * 4];
                     for (int y = 0; y < h; y += 2)
                     {
                         bool stat = y % 6 == 0, small = y % 4 == 0 && y / 4 < sh;
                         if (!stat && !small) continue;
-                        Marshal.Copy(m.Data + (int)(y * m.RowPitch), row, 0, w * 4);
+                        Marshal.Copy(m.Data + (int)((y + oy) * m.RowPitch) + ox * 4, row, 0, w * 4);
                         if (small) for (int x = 0; x < sw; x++) { int o = (y / 4 * sw + x) * 3, i = x * 16; pic[o] = row[i]; pic[o + 1] = row[i + 1]; pic[o + 2] = row[i + 2]; }
                         if (stat)
                             for (int x = 0; x < w; x += 6)
@@ -247,12 +295,22 @@ namespace FastViewer
                                 int i = x * 4;
                                 double l = 0.114 * row[i] + 0.587 * row[i + 1] + 0.299 * row[i + 2];
                                 sum += l; sum2 += l * l; n++;
+                                bins[Math.Min(31, (int)(l / 8))]++;
                             }
                     }
                     Fn<UnmapFn>(context, 15)(context, staging, 0);
                     double mean = sum / n, spread = Math.Sqrt(Math.Max(0, sum2 / n - mean * mean));
                     Frames++;
+                    if (clock.ElapsedMilliseconds < JudgeFrom) { prev = null; continue; }
                     if (covered) { Covered++; prev = null; continue; }
+                    if (ambiguous) { Ambiguous++; continue; }
+                    int top = 0; for (int b = 0; b < 32; b++) top = Math.Max(top, bins[b] + (b > 0 ? bins[b - 1] : 0)); // (two neighbouring bins: one colour ±8)
+                    if (spread >= 4 && n > 0 && top > n * 0.6)
+                    {
+                        Mostly++;
+                        mostlyAt.Add(clock.ElapsedMilliseconds + " ms (" + (100 * top / n) + "%)");
+                        if (Saved < 20) { Saved++; SavePng(Path.Combine(outDir, "mostly" + Mostly.ToString("000") + "_" + clock.ElapsedMilliseconds + ".png"), pic, sw, sh); }
+                    }
                     if (spread < 4)
                     {
                         Flat++;
@@ -274,6 +332,78 @@ namespace FastViewer
             {
                 Release(staging); Release(dup); Release(output1); Release(output); Release(adapter); Release(dxgiDevice); Release(context); Release(device);
                 Marshal.FreeHGlobal(info); Marshal.FreeHGlobal(desc);
+            }
+        }
+
+        // The stage without the bars; with Follow, a small window (the mini player, no bars) whole but its edges.
+        RECT JudgeArea(int x, int y, int cw, int ch, int dl, int dt, int dr, int db)
+        {
+            bool small = Follow && cw < 700;
+            int il = small ? 4 : 70, it = small ? 4 : 60, ir = small ? 4 : 70, ib = small ? 4 : 120;
+            return new RECT { Left = Math.Max(dl, x + il), Top = Math.Max(dt, y + it), Right = Math.Min(dr, x + cw - ir), Bottom = Math.Min(db, y + ch - ib) };
+        }
+
+        // 1.33.0: the strict judge of the dumps (Dump): for each change (d<NN><in|out>_<ms>.png; _prev = the frame before it,
+        // the last = settled), the share of pixels that match NEITHER the picture before NOR the settled one. A mix of old
+        // and new (one window already moved, the other a frame later) scores low, and so does whatever is behind the window
+        // (the "mostly one colour" check above can't tell a dark desktop from a dark frame); a dark or empty frame scores high.
+        // Measured 12 Dec 2026, --case miniflash --front: 1.32.1 going in 78-90%, 1.33 before the fix up to 27%, fixed <= 3%
+        // (the moving line in the test video). Coming out, the big video a frame before its bars: up to ~8%.
+        // mixed: frames with part of the picture already new and much of it still old (over 15% of the pixels that change
+        // still old, over 5% already new): e.g. the window grown and its bars drawn, the stage still showing what was behind.
+        // 1.32.1 coming out of the mini player: 7-8 a run (old ~80%, new ~6%); 1.33.0: 0 (100% old, then 93-99% new).
+        public static int NewPixelFrames(string dir, double limit, out double worstIn, out double worstOut, out string notes, out int mixed)
+        {
+            worstIn = worstOut = 0; int bad = 0; mixed = 0; var list = new List<string>();
+            var re = new System.Text.RegularExpressions.Regex(@"^d(\d\d)(in|out)_(\d+)(_prev|_amb)?\.png$");
+            var groups = Directory.GetFiles(dir, "d*.png").Select(f => new { f, m = re.Match(Path.GetFileName(f)) }).Where(x => x.m.Success)
+                .GroupBy(x => x.m.Groups[1].Value + x.m.Groups[2].Value).OrderBy(g => g.Key);
+            foreach (var g in groups)
+            {
+                var prevF = g.FirstOrDefault(x => x.m.Groups[4].Value == "_prev");
+                var frames = g.Where(x => x.m.Groups[4].Value != "_prev").OrderBy(x => long.Parse(x.m.Groups[3].Value)).ToList();
+                if (prevF == null || frames.Count < 3) continue;
+                int w, h, w2, h2;
+                var before = LoadPng(prevF.f, out w, out h);
+                var after = LoadPng(frames[frames.Count - 1].f, out w2, out h2);
+                if (w != w2 || h != h2) continue;
+                bool isIn = g.Key.EndsWith("in");
+                foreach (var fr in frames.Take(frames.Count - 1))
+                {
+                    int fw, fh; var p = LoadPng(fr.f, out fw, out fh);
+                    if (fw != w || fh != h) continue;
+                    int n = 0, odd = 0, diff = 0, isOld = 0, isNew = 0;
+                    for (int i = 0; i < p.Length; i += 6)
+                    {
+                        n++; bool nb = NearPx(p, before, i), na = NearPx(p, after, i);
+                        if (!nb && !na) odd++;
+                        if (!NearPx(before, after, i)) { diff++; if (nb && !na) isOld++; if (na && !nb) isNew++; }
+                    }
+                    if (diff > n / 50 && isOld > diff * 0.15 && isNew > diff * 0.05) { mixed++; list.Add(Path.GetFileName(fr.f) + " mixed (old " + (100 * isOld / diff) + "%, new " + (100 * isNew / diff) + "%)"); }
+                    double share = (double)odd / Math.Max(1, n);
+                    if (isIn) worstIn = Math.Max(worstIn, share); else worstOut = Math.Max(worstOut, share);
+                    if (share > limit) { bad++; list.Add(Path.GetFileName(fr.f) + " " + (share * 100).ToString("0") + "%"); }
+                }
+            }
+            notes = string.Join(", ", list.Take(10));
+            return bad;
+        }
+
+        static bool NearPx(byte[] a, byte[] b, int i)
+        {
+            return Math.Abs(a[i] - b[i]) <= 30 && Math.Abs(a[i + 1] - b[i + 1]) <= 30 && Math.Abs(a[i + 2] - b[i + 2]) <= 30;
+        }
+
+        static byte[] LoadPng(string f, out int w, out int h)
+        {
+            using (var b = new System.Drawing.Bitmap(f))
+            {
+                w = b.Width; h = b.Height;
+                var d = b.LockBits(new System.Drawing.Rectangle(0, 0, w, h), System.Drawing.Imaging.ImageLockMode.ReadOnly, System.Drawing.Imaging.PixelFormat.Format24bppRgb);
+                var o = new byte[w * h * 3];
+                for (int y = 0; y < h; y++) Marshal.Copy(d.Scan0 + y * d.Stride, o, y * w * 3, w * 3);
+                b.UnlockBits(d);
+                return o;
             }
         }
 

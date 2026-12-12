@@ -368,6 +368,13 @@ namespace FastViewer
         long expectAt, leftAt;
         bool flushHooked;
         public static int Handovers, Flushes, Hides, EmptyCommits; // (tests: --case switchflash)
+        public static double StepMs;                 // (tests: --case miniflash)
+        [StructLayout(LayoutKind.Sequential)] struct MonInfo { public int Size; public RECT Monitor, Work; public uint Flags; }
+        [DllImport("user32.dll", EntryPoint = "GetMonitorInfoW")] static extern bool GetMonInfo(IntPtr monitor, ref MonInfo info);
+        [DllImport("user32.dll")] static extern IntPtr MonitorFromRect(ref RECT r, int flags);
+        [DllImport("user32.dll")] static extern bool IsZoomed(IntPtr h);
+        public Action PendingPlace;                  // 1.33.0: run where the video window takes FastViewer's next size (see OwnVideo.Spot)
+        public IntPtr VideoHandle { get { return owner == null ? IntPtr.Zero : owner.Handle; } } // (tests: --case miniflash)
         public static bool OldWay;                   // (tests: --switch-old, the hand-over as before 1.32.1, to show the test catches it)
 
         public void DetachSoon(OwnVideo v, IntPtr visual)
@@ -499,16 +506,22 @@ namespace FastViewer
         [DllImport("dwmapi.dll")] static extern int DwmExtendFrameIntoClientArea(IntPtr h, int[] margins);
         [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr h, int msg, IntPtr wp, IntPtr lp);
         [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
+        static readonly bool ShadowOld = System.Linq.Enumerable.Contains(Environment.GetCommandLineArgs(), "--shadow-old"); // (tests)
         void Shadow(bool on)
         {
             if (owner == null || on == shadowOn) return;
-            shadowOn = on;
+            // 1.33.0: switched off, the flag goes after the frame change: during it WM_NCCALCSIZE still answers "all of it is
+            // picture", so the client area never changes size (it did for a moment, and the video window showed only its
+            // background: a frame of the stage's colour when going into the mini player, --case miniflash --front).
+            bool flagLate = !on && !ShadowOld;
+            if (!flagLate) shadowOn = on;
             IntPtr o = owner.Handle;
             long style = (long)GetWindowLongPtr(o, -16);
             style = on ? style | 0x40000 : style & ~0x40000L; // WS_THICKFRAME
             SetWindowLongPtr(o, -16, (IntPtr)style);
             try { DwmExtendFrameIntoClientArea(o, on ? new[] { 1, 1, 1, 1 } : new[] { 0, 0, 0, 0 }); } catch { }
             SetWindowPos(o, IntPtr.Zero, 0, 0, 0, 0, NoMove | NoSize | NoZ | NoActivate | NoOwnerZ | 0x20); // SWP_FRAMECHANGED
+            if (flagLate) shadowOn = false;
             if (on) SendMessage(o, 0x86, (IntPtr)(GetForegroundWindow() == hwnd ? 1 : 0), IntPtr.Zero); // WM_NCACTIVATE: FastViewer's
         }
 
@@ -715,8 +728,38 @@ namespace FastViewer
             {
                 int b = IntPtr.Size * 2;
                 int x = Marshal.ReadInt32(lp, b), y = Marshal.ReadInt32(lp, b + 4), cx = Marshal.ReadInt32(lp, b + 8), cy = Marshal.ReadInt32(lp, b + 12), flags = Marshal.ReadInt32(lp, b + 16);
+                // 1.33.0: the picture's place for the new size goes in this same step (the mini player and back). Placed just
+                // BEFORE the resize: committing takes ~0.03 ms and shows at the next screen frame, while the resize itself
+                // takes effect at once and then spends 1-2 ms on messages; this way both land together.
+                if ((flags & NoSize) == 0 && PendingPlace != null)
+                {
+                    long placeAt = Stopwatch.GetTimestamp();
+                    // (Not used up: Windows may size in steps, e.g. maximizing gives the whole screen first and the work area
+                    // after; MoveAtOnce clears it once its move is done.)
+                    PendingPlace();
+                    if (ViewerWindow.Trace != null && ViewerWindow.TraceClock != null) ViewerWindow.Trace.Add(ViewerWindow.TraceClock.Elapsed.TotalMilliseconds.ToString("0.0") + " video window: pre-placed, resizing");
+                    StepMs = Math.Max(StepMs, (Stopwatch.GetTimestamp() - placeAt) * 1000.0 / Stopwatch.Frequency); // (tests)
+                }
                 if ((flags & (NoMove | NoSize)) != (NoMove | NoSize) && (flags & NoMove) == 0 && (flags & NoSize) == 0)
-                    SetWindowPos(owner.Handle, IntPtr.Zero, x + dx, y + dy, Math.Max(1, cx + dw), Math.Max(1, cy + dh), NoZ | NoActivate | NoOwnerZ);
+                {
+                    int vx = x + dx, vy = y + dy, vw = cx + dw, vh = cy + dh;
+                    // 1.33.0: becoming maximized, FastViewer's window hangs over the screen's edges by its border and its inside
+                    // ends at the taskbar; sized to the whole window here, the video window was cut to that inside ~10 ms later
+                    // by Sync, a second step after the picture was placed (--case miniflash --front, out to maximized).
+                    if ((flags & 0x8000) != 0 && IsZoomed(hwnd)) // SWP_STATECHANGED
+                    {
+                        var mi = new MonInfo { Size = Marshal.SizeOf(typeof(MonInfo)) };
+                        var pr = new RECT { Left = x, Top = y, Right = x + cx, Bottom = y + cy };
+                        if (GetMonInfo(MonitorFromRect(ref pr, 2), ref mi))
+                        {
+                            int ol = Math.Max(0, mi.Monitor.Left - x), ot = Math.Max(0, mi.Monitor.Top - y), or = Math.Max(0, x + cx - mi.Monitor.Right), ob = Math.Max(0, y + cy - mi.Monitor.Bottom);
+                            int l = Math.Max(x, mi.Work.Left - ol), t = Math.Max(y, mi.Work.Top - ot), r = Math.Min(x + cx, mi.Work.Right + or), bt = Math.Min(y + cy, mi.Work.Bottom + ob);
+                            if (r > l && bt > t) { vx = l; vy = t; vw = r - l; vh = bt - t; }
+                        }
+                    }
+                    SetWindowPos(owner.Handle, IntPtr.Zero, vx, vy, Math.Max(1, vw), Math.Max(1, vh), NoZ | NoActivate | NoOwnerZ);
+                    if (PendingPlace != null && ViewerWindow.Trace != null && ViewerWindow.TraceClock != null) ViewerWindow.Trace.Add(ViewerWindow.TraceClock.Elapsed.TotalMilliseconds.ToString("0.0") + " video window: resized");
+                }
                 else if ((flags & NoMove) == 0 && (flags & NoSize) != 0)
                     SetWindowPos(owner.Handle, IntPtr.Zero, x + dx, y + dy, 0, 0, NoZ | NoActivate | NoOwnerZ | NoSize);
                 else if ((flags & NoMove) != 0 && (flags & NoSize) == 0) // (1.31.1: a new size at the same place, also in step)
@@ -1524,7 +1567,45 @@ namespace FastViewer
         int calmFrames;
         Matrix lastM = new Matrix(0, 0, 0, 0, 0, 0);
         Rect lastClip = Rect.Empty;
+        public static long PlacedAt; public static Rect PlacedClip;   // (tests: when and where the last picture was placed)
         public Rect Hole = Rect.Empty;               // window units: where FastViewer's window is see-through for it
+
+        // 1.33.0: where the picture sits (window pixels), for putting it at its next place in the SAME step as the window's
+        // new size (the mini player and back, ViewerWindow.MoveAtOnce): VideoBack commits it right where it resizes the
+        // video window. Place then checks it as usual a moment later (the hole in the window follows there).
+        public sealed class Spot { public string File; public Matrix Full; public Rect Clip; public int Turn; }
+        public Spot CurrentSpot() { return attached && mode == 2 ? new Spot { File = File, Full = lastM, Clip = lastClip, Turn = turn } : null; }
+        public int Turn { get { return turn; } }
+
+        // A window whose stage is all of it (the mini player, cw x ch pixels, d pixels per WPF unit): the picture fitted as
+        // Fit does. None when the picture is turned (by its tag or by you): Place does those.
+        public Spot FillSpot(int cw, int ch, double d) { return FitSpot(new Rect(0, 0, cw, ch), d); }
+
+        // The picture fitted (not zoomed) into an area of the window, in pixels: the stage, which is also its clip.
+        public Spot FitSpot(Rect area, double d)
+        {
+            if (!attached || mode != 2 || turn != 0 || natW <= 0 || natH <= 0 || picW <= 0 || picH <= 0 || area.IsEmpty) return null;
+            if (Math.Abs(lastM.M12) > 1e-6 || Math.Abs(lastM.M21) > 1e-6 || lastM.M11 <= 0 || lastM.M22 <= 0) return null;
+            double k = Math.Min(area.Width / d / natW, area.Height / d / natH);
+            if (StretchDirection == StretchDirection.DownOnly) k = Math.Min(1, k);
+            double w = natW * k * d, h = natH * k * d, cx = area.Left + area.Width / 2, cy = area.Top + area.Height / 2;
+            var box = new Rect(new Point(Math.Round(cx - w / 2), Math.Round(cy - h / 2)), new Point(Math.Round(cx + w / 2), Math.Round(cy + h / 2)));
+            var full = new Matrix(box.Width / picW, 0, 0, box.Height / picH, box.Left, box.Top);
+            return new Spot { File = File, Full = full, Clip = area };
+        }
+
+        public void PrePlace(Spot s)
+        {
+            if (s == null || !attached || mode != 2 || outer == IntPtr.Zero || innerVis == IntPtr.Zero) return;
+            Comp.Matrix(innerVis, s.Full);
+            Comp.Clip(outer, s.Clip);
+            Comp.Commit();
+            lastM = new Matrix(0, 0, 0, 0, 0, 0); // (Place commits its own a moment later and moves the hole with it)
+            PrePlaced++;
+            PlacedAt = Stopwatch.GetTimestamp(); PlacedClip = s.Clip;
+        }
+        public static int PrePlaced;                 // (tests: --case miniflash)
+
         DispatcherTimer watchTimer;
         System.ComponentModel.DependencyPropertyDescriptor zWatch, opWatch;
 
@@ -1664,6 +1745,7 @@ namespace FastViewer
             Comp.Clip(outer, clip);
             if (!attached) { if (!back.Attach(this, outer)) return false; attached = true; Note("own player shows " + Path.GetFileName(File)); }
             else Comp.Commit();
+            PlacedAt = Stopwatch.GetTimestamp(); PlacedClip = clip; // (tests: --case miniflash)
             Matrix inv = dev; inv.Invert();
             vis.Transform(inv);
             Hole = vis;
@@ -1691,6 +1773,9 @@ namespace FastViewer
             var win = Window.GetWindow(this);
             if (win != null) VideoBack.For(win).DetachSoon(this, outer);
         }
+
+        // 1.33.0: the mini player and back: placed in the same step as the window's new size (ViewerWindow.MoveAtOnce).
+        public void PlaceRightNow() { if (mode != 2 || outer == IntPtr.Zero) return; try { Place(); } catch { } }
 
         void PlaceNow()
         {

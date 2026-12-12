@@ -35,6 +35,8 @@ namespace FastViewer
         {
             if (args.Length >= 4 && args[0] == "--parakeet") { Environment.ExitCode = Parakeet.Child(args); return; } // 1.28.0: the hidden Parakeet captions writer (Parakeet.cs)
             if (args.Length >= 4 && args[0] == "--isolate") { Environment.ExitCode = Vocals.Child(args); return; } // the hidden helper of voice isolation (Vocals.cs)
+            if (UpdateArgs.AnswerSelfCheck(args)) return; // 1.33.0: an updater's start-up check (Updates.cs): answer and quit
+            args = UpdateArgs.Take(args); // 1.33.0: started by FastViewer 2.0 going back (its --fv-updated hand-over)
             args = AfterJam(args); // (1.30.0 round 3: started again by a FastViewer whose video pipeline was stuck: Jam.cs)
             if (SingleInstance.TryForward(args)) return; // a FastViewer waiting in the background shows the file
             if (args.Any(a => a.StartsWith("--") && a != "--updated")) TestSilence.Start(); // 1.29.0: test runs make no sound at all (TestSilence.cs)
@@ -507,6 +509,7 @@ namespace FastViewer
                 if (args[i] == "--selftest" && i + 1 < args.Length) selfTestInterval = int.Parse(args[++i]);
                 else if (args[i] == "--snap" && i + 1 < args.Length) snapDir = args[++i];
                 else if (args[i] == "--front") testInFront = true;
+                else if (args[i] == "--dump-frames" || args[i] == "--mini-hole-old" || args[i] == "--shadow-old" || args[i] == "--mini-caption-old" || args[i].StartsWith("--mini-sync=")) { } // (--case miniflash --front: read by Hunt133.cs / Mini.cs)
                 else if (args[i] == "--switch-old") VideoBack.OldWay = true; // (1.32.1 test: the old hand-over between videos)
                 else if (args[i] == "--own-sound-off") ownSoundOff = true;     // sound as before 1.26, for comparing
                 else if (args[i] == "--waveout") Wasapi.Off = true; // 1.31.0: the old sound output, for comparing
@@ -519,6 +522,8 @@ namespace FastViewer
                 else if (args[i] == "--update-feed" && i + 1 < args.Length) updateFeed = args[++i];
                 else if (args[i] == "--update-test") updateTestAccept = true;
                 else if (args[i] == "--update-page" && i + 1 < args.Length) updatePage = args[++i];
+                else if (args[i] == "--update-again") updateTestAgain = true;
+                else if (args[i] == "--update-betas") updateTestBetas = true; // (as Shift + Check now: test versions too)
                 else if (args[i] == "--updated") { } // restarted by the updater (see InstallUpdate)
                 else if (args[i] == "--motion" && i + 1 < args.Length) { var m = args[++i].ToLowerInvariant(); motionOverride = m == "full" ? "Full" : m == "reduced" ? "Reduced" : "Off"; }
                 else if (args[i] == "--positions" && i + 1 < args.Length) { PositionsFile = args[++i]; positionsOverride = true; }
@@ -573,6 +578,7 @@ namespace FastViewer
             if (testRun && !TurnMemory.Overridden) TurnMemory.Path = null; // tests never touch the real rotations.txt
 
             Title = "FastViewer";
+            ContentRendered += delegate { UpdateArgs.SignalReady(); }; // 1.33.0: the FastViewer that started this one (2.0 going back) may close now
             Width = 1200;
             Height = 760;
             MinWidth = NormalMinWidth;
@@ -3185,6 +3191,9 @@ namespace FastViewer
                     custom.Clear();
                     ResetMouseActions();
                     ResetMenuLayout(); // no menu line = the usual menus
+                    wentBackFrom = null; // update lines: only what the file says (another window may have cleared them)
+                    updateFailed = null;
+                    majorNotNow = default(DateTime);
                 }
                 var bad = new List<string>();
                 foreach (var line in File.ReadAllLines(SettingsFile))

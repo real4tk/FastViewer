@@ -4,6 +4,37 @@ FastViewer - what's new
 Version numbers: major.minor.patch. New features raise the middle number, bug fixes the last one.
 You can see which version you have in "..." -> Settings -> About.
 
+1.33.0  (12 Dec 2026)
+  New
+  - Ready for FastViewer 2.0. This is the last 1.x release with new features: it can update you to FastViewer 2.0,
+    the rebuilt version, once that is out. When 2.0 is offered, the message says so ("FastViewer 2.0 is here") with
+    "Update now", "What's new" (its page on GitHub) and the close button for "Not now" (asked again after a week).
+    Before anything changes, the download is checked: its size and checksum against GitHub's, that the program
+    inside really is FastViewer 2.0 in the version offered and made for your PC, and that it starts. Only then
+    FastViewer 1.33 keeps a copy of itself in a "FastViewer 1.x" folder next to FastViewer.exe (with a "How to go
+    back.txt"), puts 2.0 in its place and opens it on the same file. Same file name and place, so "Open with",
+    your default apps, pins and shortcuts keep working, and 2.0 uses your settings, looks and recent files.
+    If 2.0 doesn't start, everything is put back and you keep 1.33 (that version isn't offered again by itself).
+  - Going back: FastViewer 2.0 will have "Go back to FastViewer 1.33". When you do, 1.33 remembers it and doesn't
+    offer that same 2.0 again by itself, only a newer one (or when you click Check now). While 2.0's copy is kept
+    next to it, Settings > Updates shows "Go to FastViewer 2.0 again".
+  - Test versions of 2.0 (pre-releases on GitHub) are only looked for when you hold Shift and click Check now.
+  Fixed
+  - Leaving the mini player showed one frame of background. The window grew back in several steps (place, width,
+    height, maximized) over about 45 ms, and each time the video window behind it took the new size a few
+    milliseconds before the video was put at its new place. Now the window moves and sizes in one step, and the
+    video is put at its new place in that same step (measured: the picture placed within 0.03 ms of the video
+    window's new size, was 5 to 25 ms). Going into the mini player and changing videos in it work the same way.
+  - Going into the mini player could show one dark frame first (black or your look's background, in the big
+    window). Hiding the title bar's drag area for the mini player made the window redraw itself at once, still big
+    and without the see-through spot the video shows through. The drag area now stays and the mini player simply
+    treats it as part of the video. Checked by recording the screen: 0 dark frames in 180 times into the mini player
+    and back (1.32.1 showed one most times, both ways).
+  - Coming back from the mini player to a maximized window, the video now takes the maximized size in one step.
+  Changed
+  - The update check reads GitHub's list of releases instead of only the latest one, and checks every download
+    against GitHub's checksum.
+
 1.32.1  (29 Nov 2026)
   New
   - "Replace original" in the trim bar, next to Save clip: keep just the part between the handles under the

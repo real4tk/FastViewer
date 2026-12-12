@@ -1,4 +1,4 @@
-FastViewer 1.27.0 - a fast photo, video and music viewer for Windows 10 and 11
+FastViewer 1.33.0 - a fast photo, video and music viewer for Windows 10 and 11
 ======================================================================
 
 No install needed: FastViewer.exe is the whole program.
@@ -7,6 +7,8 @@ See "What's new.txt" for what changed in each version.
 1. Put FastViewer.exe in a folder where it can stay (for example Documents\FastViewer).
    Don't run it straight from the zip. From now on FastViewer updates itself: it offers
    new versions when it starts (Settings -> Updates). Your settings are kept.
+   When FastViewer 2.0 comes out it is offered the same way. Before switching, FastViewer keeps a copy
+   of this version in a "FastViewer 1.x" folder next to FastViewer.exe, with "How to go back.txt".
 
 2. The first time you open it, Windows may say "Windows protected your PC".
    That's because it's a home-made app without a paid signature.

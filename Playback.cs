@@ -36,6 +36,7 @@ namespace FastViewer
         void InitExtras()
         {
             OnClick("ToastBtn", delegate { if (toastAction != null) toastAction(); });
+            OnClick("ToastBtn2", delegate { if (toastAction2 != null) toastAction2(); }); // 1.33.0: a second button (the 2.0 offer's What's new)
             OnClick("ToastClose", delegate { HideToast(null); });
             InitTrim();
             InitShare();
@@ -385,6 +386,9 @@ namespace FastViewer
             b.Content = button;
             b.Visibility = button == null ? Visibility.Collapsed : Visibility.Visible;
             toastAction = action;
+            F<Button>("ToastBtn2").Visibility = Visibility.Collapsed; // (shown only by ShowToastSecond, after this)
+            toastAction2 = null;
+            majorOffer = null;
             toastKind = kind;
             // An icon says what kind of message it is (the short notes of a key or the wheel have none).
             var toastIcon = F<Glyph>("ToastIcon");

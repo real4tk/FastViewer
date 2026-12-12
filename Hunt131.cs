@@ -945,7 +945,13 @@ namespace FastViewer
                 next => change("fullscreen_in", () => ToggleFullscreen(), next),
                 next => change("fullscreen_out", () => ToggleFullscreen(), next),
                 next => change("mini_in", () => ToggleMini(), next),
-                next => change("mini_out", () => { ToggleMini(); Topmost = true; under(); }, next), // (leaving the mini player drops "on top": the backdrop would cover the window)
+                // (Leaving the mini player drops "on top": the backdrop would cover the window, so the test puts it back on top.
+                // Known (12 Dec 2026, 1.32.1 too): ~1 of 51 pictures shows the backdrop inside the window here. Making a window
+                // topmost doesn't lift its owner (SetWindowPos), and the video window is FastViewer's owner: until Sync lifts it
+                // a moment later it is under the topmost backdrop. The test's own step, not the mini player: nothing is topmost
+                // between them in use. (Dropping the backdrop's "on top" first doesn't work: it is placed after the topmost
+                // video window, which makes it topmost again.))
+                next => change("mini_out", () => { ToggleMini(); Topmost = true; under(); }, next),
                 next => { After(500, () => { shadow("video_end"); next(); }); },
             };
             int i = 0;

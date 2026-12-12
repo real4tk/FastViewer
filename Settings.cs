@@ -104,6 +104,7 @@ namespace FastViewer
                 case "discordMb": { int mb = int.Parse(v, CultureInfo.InvariantCulture); discordMb = mb == 50 || mb == 500 ? mb : 20; } break;
                 default:
                     if (LoadCustomOption(key, v)) { } // the custom look (CustomLook.cs)
+                    else if (LoadUpdateOption(key, v)) { } // 1.33.0: wentBackFrom= (written by 2.0), updateFailed=, majorNotNow= (Updates.cs)
                     else if (key.StartsWith("key.")) savedKeys[key.Substring(4)] = v;
                     else if (key.StartsWith("mouse.") && mouseActions.ContainsKey(key.Substring(6))) mouseActions[key.Substring(6)] = v;
                     break;
@@ -173,7 +174,7 @@ namespace FastViewer
                 "miniLong=" + miniLong.ToString(CultureInfo.InvariantCulture),
                 "miniLeft=" + miniLeft.ToString(CultureInfo.InvariantCulture),
                 "miniTop=" + miniTop.ToString(CultureInfo.InvariantCulture)
-            }.Concat(new[] { MenuLine(false), MenuLine(true) }.Where(x => x != null)).Concat(CustomLines());
+            }.Concat(new[] { MenuLine(false), MenuLine(true) }.Where(x => x != null)).Concat(CustomLines()).Concat(UpdateLines());
         }
 
         bool PassesFilter(string f)
@@ -574,8 +575,19 @@ namespace FastViewer
                       "and offers to update. Nothing is installed without you clicking \"Update now\"; your settings stay.",
                 Toggle(() => autoUpdate, v => autoUpdate = v));
             var checkNow = new Button { Style = (Style)Application.Current.Resources["Filled"], Content = "Check now", MinWidth = 120, Height = 32 };
-            checkNow.Click += delegate { CloseSettings(); CheckForUpdates(true); };
+            // (1.33.0: Shift + Check now also looks at test versions of FastViewer 2.0)
+            checkNow.Click += delegate { bool betas = (Keyboard.Modifiers & ModifierKeys.Shift) != 0; CloseSettings(); CheckForUpdates(true, betas); };
             AddCard("\uE72C", "Check for updates now", "You have version " + CurrentVersion.ToString(3) + ".", checkNow);
+            // 1.33.0: you went back from 2.0 and its copy is kept next to FastViewer.exe ("FastViewer 2.0" folder).
+            string keptTwo = KeptTwo;
+            if (keptTwo != null)
+            {
+                var again = new Button { Content = "Go to 2.0", MinWidth = 120, Height = 32 };
+                again.Click += delegate { CloseSettings(); GoToTwoAgain(); };
+                string kv = KeptTwoVersion(keptTwo);
+                AddCard("\uE72C", "Go to FastViewer 2.0 again",
+                    "FastViewer " + (kv ?? "2.0") + " is kept in the \"" + TwoFolder + "\" folder next to FastViewer.exe. Your settings stay.", again);
+            }
 
             AddGroup("About");
             var version = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;

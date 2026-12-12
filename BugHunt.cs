@@ -124,6 +124,8 @@ namespace FastViewer
                 case "replace": HuntReplace(); break; // 1.32.1 (Replace.cs)
                 case "replacebar": HuntReplaceBar(); break; // 1.32.1
                 case "switchflash": HuntSwitchFlash(); break; // 1.32.1 (Hunt1321.cs)
+                case "miniflash": HuntMiniFlash(); break; // 1.33.0 (Hunt133.cs)
+                case "taskicon": HuntTaskIcon(); break; // 1.33.0 (Hunt133.cs, FV_TASKBAR=1 --front)
                 case "rotscreen": HuntRotScreen(); break;
                 case "solo": HuntSolo(); break;
                 case "thumbs": HuntThumbs(); break;

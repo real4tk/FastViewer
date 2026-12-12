@@ -1,5 +1,5 @@
 <!-- Read this first in every new conversation about FastViewer. Updated with every release (see the release routine). -->
-# FastViewer: complete feature list (version 1.32.1)
+# FastViewer: complete feature list (version 1.33.0)
 
 FastViewer is a fast photo and video viewer for Windows 10/11 that looks like the Windows 11 Photos app.
 Its main point is that switching between files is instant (median about 1 ms, p90 about 11 ms per switch
@@ -12,7 +12,7 @@ in the built-in stress test). Public on GitHub: github.com/real4tk/FastViewer (M
   AssemblyInfo.cs, Playback.cs, Convert.cs, Extras.cs, FeatureTest.cs, Updates.cs, Shortcuts.cs,
   FolderWatch.cs, Background.cs, Thumbs.cs, Gallery.cs, Looks.cs, Appearance.cs, BugHunt.cs, Motion.cs
   (the shared animation system), Animations.cs (the window's animations and the Animations setting),
-  Trim.cs (the trim bar), CustomLook.cs (the custom look and its colour picker), Audio.cs (music files: the cover card, tags from Windows), Rotations.cs (remembered turns, rotations.txt; video turn saved into the MP4/MOV), GridSearch.cs (grid search and sort), Menus.cs (the customizable "..." menus), Gif.cs (own GIF writer), Share.cs (Make GIF, Send to Discord), Crop.cs (cropping photos and videos), HuntCrop.cs (their tests), Away.cs (1.23.0: hidden video players let go while the window is away, and its test), Addons.cs (1.24.0: optional one-time downloads, the Helper that runs programs out of sight), Tools.cs (Convert to JPG/PNG, Smoother video, the graphics card verdict), Subtitles.cs, Captions.cs (Whisper, the speech .wav), HuntAddons.cs (their tests), Burn.cs (1.25.0: captions drawn into a copy), Vocals.cs (1.25.0: voice isolation, built but not offered), SideMenu.cs, Tracks.cs (1.26.0: what a file's sound tracks are, the mixer, the trim bar's Sound menu), SoundFix.cs (1.26.0: sound that stops a file from playing, the playable copy), SoundPlay.cs (1.26.0: FastViewer's own sound for multi-track videos and volume over 100%), Welcome.cs (1.27.0: the welcome screen, recent.txt, default viewer), SubEditor.cs (1.27.0: the subtitle editor), Hunt127.cs (1.27.0 tests), Report.cs (1.28.0: the error report), Translate.cs (1.28.0: English translation), Hunt128.cs (1.28.0 tests), Parakeet.cs (1.28.0: Parakeet captions), Loudness.cs (1.29.0: Even out volume), Hold.cs (1.29.0: hold for 2x), Stretch.cs (1.29.0: same pitch at any speed (WSOLA), speed changes timed with the picture), TestSilence.cs (1.29.0: test runs at Windows volume 0), Hunt129.cs (1.29.0: pitch / let-go / Keep speed / loops / decodeinfo tests), FramePath.cs (1.30.0, since 1.31.0 only the picture decoding of the own player: FrameReader, Gpu; the 1.30 experiment's window code is gone), Hunt130.cs (1.30.0 tests still used: narrowsettings, clicks, clickspam, skipjam, jamrepair), Player.cs (1.31.0: FastViewer's own player, its video window behind the window, the Present thread), Speakers.cs (1.31.0: WASAPI sound output), Hunt131.cs (1.31.0 tests: player, screen, memprobe; 1.31.1: resizefast, skiphold), Jam.cs (1.30.0: a jammed video player is made again), Stats.cs (1.30.0: playback stats, Ctrl+Shift+P), TrimZoom.cs (1.32.0: the trim bar zooming in to single frames), FileDialogs.cs (1.32.0: save/open windows that open in the folder asked for), Hunt132.cs (1.32.0 tests: rightmenu, trimzoom, savefolder, framemap), Replace.cs (1.32.1: Replace original after a trim, the safe swap, VideoInfo.MovieTimes, tests replace / replacebar), Hunt1321.cs (1.32.1: --case switchflash and its screen recorder);
+  Trim.cs (the trim bar), CustomLook.cs (the custom look and its colour picker), Audio.cs (music files: the cover card, tags from Windows), Rotations.cs (remembered turns, rotations.txt; video turn saved into the MP4/MOV), GridSearch.cs (grid search and sort), Menus.cs (the customizable "..." menus), Gif.cs (own GIF writer), Share.cs (Make GIF, Send to Discord), Crop.cs (cropping photos and videos), HuntCrop.cs (their tests), Away.cs (1.23.0: hidden video players let go while the window is away, and its test), Addons.cs (1.24.0: optional one-time downloads, the Helper that runs programs out of sight), Tools.cs (Convert to JPG/PNG, Smoother video, the graphics card verdict), Subtitles.cs, Captions.cs (Whisper, the speech .wav), HuntAddons.cs (their tests), Burn.cs (1.25.0: captions drawn into a copy), Vocals.cs (1.25.0: voice isolation, built but not offered), SideMenu.cs, Tracks.cs (1.26.0: what a file's sound tracks are, the mixer, the trim bar's Sound menu), SoundFix.cs (1.26.0: sound that stops a file from playing, the playable copy), SoundPlay.cs (1.26.0: FastViewer's own sound for multi-track videos and volume over 100%), Welcome.cs (1.27.0: the welcome screen, recent.txt, default viewer), SubEditor.cs (1.27.0: the subtitle editor), Hunt127.cs (1.27.0 tests), Report.cs (1.28.0: the error report), Translate.cs (1.28.0: English translation), Hunt128.cs (1.28.0 tests), Parakeet.cs (1.28.0: Parakeet captions), Loudness.cs (1.29.0: Even out volume), Hold.cs (1.29.0: hold for 2x), Stretch.cs (1.29.0: same pitch at any speed (WSOLA), speed changes timed with the picture), TestSilence.cs (1.29.0: test runs at Windows volume 0), Hunt129.cs (1.29.0: pitch / let-go / Keep speed / loops / decodeinfo tests), FramePath.cs (1.30.0, since 1.31.0 only the picture decoding of the own player: FrameReader, Gpu; the 1.30 experiment's window code is gone), Hunt130.cs (1.30.0 tests still used: narrowsettings, clicks, clickspam, skipjam, jamrepair), Player.cs (1.31.0: FastViewer's own player, its video window behind the window, the Present thread), Speakers.cs (1.31.0: WASAPI sound output), Hunt131.cs (1.31.0 tests: player, screen, memprobe; 1.31.1: resizefast, skiphold), Jam.cs (1.30.0: a jammed video player is made again), Stats.cs (1.30.0: playback stats, Ctrl+Shift+P), TrimZoom.cs (1.32.0: the trim bar zooming in to single frames), FileDialogs.cs (1.32.0: save/open windows that open in the folder asked for), Hunt132.cs (1.32.0 tests: rightmenu, trimzoom, savefolder, framemap), Replace.cs (1.32.1: Replace original after a trim, the safe swap, VideoInfo.MovieTimes, tests replace / replacebar), Hunt1321.cs (1.32.1: --case switchflash and its screen recorder), Hunt133.cs (1.33.0: --case miniflash);
   Theme.xaml, Window.xaml, Icons.Lines.xaml, Looks.Photos/Clean/Glass/Midnight.xaml; fonts\Inter-*.ttf.
 - One portable FastViewer.exe (about 1.6 MB). Release zip FastViewer-<version>.zip contains FastViewer.exe,
   "How to use FastViewer.txt", "What's new.txt" and the Inter font license.
@@ -247,7 +247,9 @@ in the built-in stress test). Public on GitHub: github.com/real4tk/FastViewer (M
   the corner.
 - Mini player (Ctrl+M or the top-bar button): just the video in a small always-on-top window shaped like
   the video (reshapes on the next file or rotation); drag to move, drag edges to resize (shape kept),
-  remembers size and place; double-click or Esc to go back. Optional volume button in its top bar
+  remembers size and place; double-click or Esc to go back. (1.33.0) Going in and out is one window step (Mini.cs
+  MoveAtOnce: one SetWindowPos, or one SetWindowPlacement when it was or becomes maximized) and the video is put at its
+  new place in that same step (see "Mini player without a frame of background (1.33.0)"). Optional volume button in its top bar
   (Settings > Appearance > "Volume button in the mini player", off by default): click mutes, the wheel
   changes the volume, and the level shows as a number next to it (no slider or message over the small
   window). The wheel over the mini player's buttons never changes the file.
@@ -1451,12 +1453,158 @@ in the built-in stress test). Public on GitHub: github.com/real4tk/FastViewer (M
 
 ## Updates
 - Checks github.com/real4tk/FastViewer at start-up (at most about once a day, can be switched off) and
-  offers "Update now"; nothing installs without your click; settings stay.
+  offers "Update now"; nothing installs without your click; settings stay. Since 1.33.0 it reads the release LIST
+  (api.github.com/repos/real4tk/FastViewer/releases?per_page=30), so a release published without "latest" is found
+  too (see "Bridge to FastViewer 2.0 (1.33.0)").
 - If GitHub's API refuses (60 requests/hour limit), it reads the version from the normal releases page;
   if that fails too: "GitHub is busy right now. FastViewer will try again later." and a quiet retry.
 - Downloads only from https://github.com/real4tk/FastViewer/releases/download/; the new exe replaces the
   old one (the old file is moved aside even if another window still runs it) and FastViewer restarts on
   the same file; the background copy makes way for the new version.
+
+## Bridge to FastViewer 2.0 (1.33.0)
+The last 1.x feature release; plan in FastViewer2-system\HANDOFF.md ("Phase 5", "Going back to 1.x", the user's
+decisions of 30 Nov). Updates.cs.
+- Versions: FvVersion, semver order (2.0.0-beta.2 < 2.0.0-beta.10 < 2.0.0; 1.x's four numbers too; every 2.x is newer
+  than every 1.x). Drafts are skipped. Test versions (GitHub's pre-release tick or a '-' in the tag, e.g.
+  v2.0.0-beta.N) are only looked at on Shift + Settings > Updates > Check now (that check only), so only someone who
+  knows gets betas. Asset: FastViewer-<tag version>.zip, else any FastViewer*.zip, only from
+  https://github.com/real4tk/FastViewer/releases/download/ (no ".."). The releases-page fallback (API refused) still
+  only knows the latest normal release.
+- Checks before anything changes: the zip's size and SHA-256 against GitHub's "size" and "digest" (when given);
+  the exe inside (FastViewer.exe, else FastViewer2.exe; always installed under the running exe's name). A .NET exe:
+  newer than this one (as before). A native exe (BadImageFormatException from GetAssemblyName): VERSIONINFO
+  ProductName "FastViewer" and ProductVersion equal to the release's version and newer than this one, PE machine
+  runnable here (x86, x64 on 64-bit Windows, ARM64 on ARM64), then the self-check run: `<new exe> --fv-selfcheck
+  <file>` without a window must write "FastViewer <version> ok ..." within 20 s. Free space on the exe's drive for
+  the new exe, the old one and the 1.x copy (+4 MB). Messages: "Couldn't update: the download is damaged (it doesn't
+  match GitHub's checksum)" / "... failed its start-up check" / "... is version X, not Y" / "there isn't enough free
+  space on C: ..." etc.; nothing is changed then.
+- The offer for a new major version: "FastViewer 2.0 is here: rebuilt from the ground up, faster, with new looks."
+  [Update now] [What's new] (the release's page; a second toast button, ToastBtn2) and the close button = Not now
+  (settings line majorNotNow=<ticks>: an automatic check skips 2.x for 7 days; Check now still offers it). A test
+  version: "FastViewer 2.0.0-beta.N, a test version of FastViewer 2.0, is available."
+- Going to 2.0: the running exe is copied (not moved) to "<FastViewer's folder>\FastViewer 1.x\FastViewer.exe"
+  (an equal copy already there is kept; an older one replaced, or moved aside when in use) with "How to go back.txt"
+  (the by-hand way: quit, copy that exe over FastViewer.exe). The copy failing stops the update with a plain message.
+  Then the usual rename swap (exe -> exe.old, new -> exe) and 2.0 is started with FastViewer2-system's hand-over:
+  `"<file>" --fv-updated <pid>-<random> --fv-updated-old "<exe>.old" --from-1x` (the file FIRST: 2.0's argument
+  reader takes an unknown --flag's next word as its value; 2.0 must still learn --from-1x/--from-2x as flags without
+  a value and skip its pipe hand-over when started with --fv-updated, see FastViewer2-system HANDOFF) and the named event
+  Local\FastViewer-update-<pid>-<random>, which 2.0 sets once its first window is up (2.0 then deletes exe.old
+  after 1.33 has closed). Up: 1.33 clears wentBackFrom/updateFailed/majorNotNow and closes. 2.0 closed first:
+  exe -> exe.failed-<version>, exe.old -> exe, 1.33 keeps running, updateFailed=<version> (an automatic check
+  skips it; Check now may offer it again) and "FastViewer 2.0.0 didn't start, so you still have FastViewer 1.33.0".
+  Still starting after 30 s: 1.33 closes anyway. The background copy is asked to quit first.
+- Coming back from 2.0: 2.0 writes wentBackFrom=<its version> into 1.x's settings.ini; an automatic check then skips
+  every 2.x up to that version (a newer 2.0.x is offered; Check now offers anything). 1.33 keeps the line when it
+  saves. While "<folder>\FastViewer 2.0\FastViewer.exe" exists (2.0's own copy when going back), Settings > Updates
+  shows "Go to FastViewer 2.0 again" [Go to 2.0]: the same checks and hand-over with that exe instead of a download
+  (the 2.0 copy stays).
+- 1.33 also speaks the hand-over itself (UpdateArgs, before any window): `FastViewer.exe --fv-selfcheck <file>`
+  writes "FastViewer 1.33.0 ok 0x8664" and quits; `--fv-updated <pid>-<random>` / `--fv-updated-old <path>` /
+  `--from-2x` are taken out of the arguments (they would otherwise count as a test option) and replaced by
+  --updated; the event is set on the first window's ContentRendered. 1.33 never deletes the --fv-updated-old file.
+- Tests (scratch runner bridge_test.py, fake local releases only: feed json + zips on disk, the fake 2.0 =
+  FastViewer2-system's fvfake.exe patched to a version/behaviour; never GitHub): 21 cases all ok: 2.0 offered and
+  installed with the 1.x copy and hand-over; test versions hidden without Shift, shown with it (beta.10 > beta.2);
+  wentBackFrom same version skipped / newer offered and the line cleared; Not now; 2.0 crashing at start rolled back
+  and then skipped; wrong digest, wrong size, failing and hanging self-check, wrong version, not FastViewer, no exe:
+  refused with nothing changed; a zip holding FastViewer2.exe; a .NET 1.33.1 update as before; page fallback; Go to
+  2.0 again; 1.33's own self-check answer; the hand-over event set by 1.33 when started like 2.0 going back (1.4 s).
+  Whole update to the fake 2.0: check + verify + swap about 0.3 s.
+- After the fresh-eyes review (11 Dec): the new exe is first copied next to FastViewer.exe as FastViewer.exe.new, so
+  the swap is two renames (each retried for up to 1 s: a virus scanner may hold a new exe); the put-back after a
+  failed 2.0 start never leaves no FastViewer.exe (the 2.0 exe goes back if 1.x can't). Before the 1.x copy and the
+  swap the updater checks that FastViewer.exe is still this version: another 1.33 window that already went to 2.0
+  would otherwise copy 2.0 over the 1.x copy ("FastViewer was already updated in another window..."). One update at
+  a time (installing; Check now says "FastViewer is updating right now."). The worker and the wait for 2.0 are
+  foreground threads and the put-back runs on the wait thread, so closing the window meanwhile can't cut them short;
+  a window closed before the swap stops the update with nothing changed. wentBackFrom/updateFailed/majorNotNow are
+  cleared and saved BEFORE 2.0 starts (nothing written over 2.0's first saves) and reset on a settings sync. The
+  releases-page fallback (no checksum there) never offers a new major version, and downloads only follow HTTPS to
+  github.com / *.githubusercontent.com. A test version's name may only hold 0-9 A-Z a-z . - (it ends up in a file
+  name). FastViewer.exe.failed-* and .new leftovers are deleted at start like .old*. Tests: 24 of 24, the three new:
+  another window already updated (refused, 1.x copy untouched), a 2.0 tag through the page fallback (not offered), a
+  tag with "<" (skipped).
+
+## Mini player without a frame of background (1.33.0)
+- The user saw one frame of background when leaving the mini player (noted in 1.32.1). Watched at 1 ms (--case
+  miniflash): the window grew back in 3-5 steps (minimum size, place, width, height, maximized) over ~45 ms; at each
+  step the video window (VideoBack, resized in FastViewer's WM_WINDOWPOSCHANGING) took the new size ~5 ms before
+  FastViewer's own window and the video was placed for it 5-25 ms later, at WPF's next frame: in between the screen
+  showed the video window's plain background where the video should be.
+- Fix (Mini.cs, Player.cs): MoveAtOnce moves the window in one step; the minimum size goes back after it. The
+  video's place for the new size (OwnVideo.Spot) is committed by VideoBack in that same WM_WINDOWPOSCHANGING, just
+  BEFORE it resizes the video window (PendingPlace -> OwnVideo.PrePlace; committing takes ~0.03 ms, the resize takes
+  effect at once and then spends 1-2 ms on messages, so both land together). Leaving: the spot remembered before the
+  mini player (CurrentSpot) for the same video, or the new video fitted into the same stage (FitSpot); entering and
+  reshaping: the picture fitted into the whole mini window (FillSpot). Not for turned videos (Place does those a
+  moment later, as before). Then the window is laid out and Place runs at once (PlaceVideoAtOnce), which moves the
+  hole in the window's backgrounds; RoundCorners right after the chrome changes (WPF's window chrome briefly puts in
+  a window-sized region of its own). (Tried: setting the square region again right after Topmost = true, as one hidden
+  run saw 1.4 ms without a region there; the screen recording then showed MORE one-colour frames on entering (4-5 of
+  10), so it was taken out again: an extra region change makes Windows redraw the window.) Leaving to maximized:
+  ShowWindow(SW_SHOWMAXIMIZED) first, then SetWindowPlacement for the restored place (SetWindowPlacement alone sized
+  the window twice, first to the restored place); VideoBack's PendingPlace is no longer used up by the first size
+  step of a move (MoveAtOnce clears it). Leaving with the
+  same video reuses the remembered spot only when it wasn't turned and the info pane wasn't switched in the mini
+  player; a window minimized while in the mini player gets its old place as its restored place before the state.
+- Screen-recorded runs (--front, 11 Dec, 4 runs of 19 changes): leaving the mini player 0 one-colour frames in 40
+  leaves (normal, maximized, playing, paused, another video). The watcher's "size not placed yet 8-10 ms" when leaving
+  to maximized is the video window's second resize (whole screen -> work area, from VideoBack.Sync, not
+  WM_WINDOWPOSCHANGING) after the picture was already placed for the final size: no frame on the screen (fixed 12 Dec,
+  below). Test switching videos (--case switchflash --front): 0 one-colour frames.
+- Entering the mini player: the dark frame (fixed 12 Dec 2026). 1.32.1 has it too (recorded on a copy of the published
+  exe: 9-12 one-colour frames a run, going in AND coming out). Cause: ToggleMini set chrome.CaptionHeight = 0; WPF's
+  WindowChrome then redoes the window's frame (SetWindowRgn) and renders AT ONCE (~5 ms), still big, with the grey
+  stage and without the video's hole; DWM showed that picture for a frame before the move. Fix: CaptionHeight stays 48
+  in the mini player (no change = no redraw) and Mini.cs answers WM_NCHITTEST itself while mini (MiniHitTest): inside
+  the resize edges HTCLIENT, as with caption 0 before (the stage drags the mini player itself; the edges still
+  resize; tested: top strip 1, top-left corner 13). Also: DwmFlush right before the move (FitMiniWindow, entering) and
+  DrawNow (UpdateLayout + RedrawWindow) at the end, so move and first mini picture come on the same screen frame; the
+  video's hole re-applied after the background swap both ways; same-file spot reused only if turn and Info pane match.
+  Tried and dropped (recorded): CaptionHeight=0 after the move (0 flat but stale-hole frames), laying out at mini size
+  before the move (slower, placements late), the video window following FastViewer's instead of going first (11 bad
+  frames a run: the big window's old picture shown with the video gone), SWP_NOREDRAW on the video window (still 3-5
+  ms in its WM_NCCALCSIZE), an extra SetSquareRegion after Topmost (worse), the shadow switched off later (no change).
+  Test switches kept: --mini-caption-old, --mini-hole-old, --mini-sync=flush|present|none, --shadow-old.
+- Leaving to maximized: VideoBack.Hook now sizes the video window to the maximized window's inside in the same step
+  (SWP_STATECHANGED + IsZoomed: the window rect cut to the work area plus the border overhang, 1936x1096 -> 1936x1056
+  here); it used to get the whole rect and Sync cut it ~10 ms later (the test's "4 of 19 late", visible runs only).
+- Judging the recordings (SwitchRecorder.NewPixelFrames, Hunt1321.cs; --case miniflash --front --dump-frames): the
+  "one colour" and "mostly one colour" checks can't tell a dark desktop behind the window's new place from a dark frame
+  (the recorder looks up the new rect while the screen still shows the old picture), so each change's dumps (the area
+  around the window, 10 frames + the one before) are judged against the picture before and the settled one: share of
+  pixels that are NEITHER (dark/empty frame; 1.32.1 going in 78-90%, 1.33 before the fix up to 27%, now <= 3.2%, the
+  moving line in the test video; coming out <= 8.5%: the big video one frame before its bars), and frames HALF OLD HALF
+  NEW (over 15% of the changing pixels still old and over 5% new: the window grown, bars drawn, stage still showing what
+  was behind; 1.32.1 coming out 7-8 a run at old ~80%/new ~6%; 1.33 0: 100% old, then 93-99% new in one frame).
+  Results 12 Dec with the final code: 18 recorded runs (180 entries, 180 leaves, normal/maximized, playing/paused,
+  another video): 0 one-colour frames, 0 over 10% new pixels, 0 half-old frames; hidden miniflash all ok, ACTIVE False.
+- --case resizefast --front, mini_out: ~1 of 51 pictures shows the magenta backdrop inside the window, 1.32.1 too. The
+  test's own step: it puts FastViewer back on top after leaving; making a window topmost doesn't lift its OWNER
+  (SetWindowPos rule) and the video window is FastViewer's owner, so it sits under the topmost backdrop until Sync lifts
+  it. Nothing is topmost between them in use. left_top_edge 9-15 of ~200 in 1.33 and 0 or 11 in two 1.32.1 runs: noise.
+- Taskbar icon (12 Dec, user saw FastViewer's button empty, the running underline under it; later the icon was back).
+  Not reproduced, nothing changed. The window's icons are fine (WM_GETICON 32x32/16x16 from WPF, the exe's icon the same
+  as 1.32.1's). --case taskicon (Hunt133.cs; FV_TASKBAR=1 --front) walks normal, maximized, restored, mini player in/out
+  from normal and maximized, minimized/back, hidden and shown again as "ready in the background" does (LetGoOfFiles +
+  Hide, OpenFromOutside), from the mini player too, and twice with the UI thread busy 3 s right after showing; a watcher
+  (scratch TaskbarWatch.exe: UI Automation finds the button, its icon spot read off the screen every 40 ms) saw the icon
+  in every state; empty only while the button slides in/out (0.1-0.3 s). With the UI thread busy after showing, 1.33
+  shows no button until it is free, then with the icon. Tried: the icon also on the window's class (GCLP_HICON/SM): the
+  taskbar then shows the button at once but EMPTY for the busy 3 s (just like the user's picture), so it doesn't use the
+  class icon then; taken out. So an empty button = FastViewer's UI thread busy right after its button was made.
+- Test --case miniflash (Hunt133.cs, --settings with the look, a video in a folder of videos): into the mini player
+  and back 4x (playing, paused) plus once with another video chosen in it (and from a maximized window with --front
+  only: maximizing activates the window); a thread logs every change of client size, window region, video window
+  size/shown and placements at 1 ms. Checks: the picture placed in the resize step itself (under 0.5 ms), never
+  placed late, region never missing or empty, video window never hidden, the hidden test window never active.
+  Before the fix 16 of 16 changes late (5-26 ms); after: 11 of 11 placed in the same step (0.02-0.03 ms).
+  With --front the screen is recorded as in switchflash (SwitchRecorder, Follow = the area looked up every frame).
+- Switching speed unchanged vs the published 1.32.1 (hidden --selftest 150, 4 rounds alternating, twice: median
+  1/1 ms and 2/2 ms, p90 5/4 and 11/10 ms; first open noisy in both); again 12 Dec with the mini fixes: median 1/1 ms, p90 5/4 ms, max 11/6 ms.
 
 ## Reliability
 - Crash reasons are written to %TEMP%\FastViewer\crash.txt.
@@ -1472,13 +1620,13 @@ in the built-in stress test). Public on GitHub: github.com/real4tk/FastViewer (M
 - --hunt <dir> --case <name>: torture (thousands of fast switches with checks), edge, churn, big, dump,
   keys, dialog, rotate, loop, sizes, ghost, positions, saveclose, trim (drags, keys, play selection, saving), rates (every animation simulated at 60/144/240/500 Hz), toggles (menu buttons close their menu, keys undo themselves), scrub (fast time bar drags, the dot's smoothness), custom (the custom look end to end, with --settings), showcase (pictures of an example custom look), wheel (very fast switching through videos with the controls showing: delay per press, frame times, frame grabs), minivol (mini player volume number), tips (the tips switch, with --settings), miniclear (folder with a see-through PNG, a photo and a video: the mini player measured over white and black is fully clear around the PNG, normal for the rest, and no Windows frame in mini/full screen), preloadghost (every look: the window drawn with and without the hidden preloaded players must be pixel-identical, on a see-through PNG, photos and paused videos, in the window and the mini player), squishall (presses all ~220 buttons in the window and every Settings page: each must shrink and end exactly where it started; --look Glass --motion full), skipicons (saves the skip buttons at 4x per look), rotsave (1.20.0, scratch folder with plain.jpg 400x200 red square top-left, photo.png, photo.bmp; makes tag1.jpg, tag6.jpg and a 4000x3000 sideways phone.jpg with an embedded preview itself: rotates each with saving on, checks the file decoded fresh, orientation tag, date, Windows' thumbnail, Explorer's cache at 96 and 256 (Thumbs.FromCache; plain.jpg and photo.png skip the rebuild for comparison) and the reopened window), showmigrate (old Show lines -> new choice, what each choice lets through), taskbar, vturn (1.21.0, run twice with --rotations: video turns remembered and saved into MP4s at 90/180/270, Explorer thumbnail, date, playing position, leftovers), gridsearch (1.21.0), menus (1.21.0, also icons_<look>.png of the menu icons), switches (1.21.0), cover (1.20.0, scratch copies only: changes the cover of an ID3 2.3 song with a cover, a 2.4 song without, an untagged MP3 and a locked one; logs the cover read back by its own ID3 reader and by Windows, tags, playing position, leftover temp files, the music menu and Show music files; check the sound with ffmpeg -map 0:a -c copy -f md5 before/after), music (1.20.0: music shows at once, plays, tags/cover, 0.25x/5x on music and video, Copy frame logged, speed stepping, Speeds buttons saved; folder with song.mp3 (tagged, cover), plain.wav, clip.mp4, photo.jpg; use --settings), squish (Liquid Glass button squish frame by frame for taps of 0-278 ms, plus each Custom motion style's timing and curve; use --look Glass --motion full), share, crop, tracks (1.22.0, see Videos),
   away (1.23.0, see Polish release), convert, subs, addons, captions, smooth (1.24.0, see their section), burn, videomenu, captionsall (1.25.0),
-  sound, soundfix, ownsound, trimsound, keepspeed, speedstorm, speeddrag, loopsound (1.26.0, see Sound), rightmenu, trimzoom, savefolder, framemap (1.32.0), replace, replacebar, switchflash [--front] [--switch-old] (1.32.1),
+  sound, soundfix, ownsound, trimsound, keepspeed, speedstorm, speeddrag, loopsound (1.26.0, see Sound), rightmenu, trimzoom, savefolder, framemap (1.32.0), replace, replacebar, switchflash [--front] [--switch-old] (1.32.1), miniflash [--front] (1.33.0),
   settingsplay, welcome, deletenext, skipnumbers, subedit, subeditfit, customcard, safetynet (--errors <file>), settingsclear, handover (1.27.0),
   overlap, audit (--pattern
   full|sizes|scales|contrast: renders every screen in all four looks and checks overlaps, clipped text, contrast,
   screen-reader names, Tab order), ux, updatemsg, motion (every animation's frame times and idle CPU).
 - Options: --preload n, --look <Id>, --strip, --grab-always, --settings <scratch.ini>,
-  --positions <scratch file>, --rotations <scratch file>, --real-bin (crop tests use the real Recycle Bin), --addons, --addon-source, --vocals, --gpu, --frameboost, --speechwav <video> <wav>, --own-sound-off (sound as before 1.26), --own-sound-aloud, --recent <scratch recent.txt>, --default yes|no, --tidy <in.srt> <out.srt> (1.27.0), --tracks <scratch file>, --update-feed <local json or "refused">, --update-page <file>, --update-test,
+  --positions <scratch file>, --rotations <scratch file>, --real-bin (crop tests use the real Recycle Bin), --addons, --addon-source, --vocals, --gpu, --frameboost, --speechwav <video> <wav>, --own-sound-off (sound as before 1.26), --own-sound-aloud, --recent <scratch recent.txt>, --default yes|no, --tidy <in.srt> <out.srt> (1.27.0), --tracks <scratch file>, --update-feed <local json (a release list or one release) or "refused">, --update-page <file>, --update-test, --update-betas, --update-again (1.33.0),
   --count, --every, --pattern, --front, --motion full|reduced|off (tests run with animations Off unless
   given), --convert <src> <dst> <rotation> [from to].
 - Any run with a "--" option never contacts GitHub.
