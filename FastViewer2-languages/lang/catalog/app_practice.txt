@@ -1,0 +1,337 @@
+# Practice (viewer_practice.rs, built ahead in FastViewer2-practice): cards made from the words saved while watching.
+# No streaks, no scores, no reminders: the words say what is there and nothing more.
+
+## Practice: the card
+practice.title title viewer_practice.rs header
+  en Practice words
+  nl Woorden oefenen
+  ru Повторение слов
+practice.stop name viewer_practice.rs header
+  en Stop practicing
+  nl Stoppen met oefenen
+  ru Закончить повторение
+practice.stopTip tip viewer_practice.rs header
+  en Stop here (Esc). Your answers are already saved.
+  nl Hier stoppen (Esc). Je antwoorden zijn al opgeslagen.
+  ru Закончить (Esc). Ответы уже сохранены.
+practice.left label viewer_practice.rs header
+  en {n} left
+  nl nog {n}
+  ru Осталось: {n}
+  note Words still to finish in this session.
+practice.scene name viewer_practice.rs scene
+  en Scene
+  nl Scène
+  ru Сцена
+practice.blank name viewer_practice.rs card
+  en blank
+  nl ontbrekend woord
+  ru пропуск
+  note Read by screen readers in place of the line where the word was: "Он (blank) домой".
+practice.meaning label viewer_practice.rs card
+  en What does this word mean?
+  nl Wat betekent dit woord?
+  ru Что значит это слово?
+  note Above a Russian line with one word marked in it.
+practice.gap label viewer_practice.rs card
+  en Which word is missing?
+  nl Welk woord ontbreekt?
+  ru Какое слово пропущено?
+  note Above the same line with that word left out.
+practice.gapSilent label viewer_practice.rs card
+  en Which word is missing? The sound comes with the answer.
+  nl Welk woord ontbreekt? Je hoort het geluid bij het antwoord.
+  ru Какое слово пропущено? Звук появится вместе с ответом.
+  note As practice.gap, with the scene playing silently: the word can be heard in it.
+practice.which label viewer_practice.rs card
+  en Which word means this?
+  nl Welk woord betekent dit?
+  ru Какое слово имеет такое значение?
+  note Only for a word saved without a line: its meaning is the question then, once that is known.
+practice.show btn viewer_practice.rs card
+  en Show answer
+  nl Antwoord tonen
+  ru Показать ответ
+practice.showMeaningTip tip viewer_practice.rs card
+  en Show what the word means (Space)
+  nl Tonen wat het woord betekent (spatiebalk)
+  ru Показать, что значит слово (Пробел)
+practice.showTip tip viewer_practice.rs card
+  en Show the word and what it means (Space)
+  nl Het woord en de betekenis tonen (spatiebalk)
+  ru Показать слово и его значение (Пробел)
+practice.pick btn viewer_practice.rs card
+  en Pick from four
+  nl Kiezen uit vier
+  ru Выбрать из четырех
+practice.pickTip tip viewer_practice.rs card
+  en Pick the answer from four (P). Stays on until you turn it off.
+  nl Het antwoord uit vier kiezen (P). Blijft aan tot je het uitzet.
+  ru Выбирать ответ из четырех вариантов (P). Действует, пока не отключите.
+practice.noPick btn viewer_practice.rs card
+  en Without choices
+  nl Zelf bedenken
+  ru Без вариантов
+practice.noPickTip tip viewer_practice.rs card
+  en Think of the answer yourself (P)
+  nl Zonder vier antwoorden om uit te kiezen (P)
+  ru Вспоминать ответ самостоятельно (P)
+practice.keyTip tip viewer_practice.rs card
+  en {what} ({key})
+  nl {what} ({key})
+  ru {what} ({key})
+practice.missed btn viewer_practice.rs card
+  en Didn't know it
+  nl Wist ik niet
+  ru Не помню
+practice.missedTip tip viewer_practice.rs card
+  en It comes back in a moment, and again soon (1)
+  nl Het komt zo terug, en binnenkort weer (1)
+  ru Слово скоро появится снова (1)
+practice.knew btn viewer_practice.rs card
+  en Knew it
+  nl Wist ik
+  ru Помню
+practice.knewTip tip viewer_practice.rs card
+  en It comes back later (2)
+  nl Het komt later terug (2)
+  ru Слово появится позже (2)
+practice.next btn viewer_practice.rs card
+  en Next
+  nl Volgende
+  ru Дальше
+practice.nextTip tip viewer_practice.rs card
+  en Next word (Space)
+  nl Volgend woord (spatiebalk)
+  ru Следующее слово (Пробел)
+practice.guessed btn viewer_practice.rs card
+  en I guessed
+  nl Gegokt
+  ru Наугад
+practice.guessedTip tip viewer_practice.rs card
+  en Count it as not known, so it comes back sooner (G)
+  nl Telt als niet geweten, zodat het eerder terugkomt (G)
+  ru Засчитать как «Не помню», чтобы слово появилось раньше (G)
+practice.right label viewer_practice.rs card
+  en That's right
+  nl Dat klopt
+  ru Верно
+practice.wrong label viewer_practice.rs card
+  en You picked “{word}”
+  nl Je koos “{word}”
+  ru Вы выбрали «{word}»
+practice.again btn viewer_practice.rs scene
+  en Play again
+  nl Nog eens
+  ru Еще раз
+practice.againTip tip viewer_practice.rs scene
+  en Play the scene again (R)
+  nl De scène nog eens afspelen (R)
+  ru Показать сцену еще раз (R)
+practice.playTip tip viewer_practice.rs scene
+  en Play or pause (K). Clicking the scene does the same.
+  nl Afspelen of pauzeren (K). Op de scène klikken doet hetzelfde.
+  ru Воспроизведение/пауза (K) или щелчок по сцене
+practice.time name viewer_practice.rs scene
+  en Time in the scene
+  nl Tijd in de scène
+  ru Время в сцене
+practice.slower btn viewer_practice.rs scene
+  en Slower
+  nl Langzamer
+  ru Медленнее
+practice.slowerTip tip viewer_practice.rs scene
+  en Play scenes at {speed} with the same pitch (S). Stays on until you turn it off.
+  nl Scènes afspelen op {speed} met dezelfde toonhoogte (S). Blijft aan tot je het uitzet.
+  ru Показывать сцены со скоростью {speed}, не меняя высоту голоса (S). Действует, пока не отключите.
+practice.undoTip tip viewer_practice.rs header
+  en Take back your answer for “{word}” (Ctrl+Z)
+  nl Je antwoord bij “{word}” terugnemen (Ctrl+Z)
+  ru Отменить ответ на слово «{word}» (Ctrl+Z)
+practice.noVideo label viewer_practice.rs card
+  en The video isn't there anymore, so only the sentence is shown.
+  nl De video is er niet meer. Daarom zie je alleen de zin.
+  ru Видео нет на прежнем месте, поэтому здесь только фраза.
+practice.noPlay label viewer_practice.rs card
+  en The scene can't be played, so only the sentence is shown.
+  nl De scène kan niet worden afgespeeld. Daarom zie je alleen de zin.
+  ru Сцену не удается воспроизвести, поэтому здесь только фраза.
+practice.saveFailed label viewer_practice.rs card
+  en Your last answer couldn't be saved. You can keep going.
+  nl Je laatste antwoord kon niet worden opgeslagen. Je kunt gewoon doorgaan.
+  ru Не удалось сохранить последний ответ. Можно продолжать.
+
+## Practice: the end, and nothing to do
+practice.done title viewer_practice.rs end
+  en Done
+  nl Klaar
+  ru Готово
+practice.learning sub viewer_practice.rs end
+  en Still learning
+  nl Nog te leren
+  ru Еще не запомнились
+  note Heading above the words missed in this session; practice.known is above the others.
+practice.known sub viewer_practice.rs end
+  en You knew these
+  nl Deze wist je
+  ru Вы вспомнили
+  note Above the words answered right in this session: about these answers, not that the words are learned.
+practice.back label viewer_practice.rs end
+  en next time
+  nl volgende keer
+  ru в следующий раз
+  note When a word comes back, at the right of its row: "next time", "tomorrow", "in 4 days".
+practice.backTomorrow label viewer_practice.rs end
+  en tomorrow
+  nl morgen
+  ru завтра
+practice.backDays label viewer_practice.rs end
+  en.one in {n} day
+  en.other in {n} days
+  nl.one over {n} dag
+  nl.other over {n} dagen
+  ru.one через {n} день
+  ru.few через {n} дня
+  ru.many через {n} дней
+practice.more btn viewer_practice.rs end
+  en More words
+  nl Meer woorden
+  ru Еще слова
+practice.close btn viewer_practice.rs end
+  en Close
+  nl Sluiten
+  ru Закрыть
+practice.nothing title viewer_practice.rs empty
+  en Nothing to practice right now
+  nl Er is nu niets te oefenen
+  ru Сейчас повторять нечего
+practice.nothingTomorrow label viewer_practice.rs empty
+  en The next word comes back tomorrow.
+  nl Het volgende woord komt morgen terug.
+  ru Следующее слово появится завтра.
+practice.nothingDays label viewer_practice.rs empty
+  en.one The next word comes back in {n} day.
+  en.other The next word comes back in {n} days.
+  nl.one Het volgende woord komt over {n} dag terug.
+  nl.other Het volgende woord komt over {n} dagen terug.
+  ru.one Следующее слово появится через {n} день.
+  ru.few Следующее слово появится через {n} дня.
+  ru.many Следующее слово появится через {n} дней.
+practice.anyway btn viewer_practice.rs empty
+  en Practice anyway
+  nl Toch oefenen
+  ru Все равно повторить
+practice.noWords title viewer_practice.rs empty
+  en No Russian words saved yet
+  nl Nog geen Russische woorden bewaard
+  ru Пока нет сохраненных русских слов
+practice.noWordsHow label viewer_practice.rs empty
+  en Save a word from the subtitles while you watch, and it comes up here.
+  nl Bewaar tijdens het kijken een woord uit de ondertiteling, dan kun je het hier oefenen.
+  ru Сохраните слово из субтитров во время просмотра, и оно появится здесь.
+practice.cantRead title viewer_practice.rs empty
+  en Your words can't be read right now
+  nl Je woorden kunnen nu niet worden gelezen
+  ru Сейчас не удается прочитать ваши слова
+practice.cantReadWhy label viewer_practice.rs empty
+  en Another app may be using the file.
+  nl Misschien gebruikt een andere app het bestand.
+  ru Возможно, файл занят другим приложением.
+practice.retry btn viewer_practice.rs empty
+  en Try again
+  nl Opnieuw proberen
+  ru Повторить попытку
+
+## Practice: what kind of word it is (the parts of fvdict's "verb, imperfective")
+practice.kind.noun label viewer_practice.rs card
+  en noun
+  nl zelfstandig naamwoord
+  ru существительное
+practice.kind.verb label viewer_practice.rs card
+  en verb
+  nl werkwoord
+  ru глагол
+practice.kind.adjective label viewer_practice.rs card
+  en adjective
+  nl bijvoeglijk naamwoord
+  ru прилагательное
+practice.kind.adverb label viewer_practice.rs card
+  en adverb
+  nl bijwoord
+  ru наречие
+practice.kind.pronoun label viewer_practice.rs card
+  en pronoun
+  nl voornaamwoord
+  ru местоимение
+practice.kind.preposition label viewer_practice.rs card
+  en preposition
+  nl voorzetsel
+  ru предлог
+practice.kind.conjunction label viewer_practice.rs card
+  en conjunction
+  nl voegwoord
+  ru союз
+practice.kind.interjection label viewer_practice.rs card
+  en interjection
+  nl tussenwerpsel
+  ru междометие
+practice.kind.particle label viewer_practice.rs card
+  en particle
+  nl partikel
+  ru частица
+practice.kind.number label viewer_practice.rs card
+  en number
+  nl telwoord
+  ru числительное
+practice.kind.determiner label viewer_practice.rs card
+  en determiner
+  nl determinator
+  ru определитель
+practice.kind.phrase label viewer_practice.rs card
+  en phrase
+  nl uitdrukking
+  ru выражение
+practice.kind.shortForm label viewer_practice.rs card
+  en short form
+  nl korte vorm
+  ru краткая форма
+practice.kind.predicative label viewer_practice.rs card
+  en predicative
+  nl predicatief
+  ru предикатив
+practice.kind.abbreviation label viewer_practice.rs card
+  en abbreviation
+  nl afkorting
+  ru сокращение
+practice.kind.masculine label viewer_practice.rs card
+  en masculine
+  nl mannelijk
+  ru мужской род
+practice.kind.feminine label viewer_practice.rs card
+  en feminine
+  nl vrouwelijk
+  ru женский род
+practice.kind.neuter label viewer_practice.rs card
+  en neuter
+  nl onzijdig
+  ru средний род
+practice.kind.imperfective label viewer_practice.rs card
+  en imperfective
+  nl onvoltooid aspect
+  ru несовершенный вид
+practice.kind.perfective label viewer_practice.rs card
+  en perfective
+  nl voltooid aspect
+  ru совершенный вид
+practice.kind.bothAspects label viewer_practice.rs card
+  en both aspects
+  nl beide aspecten
+  ru двувидовой
+practice.kind.neverChangesItsEnding label viewer_practice.rs card
+  en never changes its ending
+  nl onverbuigbaar
+  ru не склоняется
+practice.kind.onlyPlural label viewer_practice.rs card
+  en only plural
+  nl alleen meervoud
+  ru только множественное число

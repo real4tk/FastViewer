@@ -1,0 +1,41 @@
+# New in 2.0.0-beta.7.
+
+## Subtitles while watching
+action.subsPrev row keys.rs ACTIONS
+  en Previous subtitle line
+  nl Vorige ondertitelregel
+  ru Предыдущая строка субтитров
+action.subsNext row keys.rs ACTIONS
+  en Next subtitle line
+  nl Volgende ondertitelregel
+  ru Следующая строка субтитров
+action.subsEarlier row keys.rs ACTIONS, the Subtitles menu
+  en Subtitles earlier
+  nl Ondertiteling eerder
+  ru Субтитры раньше
+action.subsLater row keys.rs ACTIONS, the Subtitles menu
+  en Subtitles later
+  nl Ondertiteling later
+  ru Субтитры позже
+sub.earlier toast viewer_subplay.rs
+  en Subtitles {s} s earlier
+  nl Ondertiteling {s} s eerder
+  ru Субтитры раньше на {s} с
+sub.later toast viewer_subplay.rs
+  en Subtitles {s} s later
+  nl Ondertiteling {s} s later
+  ru Субтитры позже на {s} с
+sub.onTime toast viewer_subplay.rs
+  en Subtitle timing reset
+  nl Ondertiteling weer op de oorspronkelijke tijd
+  ru Сдвиг субтитров сброшен
+
+## The right-click menu
+menu.video menu viewer_menus.rs stage_menu_items
+  en Video
+  nl Video
+  ru Видео
+menu.song menu viewer_menus.rs stage_menu_items
+  en Song
+  nl Nummer
+  ru Композиция

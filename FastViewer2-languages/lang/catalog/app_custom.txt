@@ -1,0 +1,945 @@
+# Looks (theme.rs), the Custom look page (viewer_settings.rs custom_rows), colour parts (looks.rs).
+# Look ids in the settings file and in .fvlook files stay English (Halo, Ink, Glass, ...): only the names shown change.
+
+## Look names and descriptions (theme.rs LookId::name / describe)
+look.halo strong theme.rs name
+  en Halo
+  nl Halo
+  ru Halo
+  note Halo, Ink and Liquid Glass are FastViewer's own names: kept in every language, like a product name.
+look.ink strong theme.rs name
+  en Ink
+  nl Ink
+  ru Ink
+look.glass strong theme.rs name
+  en Liquid Glass
+  nl Liquid Glass
+  ru Liquid Glass
+look.neutral strong theme.rs name
+  en Neutral
+  nl Neutraal
+  ru Нейтральный
+look.photos strong theme.rs name
+  en Photos
+  nl Foto's
+  ru Фотографии
+  note Named after the Windows 11 Photos app, which is "Foto's" / "Фотографии" in Dutch / Russian Windows.
+look.clean strong theme.rs name
+  en Clean
+  nl Strak
+  ru Чистый
+look.midnight strong theme.rs name
+  en Midnight
+  nl Middernacht
+  ru Полночь
+look.custom strong theme.rs name, viewer_settings.rs look_cards
+  en Custom
+  nl Eigen
+  ru Свой
+look.halo.desc label theme.rs describe
+  en FastViewer's own look: dark floating bars and a glowing main button.
+  nl De stijl van FastViewer zelf: donkere, zwevende balken en een gloeiende hoofdknop.
+  ru Фирменный стиль FastViewer: темные плавающие панели и светящаяся главная кнопка.
+look.ink.desc label theme.rs describe
+  en Bold and solid, with big type and no glass.
+  nl Stevig en uitgesproken, met grote letters en zonder glas.
+  ru Четкий и контрастный: крупный шрифт, без эффекта стекла.
+look.glass.desc label theme.rs describe
+  en Light frosted glass floating over the picture, with springy motion.
+  nl Licht matglas dat over het beeld zweeft, met verende animaties.
+  ru Светлое матовое стекло поверх изображения. Пружинистая анимация.
+look.photos.desc label theme.rs describe
+  en Like the Windows 11 Photos app.
+  nl Zoals de app Foto's van Windows 11.
+  ru Как приложение «Фотографии» в Windows 11.
+look.clean.desc label theme.rs describe
+  en Just the picture. Quiet controls fade in when you move the mouse.
+  nl Alleen het beeld. De knoppen verschijnen pas als je de muis beweegt.
+  ru Только изображение. Неброские кнопки появляются при движении мыши.
+look.midnight.desc label theme.rs describe
+  en Pure black or pure white, with thin text and no boxes.
+  nl Helemaal zwart (of wit), zonder kaders, met dunne letters.
+  ru Чисто черный или чисто белый фон, тонкий шрифт, без рамок.
+look.neutral.desc label theme.rs describe
+  en Plain Windows 11 in grays, with floating controls.
+  nl Gewoon Windows 11 in grijstinten, met zwevende knoppen.
+  ru В духе Windows 11: серые тона и плавающие кнопки.
+look.custom.desc label theme.rs describe
+  en Your own look.
+  nl Je eigen stijl.
+  ru Ваш собственный стиль.
+look.yourOwn strong viewer_settings.rs look_cards
+  en Your own
+  nl Eigen stijl
+  ru Свой
+look.makeOne label viewer_settings.rs look_cards
+  en Make a look
+  nl Stijl maken
+  ru Создать стиль
+look.myLook label looks.rs default, viewer_settings.rs (a new look's name)
+  en My look
+  nl Mijn stijl
+  ru Мой стиль
+  note Only for a new look: a name the user already has stays as it is.
+look.basedOn label viewer_settings.rs custom_rows, import_look
+  en Custom, based on {look}
+  nl Eigen stijl, gebaseerd op {look}
+  ru Свой, на основе стиля «{look}»
+
+## Motion styles (theme.rs MotionStyle::name)
+motion.smooth dd theme.rs
+  en Smooth
+  nl Vloeiend
+  ru Плавный
+motion.subtle dd theme.rs
+  en Subtle
+  nl Subtiel
+  ru Сдержанный
+motion.springy dd theme.rs
+  en Springy
+  nl Verend
+  ru Пружинистый
+motion.calm dd theme.rs
+  en Calm
+  nl Kalm
+  ru Спокойный
+motion.snappy dd theme.rs
+  en Snappy
+  nl Vlot
+  ru Быстрый
+
+## Custom look page
+custom.make row viewer_settings.rs custom_rows
+  en Make your own look
+  nl Je eigen stijl maken
+  ru Создать свой стиль
+custom.make.desc desc viewer_settings.rs custom_rows
+  en Start from any look and change its colors, font, corners and motion. You see every change right away and can undo it.
+  nl Begin met een bestaande stijl en pas kleuren, lettertype, hoeken en animaties aan. Je ziet elke wijziging meteen en kunt alles ongedaan maken.
+  ru Выберите стиль за основу и измените его цвета, шрифт, углы и анимацию. Изменения видны сразу, их можно отменить.
+custom.make.searchDesc desc viewer_settings.rs custom_rows (search result)
+  en Start from any look and change its colors, font, corners and motion.
+  nl Begin met een bestaande stijl en pas kleuren, lettertype, hoeken en animaties aan.
+  ru Выберите стиль за основу и измените его цвета, шрифт, углы и анимацию.
+custom.make.words words viewer_settings.rs custom_rows
+  en custom own make create colours colors palette editor
+  nl eigen maken aanmaken kleuren palet editor
+  ru свой создать цвета палитра редактор
+custom.makeIt btn viewer_settings.rs custom_rows
+  en Create
+  nl Maken
+  ru Создать
+custom.makeItTip tip viewer_settings.rs custom_rows
+  en Create a look based on the chosen one
+  nl Een eigen stijl maken op basis van deze
+  ru Создать свой стиль на основе выбранного
+custom.import row viewer_settings.rs custom_rows
+  en Import a look
+  nl Een stijl importeren
+  ru Импорт стиля
+custom.import.desc desc viewer_settings.rs custom_rows
+  en Use a look someone shared as a .fvlook file. You can also drop the file on the window.
+  nl Gebruik een stijl die je van iemand hebt gekregen (.fvlook). Je kunt het bestand ook naar het venster slepen.
+  ru Откройте файл .fvlook, которым с вами поделились, или просто перетащите его в окно.
+custom.import.searchDesc desc viewer_settings.rs custom_rows (search result)
+  en Use a look a friend shared (.fvlook file).
+  nl Gebruik een stijl die je van iemand hebt gekregen (.fvlook-bestand).
+  ru Откройте файл .fvlook, которым с вами поделились.
+custom.import.words words viewer_settings.rs custom_rows
+  en import share friend fvlook file
+  nl importeren delen vriend fvlook bestand
+  ru импорт поделиться друг fvlook файл
+custom.importBtn btn viewer_settings.rs custom_rows
+  en Import...
+  nl Importeren...
+  ru Импорт...
+custom.importTip tip viewer_settings.rs custom_rows
+  en Import a .fvlook file
+  nl Een .fvlook-bestand importeren
+  ru Импортировать файл .fvlook
+custom.yourLook row viewer_settings.rs custom_rows
+  en Your look
+  nl Jouw stijl
+  ru Ваш стиль
+custom.yourLook.desc desc viewer_settings.rs custom_rows
+  en Name, based on, undo
+  nl Naam, basis en ongedaan maken
+  ru Название, основа, отмена
+custom.yourLook.words words viewer_settings.rs custom_rows
+  en custom name base based start from undo redo preview
+  nl eigen naam basis gebaseerd beginnen vanaf ongedaan opnieuw voorbeeld
+  ru свой имя название основа начать с отменить вернуть предпросмотр
+custom.name label viewer_settings.rs custom_rows
+  en Name
+  nl Naam
+  ru Название
+custom.startFrom label viewer_settings.rs custom_rows
+  en Based on
+  nl Gebaseerd op
+  ru Основа
+custom.startFromTip tip viewer_settings.rs custom_rows
+  en Your changes stay when you switch
+  nl Je wijzigingen blijven behouden als je wisselt
+  ru При смене основы ваши изменения сохранятся
+custom.preview name viewer_settings.rs custom_rows
+  en Preview of your look
+  nl Voorbeeld van je stijl
+  ru Предпросмотр вашего стиля
+custom.nameBox name viewer_settings.rs custom_rows
+  en Name of your look
+  nl Naam van je stijl
+  ru Название вашего стиля
+custom.undoTip tip viewer_settings.rs custom_rows, viewer_edit.rs
+  en Undo (Ctrl+Z)
+  nl Ongedaan maken (Ctrl+Z)
+  ru Отменить (Ctrl+Z)
+custom.redoTip tip viewer_settings.rs custom_rows, viewer_edit.rs
+  en Redo (Ctrl+Y)
+  nl Opnieuw (Ctrl+Y)
+  ru Вернуть (Ctrl+Y)
+custom.pickIt label viewer_settings.rs custom_rows
+  en You're using another look now. To use this one, pick it in Appearance or change anything here.
+  nl Je gebruikt nu een andere stijl. Kies deze bij Uiterlijk of wijzig hier iets om hem te gebruiken.
+  ru Чтобы включить этот стиль, выберите его в разделе «Внешний вид» или измените что-нибудь здесь.
+custom.colorsFor row viewer_settings.rs custom_rows
+  en Colors for
+  nl Kleuren voor
+  ru Цвета для режима
+custom.colorsFor.desc desc viewer_settings.rs custom_rows
+  en Dark and light have separate colors. This also switches the window.
+  nl Donker en licht hebben elk hun eigen kleuren. Het venster schakelt mee.
+  ru У темного и светлого режимов свои цвета. Окно тоже переключится.
+custom.colorsFor.searchDesc desc viewer_settings.rs custom_rows (search result)
+  en Dark and light have their own colors.
+  nl Donker en licht hebben elk hun eigen kleuren.
+  ru У темного и светлого режимов свои цвета.
+custom.colorsFor.words words viewer_settings.rs custom_rows
+  en dark light mode colours colors
+  nl donker licht modus kleuren
+  ru темный светлый режим цвета
+custom.palette row viewer_settings.rs custom_rows
+  en Start from a palette
+  nl Beginnen met een palet
+  ru Начать с палитры
+custom.palette.desc desc viewer_settings.rs custom_rows
+  en Ready-made colors to build on. Undo brings yours back.
+  nl Kant-en-klare kleuren als uitgangspunt. Met Ongedaan maken krijg je je eigen kleuren terug.
+  ru Готовые наборы цветов. Прежние цвета можно вернуть кнопкой «Отменить».
+custom.palette.searchDesc desc viewer_settings.rs custom_rows (search result)
+  en Ready-made color sets
+  nl Kant-en-klare kleurensets
+  ru Готовые наборы цветов
+custom.palette.words words viewer_settings.rs custom_rows
+  en palette ready colours colors preset set
+  nl palet kant-en-klaar kleuren voorinstelling set
+  ru палитра готовые цвета набор пресет
+custom.usePalette tip viewer_settings.rs custom_rows
+  en Use the {name} palette
+  nl Palet {name} gebruiken
+  ru Использовать палитру «{name}»
+palette.graphite btn looks.rs readability (PALETTES)
+  en Graphite
+  nl Grafiet
+  ru Графит
+palette.paper btn looks.rs
+  en Paper
+  nl Papier
+  ru Бумага
+palette.deepSea btn looks.rs
+  en Deep sea
+  nl Diepzee
+  ru Глубина
+palette.smoke btn looks.rs
+  en Smoke
+  nl Rook
+  ru Дым
+palette.seeThrough btn looks.rs
+  en See-through dark
+  nl Doorzichtig donker
+  ru Темный прозрачный
+custom.colours sub viewer_settings.rs custom_rows
+  en Colors
+  nl Kleuren
+  ru Цвета
+custom.colourWords words viewer_settings.rs custom_rows
+  en colour color main
+  nl kleur hoofd
+  ru цвет основной
+custom.backTo tip viewer_settings.rs custom_rows
+  en Reset to {look}'s color
+  nl Terug naar de eigen kleur van {look}
+  ru Вернуть цвет стиля «{look}»
+custom.textShape sub viewer_settings.rs custom_rows
+  en Text and shape
+  nl Tekst en vorm
+  ru Текст и форма
+custom.font row viewer_settings.rs custom_rows
+  en Font
+  nl Lettertype
+  ru Шрифт
+custom.font.words words viewer_settings.rs custom_rows
+  en font typeface text letters inter segoe
+  nl lettertype letters tekst inter segoe
+  ru шрифт гарнитура текст буквы inter segoe
+custom.likeLook dd viewer_settings.rs FONT_CHOICES, WEIGHTS, SPEEDS_M, Bars, See-through, Icons
+  en Default
+  nl Standaard
+  ru По умолчанию
+custom.titleWeight row viewer_settings.rs custom_rows
+  en Page title weight
+  nl Dikte van paginatitels
+  ru Насыщенность заголовков
+custom.titleWeight.words words viewer_settings.rs custom_rows
+  en bold title heading weight
+  nl vet titel kop dikte
+  ru жирный заголовок насыщенность
+weight.light dd viewer_settings.rs WEIGHTS
+  en Light
+  nl Dun
+  ru Тонкий
+weight.normal dd viewer_settings.rs WEIGHTS
+  en Normal
+  nl Normaal
+  ru Обычный
+weight.semibold dd viewer_settings.rs WEIGHTS
+  en SemiBold
+  nl Halfvet
+  ru Полужирный
+weight.bold dd viewer_settings.rs WEIGHTS
+  en Bold
+  nl Vet
+  ru Жирный
+custom.corners row viewer_settings.rs custom_rows
+  en Corner roundness
+  nl Afronding van hoeken
+  ru Скругление углов
+custom.corners.words words viewer_settings.rs custom_rows
+  en corners round rounded radius square shape
+  nl hoeken rond afgerond straal vierkant vorm
+  ru углы круглые скругление радиус прямые форма
+custom.cornersBack tip viewer_settings.rs custom_rows
+  en Reset to {look}'s corners
+  nl Terug naar de eigen hoeken van {look}
+  ru Вернуть углы стиля «{look}»
+custom.bars row viewer_settings.rs custom_rows
+  en Bars
+  nl Balken
+  ru Панели
+custom.bars.desc desc viewer_settings.rs custom_rows
+  en Floating bars lie on top of the picture and fade out toward it.
+  nl Zwevende balken liggen over het beeld en lopen er geleidelijk in over.
+  ru Плавающие панели лежат поверх изображения и плавно переходят в него.
+custom.bars.words words viewer_settings.rs custom_rows
+  en bars docked floating fade scrim
+  nl balken vast zwevend vervagen
+  ru панели закреплены плавающие парящие переход
+custom.bars.o1 seg=customBars viewer_settings.rs custom_rows
+  en At the edges
+  nl Aan de randen
+  ru По краям
+custom.bars.o2 seg=customBars viewer_settings.rs custom_rows
+  en Floating
+  nl Zwevend
+  ru Плавающие
+custom.seeThrough row viewer_settings.rs custom_rows
+  en See-through window
+  nl Doorzichtig venster
+  ru Прозрачное окно
+custom.seeThrough.desc desc viewer_settings.rs custom_rows
+  en Your desktop shows through, blurred. To see more of it, make the Background color more see-through.
+  nl Je bureaublad schemert wazig door het venster. Maak de kleur bij Achtergrond doorzichtiger om er meer van te zien.
+  ru За окном виден размытый рабочий стол. Чтобы он был виден лучше, увеличьте прозрачность цвета «Фон».
+custom.seeThrough.words words viewer_settings.rs custom_rows
+  en see-through transparent glass blur desktop window
+  nl doorzichtig transparant glas vervagen bureaublad venster
+  ru прозрачное прозрачность стекло размытие рабочий стол окно
+custom.on seg=customSeeThrough viewer_settings.rs custom_rows
+  en On
+  nl Aan
+  ru Вкл.
+custom.off seg=customSeeThrough viewer_settings.rs custom_rows
+  en Off
+  nl Uit
+  ru Откл.
+custom.icons row viewer_settings.rs custom_rows
+  en Icons
+  nl Pictogrammen
+  ru Значки
+custom.icons.words words viewer_settings.rs custom_rows
+  en icons lines glyphs symbols
+  nl pictogrammen lijnen symbolen iconen
+  ru значки линии символы иконки
+custom.icons.windows seg=customIcons viewer_settings.rs custom_rows
+  en Windows
+  nl Windows
+  ru Windows
+custom.icons.lines seg=customIcons viewer_settings.rs custom_rows
+  en Lines
+  nl Lijnen
+  ru Линии
+custom.motion sub viewer_settings.rs custom_rows
+  en Motion
+  nl Animaties
+  ru Анимация
+custom.motionStyle row viewer_settings.rs custom_rows
+  en Motion style
+  nl Animatiestijl
+  ru Стиль анимации
+custom.motionStyle.desc desc viewer_settings.rs custom_rows
+  en Subtle barely moves, Springy bounces a little, Snappy is quickest.
+  nl Subtiel beweegt nauwelijks, Verend veert een beetje na, Vlot is het snelst.
+  ru «Сдержанный» — почти без движения, «Пружинистый» — с легким отскоком, «Быстрый» — почти мгновенно.
+custom.motionStyle.words words viewer_settings.rs custom_rows
+  en motion animation style smooth subtle springy calm snappy bounce
+  nl beweging animatie stijl vloeiend subtiel verend kalm vlot stuiteren
+  ru анимация движение стиль плавный сдержанный пружинистый спокойный быстрый отскок
+custom.animSpeed row viewer_settings.rs custom_rows
+  en Animation speed
+  nl Animatiesnelheid
+  ru Скорость анимации
+custom.animSpeed.words words viewer_settings.rs custom_rows
+  en speed animation fast slow motion
+  nl snelheid animatie snel langzaam beweging
+  ru скорость анимация быстро медленно движение
+speed.fastest dd viewer_settings.rs SPEEDS_M
+  en Fastest
+  nl Snelst
+  ru Быстрее всего
+speed.extraFast dd viewer_settings.rs SPEEDS_M
+  en Extra fast
+  nl Extra snel
+  ru Очень быстро
+speed.fast dd viewer_settings.rs SPEEDS_M
+  en Fast
+  nl Snel
+  ru Быстро
+speed.normal dd viewer_settings.rs SPEEDS_M
+  en Normal
+  nl Normaal
+  ru Обычно
+speed.slow dd viewer_settings.rs SPEEDS_M
+  en Slow
+  nl Langzaam
+  ru Медленно
+speed.extraSlow dd viewer_settings.rs SPEEDS_M
+  en Extra slow
+  nl Extra langzaam
+  ru Очень медленно
+speed.superSlow dd viewer_settings.rs SPEEDS_M
+  en Super slow
+  nl Superlangzaam
+  ru Совсем медленно
+custom.everyColour sub viewer_settings.rs custom_rows
+  en All colors
+  nl Alle kleuren
+  ru Все цвета
+custom.showEvery row viewer_settings.rs custom_rows
+  en Show all colors
+  nl Alle kleuren tonen
+  ru Показать все цвета
+custom.showEvery.words words viewer_settings.rs custom_rows
+  en all colours colors parts every advanced
+  nl alle kleuren onderdelen geavanceerd
+  ru все цвета части дополнительно
+custom.partWords words viewer_settings.rs custom_rows
+  en colour color part
+  nl kleur onderdeel
+  ru цвет часть
+custom.colourName name viewer_settings.rs custom_rows
+  en {name} color
+  nl Kleur: {name}
+  ru Цвет: {name}
+custom.hardToRead row viewer_settings.rs custom_rows
+  en Hard to read
+  nl Slecht leesbaar
+  ru Плохо читается
+custom.hardToRead.words words viewer_settings.rs custom_rows
+  en contrast readability warning hard read
+  nl contrast leesbaarheid waarschuwing slecht lezen
+  ru контраст читаемость предупреждение трудно плохо читать читается
+custom.hardToReadText desc viewer_settings.rs custom_rows
+  en Hard to read: {list}. Text needs a contrast of about 4.5:1.
+  nl Slecht leesbaar: {list}. Goed leesbare tekst heeft een contrast van minstens 4,5:1.
+  ru Плохо читается: {list}. Для удобного чтения нужен контраст около 4,5:1.
+custom.ratio desc viewer_settings.rs custom_rows
+  en {what} ({ratio}:1)
+  nl {what} ({ratio}:1)
+  ru {what} ({ratio}:1)
+  note {ratio} = fmt::dec(r, 1): "3.2" / "3,2".
+custom.share sub viewer_settings.rs custom_rows
+  en Share
+  nl Delen
+  ru Поделиться
+custom.shareRow row viewer_settings.rs custom_rows
+  en Share your look
+  nl Je stijl delen
+  ru Поделиться стилем
+custom.shareRow.desc desc viewer_settings.rs custom_rows
+  en Export saves a small .fvlook file. To use someone else's, import it or drop it on the window. Undo brings yours back.
+  nl Exporteren slaat een klein .fvlook-bestand op. De stijl van een ander gebruik je door het bestand te importeren of naar het venster te slepen. Met Ongedaan maken krijg je je eigen stijl terug.
+  ru Экспорт сохраняет стиль в небольшой файл .fvlook. Чтобы применить чужой стиль, импортируйте его или перетащите файл в окно. Прежний стиль можно вернуть кнопкой «Отменить».
+custom.shareRow.words words viewer_settings.rs custom_rows
+  en share export import friend fvlook file start over reset
+  nl delen exporteren importeren vriend fvlook bestand opnieuw herstellen
+  ru поделиться экспорт импорт друг fvlook файл заново сбросить
+custom.export btn viewer_settings.rs custom_rows
+  en Export...
+  nl Exporteren...
+  ru Экспорт...
+custom.exportTip tip viewer_settings.rs custom_rows
+  en Save your look as a .fvlook file
+  nl Je stijl opslaan als .fvlook-bestand
+  ru Сохранить стиль в файл .fvlook
+custom.useFileTip tip viewer_settings.rs custom_rows
+  en Import a .fvlook file
+  nl Een .fvlook-bestand gebruiken
+  ru Импортировать файл .fvlook
+custom.startOver btn viewer_settings.rs custom_rows
+  en Start over
+  nl Opnieuw beginnen
+  ru Начать заново
+custom.startOverTip tip viewer_settings.rs custom_rows
+  en Remove all your changes (you can undo this)
+  nl Alle wijzigingen wissen (met Ongedaan maken krijg je ze terug)
+  ru Сбросить все изменения (их можно вернуть кнопкой «Отменить»)
+custom.startedOver toast viewer_settings.rs settings_event
+  en Changes removed. Undo brings them back.
+  nl Je wijzigingen zijn gewist. Met Ongedaan maken krijg je ze terug.
+  ru Изменения сброшены. Их можно вернуть кнопкой «Отменить».
+custom.exported toast viewer_settings.rs settings_event
+  en Exported “{name}” to {file}. To use it, drop the file on FastViewer.
+  nl “{name}” is geëxporteerd naar {file}. Sleep het bestand naar FastViewer om de stijl te gebruiken.
+  ru Стиль «{name}» экспортирован в {file}. Чтобы применить его, перетащите файл в FastViewer.
+custom.notLookFile toast viewer_settings.rs import_look
+  en That isn't a FastViewer look file.
+  nl Dat is geen stijlbestand van FastViewer.
+  ru Это не файл стиля FastViewer.
+custom.importBody dialog viewer_settings.rs import_look
+  en.one Based on {look}, with {n} color changed. Undo brings your own look back.
+  en.other Based on {look}, with {n} colors changed. Undo brings your own look back.
+  nl.one Gebaseerd op {look}, met {n} aangepaste kleur. Met Ongedaan maken krijg je je eigen stijl terug.
+  nl.other Gebaseerd op {look}, met {n} aangepaste kleuren. Met Ongedaan maken krijg je je eigen stijl terug.
+  ru.one На основе стиля «{look}», изменен {n} цвет. Прежний стиль можно вернуть кнопкой «Отменить».
+  ru.few На основе стиля «{look}», изменено {n} цвета. Прежний стиль можно вернуть кнопкой «Отменить».
+  ru.many На основе стиля «{look}», изменено {n} цветов. Прежний стиль можно вернуть кнопкой «Отменить».
+custom.importBodySkipped dialog viewer_settings.rs import_look
+  en.one Based on {look}, with {n} color changed. Undo brings your own look back. Lines left out because this version doesn't know them: {skipped}.
+  en.other Based on {look}, with {n} colors changed. Undo brings your own look back. Lines left out because this version doesn't know them: {skipped}.
+  nl.one Gebaseerd op {look}, met {n} aangepaste kleur. Regels die FastViewer niet kent, zijn overgeslagen: {skipped}. Met Ongedaan maken krijg je je eigen stijl terug.
+  nl.other Gebaseerd op {look}, met {n} aangepaste kleuren. Regels die FastViewer niet kent, zijn overgeslagen: {skipped}. Met Ongedaan maken krijg je je eigen stijl terug.
+  ru.one На основе стиля «{look}», изменен {n} цвет, пропущено неизвестных строк: {skipped}. Прежний стиль можно вернуть кнопкой «Отменить».
+  ru.few На основе стиля «{look}», изменено {n} цвета, пропущено неизвестных строк: {skipped}. Прежний стиль можно вернуть кнопкой «Отменить».
+  ru.many На основе стиля «{look}», изменено {n} цветов, пропущено неизвестных строк: {skipped}. Прежний стиль можно вернуть кнопкой «Отменить».
+  note Replaces "Based on {}, {} colour{} changed{left}." and its ", {skipped} lines FastViewer doesn't know left out" part (the count of left-out lines is a plain number here, so no second plural is needed).
+custom.useTitle dlgtitle viewer_settings.rs import_look
+  en Use the look “{name}”?
+  nl De stijl “{name}” gebruiken?
+  ru Применить стиль «{name}»?
+custom.useIt dlgbtn viewer_settings.rs import_look
+  en Use it
+  nl Gebruiken
+  ru Применить
+custom.lookPreview name viewer_settings.rs import_look
+  en Preview of the look
+  nl Voorbeeld van de stijl
+  ru Предпросмотр стиля
+custom.using toast viewer_settings.rs import_use
+  en Using “{name}”
+  nl “{name}” in gebruik
+  ru Применен стиль «{name}»
+custom.usingSkipped toast viewer_settings.rs import_use
+  en Using “{name}” ({skipped} lines it didn't know were left out)
+  nl “{name}” in gebruik (onbekende regels overgeslagen: {skipped})
+  ru Применен стиль «{name}» (пропущено неизвестных строк: {skipped})
+custom.noticeUndoTip tip viewer_settings.rs notice
+  en Back to the look you had
+  nl Terug naar de stijl die je had
+  ru Вернуть прежний стиль
+custom.eyedrop toast viewer_settings.rs eyedrop_start
+  en Click anywhere on the screen to pick a color. Press Esc or right-click to cancel.
+  nl Klik ergens op het scherm om die kleur over te nemen. Annuleren kan met Esc of een rechtsklik.
+  ru Щелкните в любом месте экрана, чтобы взять цвет. Esc или правый щелчок — отмена.
+
+## Colour picker (viewer_settings.rs picker_open)
+picker.name name viewer_settings.rs picker_open
+  en Color picker
+  nl Kleurenkiezer
+  ru Выбор цвета
+picker.shade name viewer_settings.rs picker_open
+  en Shade
+  nl Verzadiging en helderheid
+  ru Насыщенность и яркость
+picker.colour name viewer_settings.rs picker_open
+  en Color
+  nl Tint
+  ru Оттенок
+picker.code name viewer_settings.rs picker_open
+  en Color code
+  nl Kleurcode
+  ru Код цвета
+picker.codeTip tip viewer_settings.rs picker_open
+  en #RRGGBB, or #AARRGGBB with see-through
+  nl #RRGGBB, of #AARRGGBB met doorzichtigheid
+  ru #RRGGBB или #AARRGGBB с прозрачностью
+picker.eyedrop name viewer_settings.rs picker_open
+  en Pick from the screen
+  nl Pipet
+  ru Взять цвет с экрана
+picker.eyedropTip tip viewer_settings.rs picker_open
+  en Pick a color anywhere on the screen
+  nl Neem een kleur over van het scherm
+  ru Пипетка: щелкните в любом месте экрана
+picker.resetTip tip viewer_settings.rs picker_open
+  en Reset to the look's color
+  nl Terug naar de eigen kleur van de stijl
+  ru Вернуть цвет стиля
+picker.doneTip tip viewer_settings.rs picker_open
+  en Close the color picker
+  nl De kleurenkiezer sluiten
+  ru Закрыть выбор цвета
+
+## Colour groups (looks.rs GROUPS: the Custom look page's main colours)
+group.accent row looks.rs GROUPS
+  en Accent
+  nl Accent
+  ru Акцент
+group.accent.desc desc looks.rs GROUPS
+  en Highlights, switches, the time bar and selected items
+  nl Markeringen, schakelaars, de tijdbalk en geselecteerde items
+  ru Выделение, переключатели, полоса времени и выбранные элементы
+group.background row looks.rs GROUPS
+  en Background
+  nl Achtergrond
+  ru Фон
+group.background.desc desc looks.rs GROUPS
+  en Around and behind the picture
+  nl Om het beeld heen en erachter
+  ru Вокруг изображения и за ним
+group.bars row looks.rs GROUPS
+  en Bars
+  nl Balken
+  ru Панели
+group.bars.desc desc looks.rs GROUPS
+  en The top and bottom bars, the video bar and the File info pane
+  nl De boven- en onderbalk, de videobalk en het deelvenster Bestandsinfo
+  ru Верхняя и нижняя панели, панель видео и сведения о файле
+group.pages row looks.rs GROUPS
+  en Pages
+  nl Pagina's
+  ru Страницы
+group.pages.desc desc looks.rs GROUPS
+  en Settings and All files
+  nl Instellingen en Alle bestanden
+  ru Параметры и «Все файлы»
+group.cards row looks.rs GROUPS
+  en Cards and menus
+  nl Kaarten en menu's
+  ru Карточки и меню
+group.cards.desc desc looks.rs GROUPS
+  en Settings cards, menus, tooltips, messages and dialogs
+  nl Kaarten in Instellingen, menu's, knopinfo, meldingen en dialoogvensters
+  ru Карточки параметров, меню, подсказки, сообщения и диалоги
+group.cards.descNoCards desc viewer_settings.rs
+  en Menus, tooltips, messages and dialogs
+  nl Menu's, knopinfo, meldingen en dialoogvensters
+  ru Меню, подсказки, сообщения и диалоги
+group.text row looks.rs GROUPS
+  en Text
+  nl Tekst
+  ru Текст
+group.text.desc desc looks.rs GROUPS
+  en Text, button labels and icons
+  nl Tekst, knoplabels en pictogrammen
+  ru Текст, подписи кнопок и значки
+group.text2 row looks.rs GROUPS
+  en Secondary text
+  nl Secundaire tekst
+  ru Второстепенный текст
+group.text2.desc desc looks.rs GROUPS
+  en Descriptions and hints
+  nl Beschrijvingen en hints
+  ru Описания и подсказки
+
+## Every colour (looks.rs PARTS: "Show every colour")
+part.accent row looks.rs PARTS
+  en Accent
+  nl Accent
+  ru Акцент
+part.accentText row looks.rs PARTS
+  en Text on the accent color
+  nl Tekst op de accentkleur
+  ru Текст на акцентном цвете
+part.window row looks.rs PARTS
+  en Window
+  nl Venster
+  ru Окно
+part.stage row looks.rs PARTS
+  en Behind the picture
+  nl Achter het beeld
+  ru За изображением
+part.cover row looks.rs PARTS
+  en Behind the picture while switching
+  nl Achter het beeld tijdens het bladeren
+  ru За изображением при переключении
+part.full row looks.rs PARTS
+  en Full screen background
+  nl Achtergrond bij volledig scherm
+  ru Фон в полноэкранном режиме
+part.topBar row looks.rs PARTS
+  en Top bar
+  nl Bovenbalk
+  ru Верхняя панель
+part.bottomBar row looks.rs PARTS
+  en Bottom bar
+  nl Onderbalk
+  ru Нижняя панель
+part.strip row looks.rs PARTS
+  en Thumbnail strip
+  nl Miniatuurstrook
+  ru Лента эскизов
+part.panel row looks.rs PARTS
+  en File info pane
+  nl Deelvenster Bestandsinfo
+  ru Панель сведений о файле
+part.panelEdge row looks.rs PARTS
+  en File info pane edge
+  nl Rand van Bestandsinfo
+  ru Граница панели сведений
+part.page row looks.rs PARTS
+  en Settings page
+  nl Pagina Instellingen
+  ru Страница параметров
+part.card row looks.rs PARTS
+  en Settings cards
+  nl Kaarten in Instellingen
+  ru Карточки параметров
+part.cardEdge row looks.rs PARTS
+  en Settings card edges
+  nl Randen van kaarten in Instellingen
+  ru Рамки карточек параметров
+part.navSel row looks.rs PARTS
+  en Selected Settings page
+  nl Gekozen pagina in Instellingen
+  ru Выбранная страница параметров
+part.text row looks.rs PARTS
+  en Text
+  nl Tekst
+  ru Текст
+part.text2 row looks.rs PARTS
+  en Secondary text
+  nl Secundaire tekst
+  ru Второстепенный текст
+part.hints row looks.rs PARTS
+  en Hints
+  nl Hints
+  ru Подсказки
+part.headings row looks.rs PARTS
+  en Menu headings
+  nl Menukoppen
+  ru Заголовки меню
+part.dividers row looks.rs PARTS
+  en Dividers
+  nl Scheidingslijnen
+  ru Разделители
+part.hover row looks.rs PARTS
+  en Button you point at
+  nl Aangewezen knop
+  ru Кнопка под указателем
+part.buttons row looks.rs PARTS
+  en Buttons
+  nl Knoppen
+  ru Кнопки
+part.buttonEdges row looks.rs PARTS
+  en Button edges
+  nl Randen van knoppen
+  ru Рамки кнопок
+part.outlines row looks.rs PARTS
+  en Outlines
+  nl Omtreklijnen
+  ru Контуры
+part.buttonText row looks.rs PARTS
+  en Button text and icons
+  nl Tekst en pictogrammen van knoppen
+  ru Текст и значки кнопок
+part.buttonTextHover row looks.rs PARTS
+  en Button text you point at
+  nl Tekst van aangewezen knop
+  ru Текст кнопки под указателем
+part.float row looks.rs PARTS
+  en Small panels like volume and speed
+  nl Kleine panelen zoals volume en snelheid
+  ru Небольшие панели: громкость, скорость
+part.floatEdge row looks.rs PARTS
+  en Floating bar edges
+  nl Randen van zwevende balken
+  ru Рамки плавающих панелей
+part.glassLight row looks.rs PARTS
+  en Glass top light
+  nl Licht op de bovenrand van glas
+  ru Блик на верхнем крае стекла
+part.menus row looks.rs PARTS
+  en Menus
+  nl Menu's
+  ru Меню
+part.menuHover row looks.rs PARTS
+  en Menu item you point at
+  nl Aangewezen menu-item
+  ru Пункт меню под указателем
+part.menuEdges row looks.rs PARTS
+  en Menu edges
+  nl Randen van menu's
+  ru Рамки меню
+part.tips row looks.rs PARTS
+  en Tooltips
+  nl Knopinfo
+  ru Всплывающие подсказки
+part.tipEdges row looks.rs PARTS
+  en Tooltip edges
+  nl Randen van knopinfo
+  ru Рамки всплывающих подсказок
+part.arrows row looks.rs PARTS
+  en Side arrows
+  nl Pijlen aan de zijkant
+  ru Боковые стрелки
+part.arrowEdges row looks.rs PARTS
+  en Side arrow edges
+  nl Randen van de zijpijlen
+  ru Рамки боковых стрелок
+part.center row looks.rs PARTS
+  en Middle play button
+  nl Afspeelknop in het midden
+  ru Кнопка воспроизведения в центре
+part.centerHover row looks.rs PARTS
+  en Middle play button you point at
+  nl Aangewezen afspeelknop in het midden
+  ru Кнопка в центре под указателем
+part.centerEdge row looks.rs PARTS
+  en Middle play button edge
+  nl Rand van de afspeelknop in het midden
+  ru Рамка кнопки в центре
+part.switchOff row looks.rs PARTS
+  en Switches (off)
+  nl Schakelaars (uit)
+  ru Переключатели (откл.)
+part.switchEdges row looks.rs PARTS
+  en Switch edges
+  nl Randen van schakelaars
+  ru Рамки переключателей
+part.switchKnobs row looks.rs PARTS
+  en Switch knobs
+  nl Bolletjes in schakelaars
+  ru Бегунки переключателей
+part.switchKnobsOn row looks.rs PARTS
+  en Switch knobs (on)
+  nl Bolletjes in schakelaars (aan)
+  ru Бегунки переключателей (вкл.)
+part.sliderTracks row looks.rs PARTS
+  en Slider tracks
+  nl Lijnen van schuifregelaars
+  ru Дорожки ползунков
+part.sliderKnobs row looks.rs PARTS
+  en Slider knobs
+  nl Bolletjes op schuifregelaars
+  ru Бегунки ползунков
+part.sliderKnobEdges row looks.rs PARTS
+  en Slider knob edges
+  nl Randen van bolletjes op schuifregelaars
+  ru Рамки бегунков
+part.scrollBars row looks.rs PARTS
+  en Scroll bars
+  nl Schuifbalken
+  ru Полосы прокрутки
+part.captionHover row looks.rs PARTS
+  en Window buttons you point at
+  nl Aangewezen vensterknoppen
+  ru Кнопки окна под указателем
+part.closeHover row looks.rs PARTS
+  en Close button you point at
+  nl Aangewezen sluitknop
+  ru Кнопка закрытия под указателем
+part.scrim row looks.rs PARTS
+  en Shade behind the video controls
+  nl Schaduw achter de videoknoppen
+  ru Затемнение под кнопками видео
+part.dialogShade row looks.rs PARTS
+  en Shade behind dialogs
+  nl Schaduw achter dialoogvensters
+  ru Затемнение за диалогами
+part.dialogs row looks.rs PARTS
+  en Dialogs
+  nl Dialoogvensters
+  ru Диалоги
+part.dialogEdges row looks.rs PARTS
+  en Dialog edges
+  nl Randen van dialoogvensters
+  ru Рамки диалогов
+part.dialogFooter row looks.rs PARTS
+  en Dialog button area
+  nl Knopgebied van dialoogvensters
+  ru Область кнопок диалога
+part.thumbLoading row looks.rs PARTS
+  en Thumbnails still loading
+  nl Miniaturen die nog laden
+  ru Еще не загруженные эскизы
+part.thumbHover row looks.rs PARTS
+  en Thumbnail you point at
+  nl Aangewezen miniatuur
+  ru Эскиз под указателем
+part.badges row looks.rs PARTS
+  en Badges on thumbnails
+  nl Labels op miniaturen
+  ru Метки на эскизах
+part.loopBand row looks.rs PARTS
+  en A-B loop band
+  nl Gebied van de A-B-herhaling
+  ru Полоса повтора A–B
+part.loopEdge row looks.rs PARTS
+  en A-B loop band edge
+  nl Rand van de A-B-herhaling
+  ru Граница полосы повтора A–B
+part.lens row looks.rs PARTS
+  en Glass lens
+  nl Glazen lens
+  ru Стеклянная линза
+part.lensEdge row looks.rs PARTS
+  en Glass lens edge
+  nl Rand van de glazen lens
+  ru Рамка стеклянной линзы
+read.cardText label looks.rs readability
+  en Text on Settings cards
+  nl Tekst op kaarten in Instellingen
+  ru Текст на карточках параметров
+read.cardText2 label looks.rs readability
+  en Secondary text on Settings cards
+  nl Secundaire tekst op kaarten in Instellingen
+  ru Второстепенный текст на карточках
+read.menus label looks.rs readability
+  en Text in menus
+  nl Tekst in menu's
+  ru Текст в меню
+read.videoBar label looks.rs readability
+  en Text on the video bar
+  nl Tekst op de videobalk
+  ru Текст на панели видео
+read.accent label looks.rs readability
+  en Text on the accent color
+  nl Tekst op de accentkleur
+  ru Текст на акцентном цвете
+read.dialogs label looks.rs readability
+  en Dialog text
+  nl Tekst in dialoogvensters
+  ru Текст диалогов
+
+## Soft shade switch (viewer_settings.rs flash_curve rows)
+set.barShade row viewer_settings.rs
+  en Soft shade behind bars
+  nl Zachte schaduw achter balken
+  ru Мягкое затемнение под панелями
+set.barShade.desc desc viewer_settings.rs
+  en Keeps the text on see-through top and bottom bars readable over bright pictures. Shows and hides with the controls.
+  nl Houdt de tekst op een doorzichtige boven- en onderbalk leesbaar over een licht beeld. Verdwijnt samen met de knoppen.
+  ru Легкое затемнение под прозрачными верхней и нижней панелями, чтобы текст читался на светлых изображениях. Появляется и исчезает вместе с кнопками.
+set.barShade.words words viewer_settings.rs
+  en shade shadow fade gradient dark bars readable scrim see-through transparent
+  nl schaduw vervagen verloop donker balken leesbaar doorzichtig transparant
+  ru тень затемнение градиент темный панели читаемость прозрачный

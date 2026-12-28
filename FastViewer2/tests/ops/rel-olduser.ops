@@ -1,0 +1,3 @@
+wait 1.5
+expect look == Photos
+end

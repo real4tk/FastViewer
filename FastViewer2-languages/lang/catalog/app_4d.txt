@@ -1,0 +1,1524 @@
+# Texts added in 2.0 after the catalog was first built (4 Dec): Default app, Updates, About, captions and
+# subtitles, song covers, add-on downloads, and the audit fixes (made 12 Dec 2026 while connecting the catalog).
+
+## Settings pages and short lines (4d)
+page.defaultApp rail (4d)
+  en Default app
+  nl Standaard-app
+  ru По умолчанию
+page.updates rail (4d)
+  en Updates
+  nl Updates
+  ru Обновления
+set.addDesc desc (4d)
+  en Adds FastViewer to Open with and to Windows' Default apps, for photos, videos and songs. Move FastViewer to its permanent folder first.
+  nl Voegt FastViewer toe aan Openen met en Standaard-apps van Windows, voor foto's, video's en muziek. Zet FastViewer eerst in een vaste map.
+  ru Добавляет FastViewer в списки «Открыть с помощью» и «Приложения по умолчанию» Windows для фото, видео и музыки. Сначала поместите FastViewer в постоянную папку: Windows запомнит его расположение.
+set.autoDesc desc (4d)
+  en When FastViewer starts, it looks for a newer version on GitHub, at most once a day. Nothing is installed until you click “Update now”, and your settings stay.
+  nl Bij het starten kijkt FastViewer hooguit één keer per dag op GitHub of er een nieuwere versie is. Die wordt pas geïnstalleerd als je op “Nu bijwerken” klikt. Je instellingen blijven behouden.
+  ru При запуске, не чаще раза в день, FastViewer проверяет, нет ли на GitHub новой версии. Она устанавливается, только если нажать «Обновить сейчас»; параметры сохраняются.
+short.add desc (4d)
+  en Adds FastViewer to Open with and Default apps.
+  nl Voegt FastViewer toe aan Openen met en Standaard-apps.
+  ru Добавляет FastViewer в списки «Открыть с помощью» и «Приложения по умолчанию».
+short.auto desc (4d)
+  en At most once a day. Nothing is installed until you click.
+  nl Hooguit één keer per dag. Je kiest zelf of je een update installeert.
+  ru Не чаще раза в день. Без вашего согласия ничего не устанавливается.
+short.credits desc (4d)
+  en What FastViewer is built with, and the licenses.
+  nl De onderdelen waarmee FastViewer is gemaakt, met hun licenties.
+  ru Компоненты FastViewer и их лицензии.
+short.shade desc (4d)
+  en Keeps the text on see-through bars readable.
+  nl Houdt de tekst op doorzichtige balken leesbaar.
+  ru Мягкое затемнение под прозрачными панелями, чтобы текст на них легко читался.
+short.bars desc (4d)
+  en Choose and order each bar's buttons, or turn a whole bar off.
+  nl Kies de knoppen van elke balk en hun volgorde, of zet een balk uit.
+  ru Выберите кнопки каждой панели и их порядок или отключите панель.
+short.menus desc (4d)
+  en Switch items off, or move them up and down.
+  nl Zet items uit of wijzig hun volgorde.
+  ru Отключайте пункты или перемещайте их вверх и вниз.
+short.keys desc (4d)
+  en Two keys per action: click a box, then press the new key.
+  nl Twee toetsen per actie: klik op een vak en druk dan op de nieuwe toets.
+  ru У действия может быть две клавиши: щелкните поле и нажмите новую.
+short.subs desc (4d)
+  en Finds a .srt or .vtt file with the same name as the video.
+  nl Een .srt- of .vtt-bestand met de naam van de video wordt automatisch gebruikt.
+  ru Файл .srt или .vtt с тем же именем, что у видео, подключается автоматически.
+short.autoCaps desc (4d)
+  en Listens to a video or song and writes its subtitles. Works offline after a one-time download.
+  nl Luistert naar een video of nummer en schrijft de ondertiteling. Werkt offline na een eenmalige download.
+  ru Распознает речь и создает субтитры. Скачивается один раз, дальше Интернет не нужен.
+short.betterCaps desc (4d)
+  en Gets more words right, but takes longer.
+  nl Een groter spraakmodel: meer woorden goed, maar trager.
+  ru Большая модель: точнее, но медленнее.
+short.fasterCaps desc (4d)
+  en About 6 times faster than Better quality captions, for 25 European languages.
+  nl Ongeveer 6 keer sneller dan Betere ondertiteling, voor 25 Europese talen.
+  ru Примерно в 6 раз быстрее большой модели Whisper. 25 европейских языков.
+short.engine desc (4d)
+  en Automatic uses Parakeet for the languages it knows, and Whisper for the rest.
+  nl Automatisch: Parakeet voor de talen die het kent, anders Whisper.
+  ru Автоматически: Parakeet для поддерживаемых языков, Whisper для остальных.
+short.translate desc (4d)
+  en Translates subtitles into English. Works offline after a one-time download.
+  nl Vertaalt ondertiteling naar het Engels. Werkt offline na een eenmalige download.
+  ru Переводит субтитры на английский. Скачивается один раз, дальше Интернет не нужен.
+short.twoLangs desc (4d)
+  en The original on top, English below it.
+  nl Het origineel bovenaan, het Engels eronder.
+  ru Оригинал сверху, английский под ним.
+short.share desc (4d)
+  en Save your look as a small file, or use someone else's.
+  nl Bewaar je stijl als klein bestand, of gebruik die van een ander.
+  ru Сохраните свой стиль в файл или импортируйте чужой.
+short.make desc (4d)
+  en Change any look's colors, font, corners and motion.
+  nl Pas kleuren, lettertype, hoeken en animaties van elke stijl aan.
+  ru Меняйте цвета, шрифт, углы и анимацию любого стиля.
+set.less btn (4d)
+  en Less
+  nl Minder
+  ru Свернуть
+set.lessName name (4d)
+  en Show less about {label}
+  nl Minder tonen over {label}
+  ru Скрыть подробности: {label}
+set.moreName name (4d)
+  en Show more about {label}
+  nl Meer tonen over {label}
+  ru Подробнее: {label}
+set.pagesName name (4d)
+  en Settings pages
+  nl Pagina's van Instellingen
+  ru Разделы параметров
+set.listName name (4d)
+  en Settings list
+  nl Lijst met instellingen
+  ru Список параметров
+set.searchFor name (4d)
+  en Search for {w}
+  nl Zoeken naar {w}
+  ru Искать «{w}»
+set.openFadeDesc desc (4d)
+  en Without it the picture shows about 0.2 s sooner.
+  nl Zonder infaden zie je het beeld ongeveer 0,2 s eerder.
+  ru Без него изображение появляется примерно на 0,2 с раньше.
+set.secs2 seg=slide (4d)
+  en 2 s
+  nl 2 s
+  ru 2 с
+set.secs4 seg=slide (4d)
+  en 4 s
+  nl 4 s
+  ru 4 с
+set.secs8 seg=slide (4d)
+  en 8 s
+  nl 8 s
+  ru 8 с
+set.hide15 dd (4d)
+  en 1.5 seconds
+  nl 1,5 seconde
+  ru 1,5 секунды
+set.hide25 dd (4d)
+  en 2.5 seconds
+  nl 2,5 seconde
+  ru 2,5 секунды
+set.hide5 dd (4d)
+  en 5 seconds
+  nl 5 seconden
+  ru 5 секунд
+## Settings > Videos: subtitles and captions (4c, 4d)
+set.subsDesc desc (4d)
+  en Shows a .srt or .vtt file with the same name as the video, or the subtitles inside the video. Press S or click CC to turn them on or off. To use another file, drop it on the video or choose “...” > Subtitles > Choose subtitles.
+  nl Toont een .srt- of .vtt-bestand met dezelfde naam als de video, of de ondertiteling die in de video zelf zit. Met S of de CC-knop zet je de ondertiteling aan of uit. Voor een ander bestand sleep je het naar de video of kies je “...” > Ondertiteling > Ondertiteling kiezen.
+  ru Подключаются субтитры из файла .srt или .vtt с тем же именем, что у видео, или из самого видео. Клавиша S и кнопка CC показывают и скрывают их. Другой файл можно перетащить на видео или выбрать в меню видео «...» > «Субтитры» > «Выбрать субтитры».
+set.autoCapsDesc desc (4d)
+  en Listens to a video or song and writes its subtitles. On the video bar, choose “...” > Subtitles > Make captions automatically. A minute of video takes about 5 to 20 seconds. Nothing is uploaded, and it works offline after the download.
+  nl Luistert naar een video of nummer en schrijft de ondertiteling. Kies op de videobalk “...” > Ondertiteling > Ondertiteling automatisch maken. Een minuut video kost ongeveer 5 tot 20 seconden. Er wordt niets geüpload en na de download werkt het offline.
+  ru Распознает речь в видео или музыке и создает субтитры: меню видео «...» > «Субтитры» > «Создать субтитры автоматически». Минута видео обрабатывается примерно за 5–20 секунд. Ничего никуда не отправляется, после загрузки Интернет не нужен.
+set.betterCaps label viewer_settings.rs addon rows
+  en Better quality captions
+  nl Betere ondertiteling
+  ru Более точные субтитры
+set.fasterCaps label viewer_settings.rs addon rows
+  en Faster captions (Parakeet)
+  nl Snellere ondertiteling (Parakeet)
+  ru Быстрые субтитры (Parakeet)
+set.translateCaps label viewer_settings.rs addon rows
+  en English translation
+  nl Engelse vertaling
+  ru Перевод на английский
+set.betterCapsDesc desc (4d)
+  en Uses a larger Whisper model that gets more words right, especially in songs, mumbled speech and languages other than English. It's slower: a minute of video takes about a minute on an average PC. If you also have Faster captions, this model is used for the languages Parakeet doesn't know. Remove it to go back to the standard model.
+  nl Gebruikt een groter Whisper-model dat meer woorden goed heeft, vooral in liedjes, bij gemompel en in andere talen dan Engels. Het is trager: een minuut video kost op een gemiddelde pc ongeveer een minuut. Heb je ook Snellere ondertiteling, dan is dit model er voor de talen die Parakeet niet kent. Verwijder het om terug te gaan naar het standaardmodel.
+  ru Большая модель Whisper точнее распознает песни, невнятную речь и другие языки, кроме английского, но работает медленнее: на минуту видео уходит около минуты на обычном компьютере. Скачивается отдельно и используется вместо маленькой, пока вы ее не удалите. Если скачаны «Быстрые субтитры», она используется только для языков, которых не знает Parakeet.
+set.fasterCapsDesc desc (4d)
+  en Uses Parakeet by NVIDIA, which is about 6 times faster than Better quality captions, about as accurate, and better timed. It knows 25 European languages, including English, Dutch, German, French, Spanish, Italian, Polish, Portuguese, Russian and Ukrainian. Whisper still does the rest. It runs on the processor, so it works on any PC.
+  nl Gebruikt Parakeet van NVIDIA: ongeveer 6 keer sneller dan Betere ondertiteling, ongeveer even nauwkeurig en met betere timing. Het kent 25 Europese talen, waaronder Nederlands, Engels, Duits, Frans, Spaans, Italiaans, Pools, Portugees, Russisch en Oekraïens. Voor andere talen wordt Whisper gebruikt. Het draait op de processor en werkt dus op elke pc.
+  ru Модель Parakeet от NVIDIA создает субтитры примерно в 6 раз быстрее большой модели Whisper, почти так же точно и с более точной привязкой ко времени. Она знает 25 европейских языков, в том числе русский, украинский, английский, немецкий, французский, испанский, итальянский, польский, португальский и нидерландский; для остальных используется Whisper. Работает на процессоре, подходит любой компьютер.
+set.engineDesc desc (4d)
+  en Automatic uses Parakeet for the languages it knows, once it's downloaded, and Whisper for the rest. With the spoken language on “Detect automatically”, FastViewer listens to a few seconds of the video first.
+  nl Automatisch: Parakeet voor de talen die het kent (als het is gedownload), Whisper voor de andere. Staat de taal op “Automatisch herkennen”, dan luistert FastViewer eerst een paar seconden naar de video om de taal te bepalen.
+  ru Автоматически: Parakeet для поддерживаемых языков (если он скачан), Whisper для остальных. Если для языка выбрано «Автоопределение», FastViewer сначала определит его по нескольким секундам видео.
+set.engineAuto dd (4d)
+  en Automatic
+  nl Automatisch
+  ru Автоматически
+set.spokenDesc desc (4d)
+  en Pick the language if automatic captions get it wrong.
+  nl Voor automatische ondertiteling. Kies zelf de taal als die verkeerd wordt herkend.
+  ru Выберите язык, если в автоматических субтитрах он определен неверно.
+set.translateDesc desc (4d)
+  en Translates subtitles and automatic captions into English, line by line, with the same timing. On the video bar, choose “...” > Subtitles > Translate to English. It starts at the line you're watching. A movie takes about a minute with a good graphics card, or 5 to 10 minutes without one. Works offline after the download.
+  nl Vertaalt ondertiteling regel voor regel naar het Engels, met dezelfde timing. Kies op de videobalk “...” > Ondertiteling > Vertalen naar het Engels. De vertaling begint bij de regel waar je bent. Een film kost ongeveer een minuut met een goede videokaart, of 5 tot 10 minuten zonder. Na de download werkt het offline.
+  ru Переводит субтитры на английский строка за строкой, начиная с той, которую вы смотрите: меню видео «...» > «Субтитры» > «Перевести на английский». Фильм переводится примерно за минуту на хорошей видеокарте и за 5–10 минут без нее. После загрузки Интернет не нужен.
+set.twoLangsDesc desc (4d)
+  en For subtitles with an English translation. The original is on top, with English below it. You can also change this in “...” > Subtitles on the video bar.
+  nl Voor ondertiteling met een Engelse vertaling. Het origineel staat bovenaan, het Engels eronder. Je kunt dit ook wijzigen op de videobalk, in “...” > Ondertiteling.
+  ru Если у субтитров есть перевод на английский, сверху показывается оригинал, а под ним перевод. Это можно изменить и в меню видео «...» > «Субтитры».
+set.twoLangs.o0 dd (4d)
+  en Original and English
+  nl Origineel en Engels
+  ru Оригинал и английский
+set.twoLangs.o1 dd (4d)
+  en Original only
+  nl Alleen het origineel
+  ru Только оригинал
+set.twoLangs.o2 dd (4d)
+  en English only
+  nl Alleen het Engels
+  ru Только английский
+set.addonWith desc (4d)
+  en Also needs the Automatic captions download.
+  nl Hiervoor is ook de download Automatische ondertiteling nodig.
+  ru Нужно скачать и «Автоматические субтитры».
+set.addonReady label (4d)
+  en Ready, works offline
+  nl Geïnstalleerd, werkt offline
+  ru Готово, работает без Интернета
+set.addonDownload btn (4d)
+  en Download ({size})
+  nl Downloaden ({size})
+  ru Скачать ({size})
+set.addonCancelName name (4d)
+  en Cancel downloading {title}
+  nl Downloaden van {title} annuleren
+  ru Отменить загрузку: {title}
+set.addonRemoveName name (4d)
+  en Remove {title}
+  nl {title} verwijderen
+  ru Удалить: {title}
+set.addonDownloadName name (4d)
+  en Download {title}
+  nl {title} downloaden
+  ru Скачать: {title}
+## Settings > Default app, Updates, About (4d)
+def.add btn (4d)
+  en Add
+  nl Toevoegen
+  ru Добавить
+def.remove btn (4d)
+  en Remove
+  nl Verwijderen
+  ru Удалить
+def.removeTip tip (4d)
+  en Remove FastViewer from Open with and Windows' Default apps
+  nl FastViewer verwijderen uit Openen met en Standaard-apps van Windows
+  ru Убрать FastViewer из списков «Открыть с помощью» и «Приложения по умолчанию» Windows
+def.addTip tip (4d)
+  en Add FastViewer to Open with and Windows' Default apps
+  nl FastViewer toevoegen aan Openen met en Standaard-apps van Windows
+  ru Добавить FastViewer в списки «Открыть с помощью» и «Приложения по умолчанию» Windows
+def.open btn (4d)
+  en Open Default apps
+  nl Standaard-apps openen
+  ru Открыть параметры
+def.openTip tip (4d)
+  en Adds FastViewer to Open with, then opens Windows' Default apps
+  nl Voegt FastViewer toe aan Openen met en opent Standaard-apps van Windows
+  ru Добавляет FastViewer в список «Открыть с помощью» и открывает «Приложения по умолчанию» Windows
+def.kinds desc (4d)
+  en {n} of {m} file types
+  nl {n} van {m} bestandstypen
+  ru {n} из {m} типов
+def.all desc (4d; in def.byMedia)
+  en all
+  nl alle
+  ru все типы
+def.none desc (4d; in def.byMedia)
+  en none
+  nl geen
+  ru ни одного типа
+def.byMedia desc (4d)
+  en Photos: {photos}. Videos: {videos}. Songs: {songs}.
+  nl Foto's: {photos}. Video's: {videos}. Nummers: {songs}.
+  ru Фото: {photos}. Видео: {videos}. Музыка: {songs}.
+def.makeDefault card (4d)
+  en Make FastViewer my default viewer
+  nl FastViewer instellen als standaard-app
+  ru Сделать FastViewer приложением по умолчанию
+def.makeDefaultTip tip (4d)
+  en Adds FastViewer to Open with, then opens Windows' Default apps, where you can choose it
+  nl Voegt FastViewer toe aan Openen met en opent Standaard-apps van Windows, waar je het kunt kiezen
+  ru Добавляет FastViewer в список «Открыть с помощью» и открывает «Приложения по умолчанию» Windows, где его можно выбрать
+def.added toast (4d)
+  en {name} was added to Open with.
+  nl {name} is toegevoegd aan Openen met.
+  ru {name} теперь есть в списке «Открыть с помощью».
+def.couldntAdd toast (4d)
+  en Couldn't add {name} to Open with. {why}
+  nl Kan {name} niet toevoegen aan Openen met. {why}
+  ru Не удалось добавить {name} в список «Открыть с помощью». {why}
+def.couldntRemove toast (4d)
+  en Couldn't remove {name} from Open with. {why}
+  nl Kan {name} niet verwijderen uit Openen met. {why}
+  ru Не удалось убрать {name} из списка «Открыть с помощью». {why}
+upd.checkingDesc desc (4d)
+  en You have version {v}. Checking…
+  nl Je hebt versie {v}. Controleren…
+  ru У вас версия {v}. Проверка…
+upd.availableDesc desc (4d)
+  en You have version {v}. FastViewer {new} is available.
+  nl Je hebt versie {v}. FastViewer {new} is beschikbaar.
+  ru У вас версия {v}. Доступен FastViewer {new}.
+upd.downloadingDesc desc (4d)
+  en Downloading FastViewer {version}… {pct}%
+  nl FastViewer {version} downloaden… {pct}%
+  ru Загрузка FastViewer {version}… {pct} %
+upd.startingDesc desc (4d)
+  en Starting FastViewer {version}…
+  nl FastViewer {version} starten…
+  ru Запуск FastViewer {version}…
+upd.haveDesc desc (4d)
+  en You have version {v}.
+  nl Je hebt versie {v}.
+  ru У вас версия {v}.
+upd.now btn (4d)
+  en Update now
+  nl Nu bijwerken
+  ru Обновить сейчас
+upd.nowTip tip (4d)
+  en Download and start the new version. Your settings stay.
+  nl De nieuwe versie downloaden en starten. Je instellingen blijven behouden.
+  ru Скачать новую версию, проверить и запустить; параметры сохранятся
+upd.check btn (4d)
+  en Check now
+  nl Nu controleren
+  ru Проверить сейчас
+upd.checkTip tip (4d)
+  en Look for a newer version on GitHub
+  nl Op GitHub kijken of er een nieuwere versie is
+  ru Проверить, нет ли новой версии на GitHub
+upd.goBackRow row (4d)
+  en Go back to FastViewer {v1}
+  nl Terug naar FastViewer {v1}
+  ru Вернуться к FastViewer {v1}
+upd.goBackDesc desc (4d)
+  en Replaces this version with FastViewer {v1}. Your settings stay, and this version is kept in the “FastViewer 2.0” folder.
+  nl Vervangt deze versie door FastViewer {v1}. Je instellingen blijven behouden, en deze versie blijft bewaard in de map “FastViewer 2.0”.
+  ru Вместо этой версии будет открываться FastViewer {v1}. Эта версия останется в папке «FastViewer 2.0», и к ней можно будет вернуться. Параметры сохранятся.
+upd.goBack btn (4d)
+  en Go back
+  nl Teruggaan
+  ru Вернуться
+upd.goBackTip tip (4d)
+  en Open FastViewer {v1} instead of this version
+  nl FastViewer {v1} openen in plaats van deze versie
+  ru Открывать FastViewer {v1} вместо этой версии
+upd.checking card (4d)
+  en Checking for updates…
+  nl Controleren op updates…
+  ru Проверка наличия обновлений…
+upd.latest card (4d)
+  en You have the latest version ({v}).
+  nl Je hebt de nieuwste versie ({v}).
+  ru У вас последняя версия ({v}).
+upd.offerTest card (4d)
+  en FastViewer {v}, a test version, is available.
+  nl FastViewer {v} (testversie) is beschikbaar.
+  ru Доступен FastViewer {v} (тестовая версия).
+upd.offer card (4d)
+  en FastViewer {v} is available.
+  nl FastViewer {v} is beschikbaar.
+  ru Доступен FastViewer {v}.
+upd.where card (4d)
+  en {t} Settings > Updates
+  nl {t} Instellingen > Updates
+  ru {t} «Параметры» > «Обновления»
+upd.whatsNew btn (4d)
+  en What's new
+  nl Wat is er nieuw
+  ru Что нового
+upd.waitJob toast (4d)
+  en Wait for the current job to finish, then update
+  nl Wacht tot de huidige taak klaar is en werk dan bij
+  ru Сначала дождитесь окончания текущей задачи
+upd.cancelling card (4d)
+  en Canceling…
+  nl Annuleren…
+  ru Отмена…
+upd.goingBack card (4d)
+  en Go back to FastViewer {v1}? Your settings stay.
+  nl Teruggaan naar FastViewer {v1}? Je instellingen blijven behouden.
+  ru Вернуться к FastViewer {v1}? Параметры сохранятся.
+upd.couldnt card (4d)
+  en Couldn't update. {why}
+  nl Kan FastViewer niet bijwerken. {why}
+  ru Не удалось обновить. {why}
+upd.couldntGoBack card (4d)
+  en Couldn't go back to FastViewer {v1}. {e} Nothing changed.
+  nl Kan niet teruggaan naar FastViewer {v1}. {e} Er is niets gewijzigd.
+  ru Не удалось вернуться к FastViewer {v1}. {e} Ничего не изменилось.
+upd.r.folder card (4d)
+  en couldn't make the "FastViewer 2.0" folder ({e})
+  nl de map “FastViewer 2.0” kan niet worden gemaakt ({e})
+  ru не удалось создать папку «FastViewer 2.0» ({e})
+upd.r.inUse card (4d)
+  en the copy in the "FastViewer 2.0" folder is in use ({e})
+  nl de kopie in de map “FastViewer 2.0” is in gebruik ({e})
+  ru копия в папке «FastViewer 2.0» занята ({e})
+upd.r.aside card (4d)
+  en couldn't move this version to the "FastViewer 2.0" folder ({e})
+  nl deze versie kan niet naar de map “FastViewer 2.0” worden verplaatst ({e})
+  ru не удалось переместить эту версию в папку «FastViewer 2.0» ({e})
+upd.r.put card (4d)
+  en couldn't copy the 1.x version back ({e})
+  nl versie 1.x kan niet worden teruggezet ({e})
+  ru не удалось вернуть на место версию 1.x ({e})
+upd.r.start card (4d)
+  en it didn't start: {e}
+  nl de andere versie is niet gestart: {e}
+  ru программа не запустилась: {e}
+about.errorsDesc desc (4d)
+  en {summary} If you report a problem, include the error report. It contains no file or folder names.
+  nl {summary} Voeg het foutrapport toe als je een probleem meldt. Er staan geen bestands- of mapnamen in.
+  ru {summary} Скопируйте отчет, чтобы отправить его разработчику FastViewer: в нем нет имен ваших файлов и папок.
+about.copyTip tip (4d)
+  en Copy a short report with your Windows version, graphics card and latest errors
+  nl Kopieert een kort rapport met je Windows-versie, videokaart en de laatste fouten
+  ru Скопировать короткий отчет: версия Windows, видеокарта, последние ошибки
+about.closedLast card (4d)
+  en FastViewer closed unexpectedly last time.
+  nl FastViewer is de vorige keer onverwacht gesloten.
+  ru В прошлый раз FastViewer неожиданно закрылся.
+about.copiedMsg toast (4d)
+  en Error report copied. Paste it into a message.
+  nl Foutrapport gekopieerd. Plak het in een bericht.
+  ru Отчет об ошибках скопирован. Вставьте его в сообщение.
+keys.noKeyNow card (4d)
+  en that action has no key now
+  nl die actie heeft nu geen toets
+  ru теперь у него нет клавиши
+keys.keepsOther card (4d)
+  en that action keeps its other key
+  nl de andere toets van die actie blijft werken
+  ru у него осталась другая клавиша
+keys.wasUsed toast (4d)
+  en {key} was used for “{action}”; {rest}.
+  nl {key} werd gebruikt voor “{action}”; {rest}.
+  ru Клавиша {key} была назначена действию «{action}»; {rest}.
+custom.usingLook label (4d)
+  en Using “{name}”{extra}
+  nl Stijl “{name}” in gebruik{extra}
+  ru Используется стиль «{name}»{extra}
+custom.usingExtra label (4d)
+  en  (unknown lines left out: {skipped})
+  nl  (onbekende regels weggelaten: {skipped})
+  ru  (пропущено неизвестных строк: {skipped})
+## Add-ons: downloads (4c, 4d)
+addon.whisper label (4d)
+  en Automatic captions (Whisper)
+  nl Automatische ondertiteling (Whisper)
+  ru Автоматические субтитры (Whisper)
+addon.whisperLarge label (4d)
+  en Better quality captions (large Whisper model)
+  nl Betere ondertiteling (groot Whisper-model)
+  ru Более точные субтитры (большая модель Whisper)
+addon.hymt label (4d)
+  en English translation (Hy-MT2)
+  nl Engelse vertaling (Hy-MT2)
+  ru Перевод на английский (Hy-MT2)
+addon.stillDownloading toast (4d)
+  en Another download is still running...
+  nl Er loopt nog een andere download...
+  ru Загрузка еще не закончена...
+addon.capsNeed card (4d)
+  en Automatic captions need
+  nl Voor automatische ondertiteling is
+  ru Для автоматических субтитров нужно
+addon.capsAfter card (4d)
+  en After that, they work offline.
+  nl Daarna werkt het offline.
+  ru После этого они работают без Интернета.
+addon.translateNeed card (4d)
+  en English translation needs
+  nl Voor de Engelse vertaling is
+  ru Для перевода на английский нужно
+addon.translateAfter card (4d)
+  en After that, it works offline.
+  nl Daarna werkt het offline.
+  ru После этого все работает без Интернета.
+addon.needs card (4d)
+  en {needs} a one-time download of {size}. {caution}
+  nl {needs} een eenmalige download van {size} nodig. {caution}
+  ru {needs} один раз скачать {size}. {caution}
+addon.download btn (4d)
+  en Download
+  nl Downloaden
+  ru Скачать
+addon.notNow btn (4d)
+  en Not now
+  nl Niet nu
+  ru Не сейчас
+addon.progress0 card (4d)
+  en Downloading... 0% (0 MB of {total})
+  nl Downloaden... 0% (0 MB van {total})
+  ru Загрузка... 0 % (0 МБ из {total})
+addon.progress card (4d)
+  en Downloading... {pct}% ({done} of {total})
+  nl Downloaden... {pct}% ({done} van {total})
+  ru Загрузка... {pct} % ({done} из {total})
+addon.ready toast (4d)
+  en {name} is ready
+  nl {name} is gedownload
+  ru {name}: готово
+addon.cancelled card (4d)
+  en Download canceled.
+  nl Download geannuleerd.
+  ru Загрузка отменена.
+addon.capsBusy toast (4d)
+  en Wait for the current job to finish, then try again.
+  nl Wacht tot de huidige taak klaar is en probeer het dan opnieuw
+  ru Дождитесь окончания текущей задачи и повторите попытку.
+addon.couldntRemove toast (4d)
+  en Couldn't remove the download. {e}
+  nl Kan de download niet verwijderen. {e}
+  ru Не удалось удалить. {e}
+addon.badFileMissing card (4d)
+  en The download was incomplete. Try again.
+  nl De download was onvolledig. Probeer het opnieuw.
+  ru Файл скачан не полностью. Повторите попытку.
+addon.couldntDownload card (4d)
+  en The download failed. {e}
+  nl Kan het bestand niet downloaden. {e}
+  ru Не удалось скачать. {e}
+addon.bad card (4d)
+  en The download was damaged. Try again. ({why})
+  nl De download was beschadigd. Probeer het opnieuw. ({why})
+  ru Скачанный файл поврежден. Повторите попытку. ({why})
+addon.noNet card (4d)
+  en The download failed. Check your internet connection and try again. ({why})
+  nl Kan het bestand niet downloaden. Controleer de internetverbinding en probeer het opnieuw. ({why})
+  ru Не удалось скачать. Проверьте подключение к Интернету и повторите попытку. ({why})
+addon.badFileMissingN card (4d)
+  en The download was incomplete. Try again. ({n})
+  nl De download was onvolledig. Probeer het opnieuw. ({n})
+  ru Файл скачан не полностью. Повторите попытку. ({n})
+addon.r.notExpected card (4d)
+  en it isn't the file FastViewer expects
+  nl het is niet het bestand dat FastViewer verwacht
+  ru скачан не тот файл
+addon.r.notZip card (4d)
+  en not a zip file
+  nl geen zip-bestand
+  ru это не ZIP-архив
+addon.r.zipKind card (4d)
+  en a kind of zip FastViewer can't read
+  nl een soort zip die FastViewer niet kan lezen
+  ru этот вид ZIP-архива не поддерживается
+addon.r.cutOff card (4d)
+  en the download was cut off
+  nl de download is afgebroken
+  ru загрузка прервалась
+addon.r.damaged card (4d)
+  en the download is damaged
+  nl de download is beschadigd
+  ru скачанный файл поврежден
+addon.r.packed card (4d)
+  en packed in a way FastViewer can't read
+  nl ingepakt op een manier die FastViewer niet kan lezen
+  ru этот способ сжатия не поддерживается
+addon.r.notTar card (4d)
+  en not a .tar.gz file
+  nl geen .tar.gz-bestand
+  ru это не файл .tar.gz
+addon.r.offline card (4d)
+  en no internet connection
+  nl geen internetverbinding
+  ru нет подключения к Интернету
+addon.r.host card (4d)
+  en can't reach {host}
+  nl {host} is niet bereikbaar
+  ru не удается подключиться к {host}
+addon.r.request card (4d)
+  en the request couldn't be made
+  nl het verzoek kon niet worden verstuurd
+  ru не удалось отправить запрос
+addon.r.server card (4d)
+  en the server answered {code}
+  nl de server gaf foutcode {code}
+  ru сервер ответил {code}
+addon.r.stopped card (4d)
+  en the download stopped ({why})
+  nl de download is gestopt ({why})
+  ru загрузка прервалась ({why})
+## Subtitles and captions (4c)
+cap.subtitles name (4d)
+  en Subtitles
+  nl Ondertiteling
+  ru Субтитры
+cap.subtitlesTip tip (4d)
+  en Subtitles (S)
+  nl Ondertiteling (S)
+  ru Субтитры (S)
+cap.making card (4d)
+  en Making captions
+  nl Ondertiteling maken
+  ru Создание субтитров
+cap.englishReady toast (4d)
+  en English subtitles ready ({done} lines). Saved for next time.
+  nl Engelse ondertiteling klaar ({done} regels). Bewaard voor de volgende keer.
+  ru Английские субтитры готовы и сохранены (строк: {done}).
+cap.stoppedKept toast (4d)
+  en Canceled. Lines translated and saved: {done}.
+  nl Geannuleerd. Vertaalde regels bewaard: {done}.
+  ru Перевод остановлен. Сохранено строк: {done}.
+cap.alreadyEnglish toast (4d)
+  en These subtitles already have an English translation.
+  nl Deze ondertiteling heeft al een Engelse vertaling.
+  ru У этих субтитров уже есть перевод на английский.
+cap.enOn toast (4d)
+  en English subtitles on
+  nl Engelse ondertiteling aan
+  ru Английские субтитры включены
+cap.enOff toast (4d)
+  en English subtitles off
+  nl Engelse ondertiteling uit
+  ru Английские субтитры отключены
+cap.origOn toast (4d)
+  en Original subtitles on
+  nl Originele ondertiteling aan
+  ru Исходные субтитры включены
+cap.origOff toast (4d)
+  en Original subtitles off
+  nl Originele ondertiteling uit
+  ru Исходные субтитры отключены
+cap.srtType win (4d)
+  en Subtitles (SubRip)
+  nl Ondertiteling (SubRip)
+  ru Субтитры (SubRip)
+cap.on toast (4d)
+  en Subtitles on
+  nl Ondertiteling aan
+  ru Субтитры включены
+cap.off toast (4d)
+  en Subtitles off
+  nl Ondertiteling uit
+  ru Субтитры отключены
+cap.show menu (4d)
+  en Show subtitles
+  nl Ondertiteling tonen
+  ru Показывать субтитры
+cap.chooseOther menu (4d)
+  en Choose other subtitles...
+  nl Andere ondertiteling kiezen...
+  ru Выбрать другие субтитры...
+cap.choose menu (4d)
+  en Choose subtitles...
+  nl Ondertiteling kiezen...
+  ru Выбрать субтитры...
+cap.makingMenu menu (4d)
+  en Making captions...
+  nl Ondertiteling maken...
+  ru Создание субтитров...
+cap.makeAgain menu (4d)
+  en Make captions again
+  nl Ondertiteling opnieuw maken
+  ru Создать субтитры заново
+cap.showOrig menu (4d)
+  en Show original
+  nl Origineel tonen
+  ru Показывать оригинал
+cap.showEn menu (4d)
+  en Show English
+  nl Engels tonen
+  ru Показывать английский
+cap.translatingMenu menu (4d)
+  en Translating to English...
+  nl Vertalen naar het Engels...
+  ru Перевод на английский...
+cap.finishTranslation menu (4d)
+  en Finish the English translation
+  nl De Engelse vertaling afmaken
+  ru Завершить перевод на английский
+cap.translate menu (4d)
+  en Translate to English
+  nl Vertalen naar het Engels
+  ru Перевести на английский
+cap.saveEn menu (4d)
+  en Save English subtitles as a file...
+  nl Engelse ondertiteling opslaan als bestand...
+  ru Сохранить английские субтитры в файл...
+cap.saveCaps menu (4d)
+  en Save captions as a file...
+  nl Ondertiteling opslaan als bestand...
+  ru Сохранить субтитры в файл...
+cap.edit menu (4d)
+  en Edit subtitles...
+  nl Ondertiteling bewerken...
+  ru Изменить субтитры...
+cap.write menu (4d)
+  en Write subtitles...
+  nl Ondertiteling schrijven...
+  ru Написать субтитры...
+cap.saveCopy menu (4d)
+  en Save a copy with subtitles...
+  nl Kopie met ondertiteling opslaan...
+  ru Сохранить копию с субтитрами...
+cap.couldntRead toast (4d)
+  en Couldn't read the subtitles. {e}
+  nl Kan de ondertiteling niet lezen. {e}
+  ru Не удалось прочитать эти субтитры. {e}
+cap.noneIn toast (4d)
+  en No subtitles found in {name} (FastViewer reads .srt and .vtt).
+  nl Geen ondertiteling gevonden in {name} (FastViewer leest .srt en .vtt).
+  ru В файле {name} нет субтитров (поддерживаются .srt и .vtt).
+cap.using toast (4d)
+  en Subtitles: {name}
+  nl Ondertiteling: {name}
+  ru Субтитры: {name}
+cap.dlgType win (4d)
+  en Subtitles (*.srt, *.vtt)
+  nl Ondertiteling (*.srt, *.vtt)
+  ru Субтитры (*.srt, *.vtt)
+cap.dlgTitle win (4d)
+  en Choose subtitles for {name}
+  nl Ondertiteling kiezen voor {name}
+  ru Выберите субтитры для файла {name}
+## Subtitle editor (4c)
+sub.shiftAll btn (4d)
+  en Shift all
+  nl Alles verschuiven
+  ru Сдвинуть все
+sub.addHere btn (4d)
+  en Add line here
+  nl Regel hier toevoegen
+  ru Добавить строку здесь
+sub.addHereTip tip (4d)
+  en Add a line at this moment of the video
+  nl Een regel toevoegen op dit moment van de video
+  ru Добавить новую строку в текущий момент видео
+sub.mergeTip tip (4d)
+  en Merge with the next line
+  nl Samenvoegen met de volgende regel
+  ru Объединить эту строку со следующей
+sub.deleteTip tip (4d)
+  en Delete this line (Delete)
+  nl Deze regel verwijderen (Delete)
+  ru Удалить эту строку (Delete)
+sub.textName name (4d)
+  en Text of this line
+  nl Tekst van deze regel
+  ru Текст этой строки
+sub.start label (4d)
+  en Start
+  nl Begin
+  ru Начало
+sub.end label (2.0.0: was English in every language)
+  en End
+  nl Einde
+  ru Конец
+sub.earlierTip tip (4d)
+  en {name} 0.1 s earlier (Shift: 0.5 s)
+  nl {name} 0,1 s eerder (Shift: 0,5 s)
+  ru {name}: на 0,1 с раньше (Shift: 0,5 с)
+sub.timeName name (4d)
+  en {name} time
+  nl {name}: tijd
+  ru {name}: время
+sub.laterTip tip (4d)
+  en {name} 0.1 s later (Shift: 0.5 s)
+  nl {name} 0,1 s later (Shift: 0,5 s)
+  ru {name}: на 0,1 с позже (Shift: 0,5 с)
+sub.now btn (4d)
+  en Now
+  nl Nu
+  ru Сейчас
+sub.nowTip tip (4d)
+  en {name} at this moment of the video
+  nl {name} op dit moment van de video
+  ru {name}: текущий момент видео
+sub.saveAs btn (4d)
+  en Save as...
+  nl Opslaan als...
+  ru Сохранить как...
+sub.saveAsTip tip (4d)
+  en Save as a new .srt file
+  nl Opslaan als nieuw .srt-bestand
+  ru Сохранить субтитры в новый файл .srt
+sub.unsaved toast (4d)
+  en Your subtitle changes aren't saved yet. They'll be lost when you close FastViewer.
+  nl Je wijzigingen in de ondertiteling zijn nog niet opgeslagen. Ze gaan verloren als je FastViewer sluit.
+  ru Изменения субтитров еще не сохранены. Если закрыть FastViewer, они пропадут.
+sub.lineOf label (4d)
+  en Line {i} of {n}
+  nl Regel {i} van {n}
+  ru Строка {i} из {n}
+sub.noLines label (4d)
+  en No lines yet. Go to the right moment, then click +
+  nl Nog geen regels. Ga naar het juiste moment en klik op +
+  ru Строк пока нет. Дойдите до нужного момента и нажмите +
+sub.fromAuto label viewer_subedit.rs (the lines' source)
+  en Automatic captions
+  nl Automatische ondertiteling
+  ru Автоматические субтитры
+sub.new label (4d)
+  en New subtitles
+  nl Nieuwe ondertiteling
+  ru Новые субтитры
+sub.changed label (4d)
+  en  · changed
+  nl  · gewijzigd
+  ru  · изменено
+sub.replaceFile dlgtitle (4d)
+  en Replace the file?
+  nl Het bestand vervangen?
+  ru Заменить файл?
+sub.replaceThem dlgtitle (4d)
+  en Replace them?
+  nl Vervangen?
+  ru Заменить?
+sub.savesOver dialog (4d)
+  en Saves over {name}
+  nl Overschrijft {name}
+  ru Файл {name} будет перезаписан
+sub.keepsAsAuto dialog (4d)
+  en Saves these as this video's automatic captions
+  nl Wordt bewaard als automatische ondertiteling van deze video
+  ru Сохранить как автоматические субтитры этого видео
+sub.kept toast (4d)
+  en Captions saved
+  nl Ondertiteling bewaard
+  ru Субтитры сохранены
+sub.edited label (4d)
+  en {stem} (edited)
+  nl {stem} (bewerkt)
+  ru {stem} (изменено)
+sub.noneYet toast (4d)
+  en This video has no subtitles yet.
+  nl Deze video heeft nog geen ondertiteling.
+  ru У этого видео пока нет субтитров.
+sub.savingCopy card (4d)
+  en Saving a copy with subtitles
+  nl Kopie met ondertiteling opslaan
+  ru Сохранение копии с субтитрами
+sub.waitForCaptions toast viewer_subedit.rs subed_toggle (captions of this video are being made or translated)
+  en The captions aren't ready yet. You can edit them when they are.
+  nl Je kunt de ondertiteling bewerken zodra die klaar is
+  ru Субтитры еще не готовы. Изменить их можно будет позже.
+sub.stillReading toast viewer_inside.rs (the video's own subtitles are being read from a file without an index)
+  en The subtitles are still being read. Try again in a moment.
+  nl De ondertiteling wordt nog gelezen. Probeer het zo nog eens.
+  ru Субтитры еще читаются. Попробуйте чуть позже.
+sub.emptyLine label paint.rs (a line without words in the subtitle editor's list)
+  en (empty)
+  nl (leeg)
+  ru (пусто)
+picker.seeThrough name viewer_settings.rs (the colour picker's see-through bar, for screen readers)
+  en See-through
+  nl Doorzichtigheid
+  ru Прозрачность
+sub.closeFirst toast (4d)
+  en Close the subtitle editor first
+  nl Sluit eerst de ondertitelingseditor
+  ru Сначала закройте редактор субтитров
+## Song covers (4d)
+cover.mp3Only toast (4d)
+  en For now, only MP3 covers can be changed.
+  nl De albumhoes wijzigen kan voorlopig alleen bij MP3-bestanden.
+  ru Пока обложку можно менять только у файлов MP3.
+cover.busy toast (4d)
+  en Another cover is still being saved
+  nl Er wordt nog een albumhoes opgeslagen
+  ru Другая обложка еще сохраняется
+cover.saving card (4d)
+  en Saving the cover of {name}...
+  nl Albumhoes van {name} opslaan...
+  ru Сохранение обложки файла {name}...
+cover.couldntRead toast (4d)
+  en Couldn't read the picture. {e}
+  nl Kan die afbeelding niet lezen. {e}
+  ru Не удалось прочитать это изображение. {e}
+cover.couldntSave toast (4d)
+  en Couldn't save the cover of {name}. {e}
+  nl Kan de albumhoes van {name} niet opslaan. {e}
+  ru Не удалось сохранить обложку файла {name}. {e}
+cover.saved toast (4d)
+  en Cover saved to {name}.
+  nl Albumhoes opgeslagen in {name}.
+  ru Обложка файла {name} сохранена.
+cover.menu menu (4d)
+  en Change cover...
+  nl Albumhoes wijzigen...
+  ru Изменить обложку...
+cover.action label (4d)
+  en Change cover (MP3)
+  nl Albumhoes wijzigen (MP3)
+  ru Изменить обложку (MP3)
+cover.dlgType win (4d)
+  en Pictures
+  nl Afbeeldingen
+  ru Изображения
+cover.dlgTitle win (4d)
+  en Pick a picture for the cover
+  nl Kies een afbeelding voor de albumhoes
+  ru Выберите изображение для обложки
+cover.r.notPicture card (4d)
+  en it isn't a picture Windows can open
+  nl het is geen afbeelding die Windows kan openen
+  ru Windows не поддерживает изображения этого типа
+cover.r.noJpeg card (4d)
+  en the picture couldn't be made into a JPEG
+  nl de afbeelding kon niet naar JPEG worden omgezet
+  ru не удалось преобразовать изображение в JPEG
+cover.r.oldTag card (4d)
+  en its tags are in an old format that can't be changed (ID3 2.{version})
+  nl de tags hebben een oud formaat dat niet kan worden gewijzigd (ID3 2.{version})
+  ru у этого MP3 устаревший формат тегов (ID3 2.{version})
+cover.r.oddTag card (4d)
+  en its tags are stored in an unusual way that can't be changed
+  nl de tags zijn op een ongebruikelijke manier opgeslagen en kunnen niet worden gewijzigd
+  ru теги этого MP3 записаны в неподдерживаемом виде
+cover.r.notMp3 card (4d)
+  en this file isn't really an MP3, only its name says so
+  nl dit bestand is geen echte MP3, alleen de naam zegt dat
+  ru это не настоящий MP3, а только файл с таким именем
+cover.r.tagCut card (4d)
+  en the tag is cut off
+  nl de tags zijn onvolledig
+  ru теги этого файла повреждены
+cover.r.cantRead card (4d)
+  en The song can't be read
+  nl Het nummer kan niet worden gelezen
+  ru Не удается прочитать композицию
+cover.r.tooBig card (4d)
+  en the picture is too big
+  nl de afbeelding is te groot
+  ru изображение слишком большое
+cover.r.cantWrite card (4d)
+  en The new copy can't be written next to the song
+  nl De nieuwe kopie kan niet naast het nummer worden geschreven
+  ru Не удается записать новый файл в папку с композицией
+cover.r.badNew card (4d)
+  en the new copy wasn't saved correctly, so the song wasn't changed
+  nl de nieuwe kopie is niet goed opgeslagen, dus het nummer is niet gewijzigd
+  ru новый файл оказался поврежден, исходный файл не изменен
+## Crop, trim, editor, smooth (4b, 4d)
+crop.frameName name (4d)
+  en Crop frame
+  nl Bijsnijkader
+  ru Рамка кадрирования
+crop.sizeHint cropbar (4d)
+  en {w} × {h}  ·  Drag the corners or sides to crop
+  nl {w} × {h}  ·  Sleep de hoeken of zijkanten om bij te snijden
+  ru {w} × {h}  ·  Перетащите углы или стороны, чтобы кадрировать
+crop.sizeHintWidest cropbar (4d)
+  en 8888 × 8888  ·  Drag the corners or sides to crop
+  nl 8888 × 8888  ·  Sleep de hoeken of zijkanten om bij te snijden
+  ru 8888 × 8888  ·  Перетащите углы или стороны, чтобы кадрировать
+edit.dragTip tip (4d)
+  en  (drag to move, right-click for more)
+  nl  (slepen om te verplaatsen, rechtsklik voor meer)
+  ru  (перетащите, чтобы переместить; правый щелчок — другие действия)
+edit.rightTip tip (4d)
+  en  (right-click for more)
+  nl  (rechtsklik voor meer)
+  ru  (правый щелчок — другие действия)
+bar.speedHold label (4d)
+  en 2x while held
+  nl 2x zolang ingedrukt
+  ru 2x при удержании
+bar.speedHoldTip tip (4d)
+  en 2x while you hold the mouse
+  nl 2x zolang je de muisknop ingedrukt houdt
+  ru 2x, пока удерживается кнопка мыши
+trim.hintLongest trimhint (4d)
+  en Single frames. Let go or move fast to see it all
+  nl Losse frames. Laat los of beweeg snel om alles te zien
+  ru Отдельные кадры. Отпустите или двигайте быстрее, чтобы увидеть все
+trim.gifSmall menu (4d)
+  en Small GIF (320 pixels)
+  nl Kleine GIF (320 pixels)
+  ru Маленький GIF (320 пикселей)
+trim.gifMedium menu (4d)
+  en Medium GIF (480 pixels)
+  nl Middelgrote GIF (480 pixels)
+  ru Средний GIF (480 пикселей)
+trim.gifLarge menu (4d)
+  en Large GIF (640 pixels)
+  nl Grote GIF (640 pixels)
+  ru Большой GIF (640 пикселей)
+trim.burn menu (4d)
+  en Burn in subtitles
+  nl Ondertiteling inbranden
+  ru Вшить субтитры
+trim.makeGif menu (4d)
+  en Make GIF
+  nl GIF maken
+  ru Создать GIF
+trim.sendDiscord menu (4d)
+  en Send to Discord
+  nl Naar Discord sturen
+  ru Отправить в Discord
+trim.saveNoSound menu (4d)
+  en Save without sound
+  nl Opslaan zonder geluid
+  ru Сохранить без звука
+trim.replaceNoSound menu (4d)
+  en Replace original without sound
+  nl Origineel vervangen zonder geluid
+  ru Заменить версией без звука
+trim.savingNoSound card (4d)
+  en Saving without sound
+  nl Opslaan zonder geluid
+  ru Сохранение без звука
+trim.savedAt dialog (4d)
+  en  It's saved at {place} speed.
+  nl  De video wordt opgeslagen op snelheid {place}.
+  ru  Скорость при сохранении: {place}.
+trim.theVideo dialog (4d)
+  en The video
+  nl De video
+  ru Видео
+trim.thePart dialog (4d)
+  en The selection
+  nl De selectie
+  ru Выделенный фрагмент
+trim.noSoundText dialog (4d)
+  en {part} is saved without sound, with the original's name and dates, so it keeps its place in the folder. The original goes to the Recycle Bin.{speed}
+  nl {part} wordt zonder geluid opgeslagen, met de naam en datums van het origineel, en blijft dus op dezelfde plek in de map. Het origineel gaat naar de Prullenbak.{speed}
+  ru {part} без звука получит имя и даты исходного файла и останется на том же месте в папке. Исходный файл будет перемещен в корзину.{speed}
+trim.replaceText dialog (4d)
+  en The clip gets the original's name and dates, so it keeps its place in the folder. All sound tracks are kept. The original goes to the Recycle Bin.{speed}
+  nl Het fragment krijgt de naam en datums van het origineel en blijft dus op dezelfde plek in de map. Alle geluidssporen blijven behouden. Het origineel gaat naar de Prullenbak.{speed}
+  ru Фрагмент получит имя и даты исходного файла, поэтому останется на том же месте в папке и сохранит все звуковые дорожки. Исходный файл будет перемещен в корзину.{speed}
+trim.removeSoundTitle dlgtitle (4d)
+  en Remove the sound from {name}?
+  nl Het geluid uit {name} verwijderen?
+  ru Удалить звук из файла {name}?
+trim.removeSound dlgbtn (4d)
+  en Remove sound
+  nl Geluid verwijderen
+  ru Удалить звук
+trim.removingSound card (4d)
+  en Removing the sound from {name}
+  nl Geluid uit {name} verwijderen
+  ru Удаление звука из файла {name}
+ed.saved card (4d)
+  en Saved {name}{secs}
+  nl {name} opgeslagen{secs}
+  ru Сохранено: {name}{secs}
+ed.savedCopied card (4d)
+  en Saved and copied {name} ({size}). Paste it with Ctrl+V.
+  nl {name} opgeslagen ({size}) en gekopieerd. Plak met Ctrl+V.
+  ru Файл {name} сохранен и скопирован ({size}). Вставьте его с помощью Ctrl+V.
+ed.copiedDiscord card (4d)
+  en Copied {name} ({size}). Paste it in Discord with Ctrl+V.{why}
+  nl {name} gekopieerd ({size}). Plak in Discord met Ctrl+V.{why}
+  ru Файл {name} скопирован ({size}). Вставьте его в Discord с помощью Ctrl+V.{why}
+ed.discordWhy card viewer_editor.rs job_done ({why} of ed.copiedDiscord, ed.savedBusy)
+  en Converted so it plays in Discord
+  nl Omgezet zodat het in Discord afspeelt
+  ru Преобразован для просмотра в Discord
+ed.savedBusy card (4d)
+  en Saved {name} ({size}).{why} It isn't copied yet because another app is using the clipboard.
+  nl {name} opgeslagen ({size}).{why} Een andere app gebruikt het klembord. Kopieer het bestand zo opnieuw.
+  ru Файл {name} сохранен ({size}).{why} Он пока не скопирован: буфер обмена занят другим приложением.
+ed.theCrop card (4d)
+  en the cropped picture
+  nl de uitsnede
+  ru кадрированное изображение
+ed.theNoSound card (4d)
+  en the video without sound
+  nl de video zonder geluid
+  ru видео без звука
+ed.theClip card (4d)
+  en the clip
+  nl het fragment
+  ru фрагмент
+ed.replaced card (4d)
+  en Replaced {name} with {what}{secs}. The original is in the Recycle Bin.
+  nl {name} vervangen door {what}{secs}. Het origineel staat in de Prullenbak.
+  ru Файл {name} заменен на {what}{secs}. Исходный файл в корзине.
+smooth.needsRife card (4d)
+  en Smoother video needs a one-time download first.
+  nl Voor vloeiendere video is eerst een eenmalige download nodig.
+  ru Чтобы сделать видео плавнее, сначала скачайте «Плавное видео» в разделе «Параметры» > «Видео и музыка».
+smooth.hdrStep card (4d)
+  en Turning HDR into normal colors
+  nl HDR naar normale kleuren omzetten
+  ru Преобразование HDR в обычные цвета
+smooth.hdrFailed card (4d)
+  en The HDR video couldn't be turned into normal colors first ({e})
+  nl De HDR-video kon niet naar normale kleuren worden omgezet ({e})
+  ru Не удалось преобразовать HDR-видео в обычные цвета ({e})
+smooth.making4 card (4d)
+  en Making it 4x smoother
+  nl 4x vloeiender maken
+  ru Увеличение плавности в 4 раза
+smooth.making2 card (4d)
+  en Making it 2x smoother
+  nl 2x vloeiender maken
+  ru Увеличение плавности в 2 раза
+smooth.open cardbtn (4d)
+  en Open
+  nl Openen
+  ru Открыть
+## Viewer: details, video, failed files (4d)
+info.sizeAndBytes info (4d)
+  en {size} ({bytes})
+  nl {size} ({bytes})
+  ru {size} ({bytes})
+video.volumeToast toast (4d)
+  en Volume {pct}%
+  nl Volume {pct}%
+  ru Громкость {pct} %
+video.loopEndLater toast (4d)
+  en The loop's end must be later than its start
+  nl Het einde van de herhaling moet later zijn dan het begin
+  ru Конец повтора должен быть позже начала
+fail.yuv444 card (4d)
+  en This video is full-color H.264 (4:4:4 or 4:2:2), which Windows can't play. Another video player may be able to.
+  nl Deze video is H.264 met volledige kleur (4:4:4 of 4:2:2). Dat kan Windows niet afspelen; een andere videospeler misschien wel.
+  ru Это видео в формате H.264 4:4:4 или 4:2:2, а видеодекодер Windows его не поддерживает. Попробуйте другой видеопроигрыватель.
+fail.mpeg2 card (4d)
+  en This is an MPEG-2 video (DVDs, TV recordings, older cameras). To play it, get Microsoft's free MPEG-2 Video Extension from the Store.
+  nl Dit is een MPEG-2-video (dvd's, tv-opnamen, oudere camera's). Installeer de gratis “Uitbreiding voor MPEG-2-video” van Microsoft uit de Store om hem af te spelen.
+  ru Это видео в формате MPEG-2 (DVD, телезаписи, старые камеры). Windows воспроизведет его после установки бесплатного расширения для видео MPEG-2 из Microsoft Store.
+fail.getExt btn (4d)
+  en Get the extension
+  nl Uitbreiding downloaden
+  ru Получить расширение
+fail.getExtName name (4d)
+  en Get the MPEG-2 Video Extension
+  nl Uitbreiding voor MPEG-2-video downloaden
+  ru Получить расширение для видео MPEG-2
+fail.getExtTip tip (4d)
+  en Opens its page in the Microsoft Store
+  nl Opent de pagina in de Microsoft Store
+  ru Открыть страницу расширения в Microsoft Store
+## Settings rows added in 4c / 4d
+row.openWith row (4d)
+  en Show FastViewer in Open with
+  nl FastViewer tonen in Openen met
+  ru Показывать FastViewer в «Открыть с помощью»
+row.makeDefault row (4d)
+  en Make FastViewer the default
+  nl FastViewer instellen als standaard-app
+  ru Сделать FastViewer приложением по умолчанию
+row.opensWith row (4d)
+  en Opens with FastViewer
+  nl Wordt geopend met FastViewer
+  ru Открывается в FastViewer
+row.autoUpdate row (4d)
+  en Check for updates automatically
+  nl Automatisch controleren op updates
+  ru Автоматически проверять обновления
+row.checkNow row (4d)
+  en Check for updates now
+  nl Nu controleren op updates
+  ru Проверить наличие обновлений
+row.credits row (4d)
+  en Credits
+  nl Met dank aan
+  ru Благодарности
+row.subSize row (4d)
+  en Subtitle size
+  nl Grootte van de ondertiteling
+  ru Размер субтитров
+row.capEngine row (4d)
+  en Caption engine
+  nl Spraakmodel
+  ru Распознавание речи
+row.spoken row (4d)
+  en Language spoken in your videos
+  nl Gesproken taal in je video's
+  ru Язык речи в видео
+row.twoLangs row (4d)
+  en Subtitles in two languages
+  nl Ondertiteling in twee talen
+  ru Субтитры на двух языках
+row.wheelZooms row (4d)
+  en Mouse wheel zooms
+  nl Muiswiel zoomt
+  ru Масштаб колесиком мыши
+## Whole sentences (were made from English pieces)
+replace.videoCantChange card (4d)
+  en This video can't be changed from here. {alt}
+  nl Deze video kan hier niet worden gewijzigd. {alt}
+  ru Здесь нельзя изменить это видео. {alt}
+replace.pictureCantChange card (4d)
+  en This picture can't be changed from here. {alt}
+  nl Deze foto kan hier niet worden gewijzigd. {alt}
+  ru Здесь нельзя изменить это изображение. {alt}
+replace.videoReadOnly card (4d)
+  en This video is read-only, so it can't be changed. {alt}
+  nl Deze video is alleen-lezen en kan dus niet worden gewijzigd. {alt}
+  ru Это видео доступно только для чтения, поэтому его нельзя изменить. {alt}
+replace.pictureReadOnly card (4d)
+  en This picture is read-only, so it can't be changed. {alt}
+  nl Deze foto is alleen-lezen en kan dus niet worden gewijzigd. {alt}
+  ru Это изображение доступно только для чтения, поэтому его нельзя изменить. {alt}
+ed.couldntReplaceFile card (4d)
+  en Couldn't replace {name}. {why}
+  nl Kan {name} niet vervangen. {why}
+  ru Не удалось заменить файл {name}. {why}
+ed.couldntSaveCropInto card (4d)
+  en Couldn't crop {name}. {why}
+  nl Kan {name} niet bijsnijden. {why}
+  ru Не удалось кадрировать файл {name}. {why}
+sub.earlierAll tip (4d)
+  en Move every line {s} s earlier
+  nl Elke regel {s} s eerder
+  ru Сдвинуть все строки на {s} с раньше
+sub.laterAll tip (4d)
+  en Move every line {s} s later
+  nl Elke regel {s} s later
+  ru Сдвинуть все строки на {s} с позже
+sub.shifted label (4d)
+  en  · shifted {by} s
+  nl  · verschoven {by} s
+  ru  · сдвиг {by} с
+cap.noSubsSong toast (4d)
+  en This song has no subtitles yet.
+  nl Dit nummer heeft nog geen ondertiteling.
+  ru У этой композиции пока нет субтитров.
+cap.noSubsVideo toast (4d)
+  en This video has no subtitles yet.
+  nl Deze video heeft nog geen ondertiteling.
+  ru У этого видео пока нет субтитров.
+sys.crashed dialog (4d)
+  en FastViewer ran into a problem and has to close.
+  nl Er is een onverwachte fout opgetreden. FastViewer wordt gesloten.
+  ru В FastViewer произошла ошибка. Приложение будет закрыто.
+sys.crashedAfter dialog (4d)
+  en To report it, open FastViewer again and go to Settings > About > Copy error report.
+  nl Wil je het probleem melden? Open FastViewer opnieuw en ga naar Instellingen > Info > Foutrapport kopiëren.
+  ru Чтобы сообщить об ошибке, снова откройте FastViewer и выберите «Параметры» > «О программе» > «Копировать отчет».
+sub.lines label (4d)
+  en.one {from} · {n} line
+  en.other {from} · {n} lines
+  nl.one {from} · {n} regel
+  nl.other {from} · {n} regels
+  ru.one {from} · {n} строка
+  ru.few {from} · {n} строки
+  ru.many {from} · {n} строк
+card.canceling card (4d) viewer_addons.rs, viewer_capjob.rs, viewer_editor.rs
+  en Canceling…
+  nl Annuleren…
+  ru Отмена…
+card.canceled card (4d) viewer_capjob.rs, viewer_editor.rs
+  en Canceled.
+  nl Geannuleerd.
+  ru Отменено.
+set.keepOnTop row (4d) viewer_settings.rs Viewing
+  en Keep on top
+  nl Altijd bovenop
+  ru Поверх всех окон
+set.rotateTurns row (4d) viewer_settings.rs Viewing
+  en The rotate button turns
+  nl Draairichting van de knop Draaien
+  ru Направление поворота
+set.rotateTurns.desc row (4d)
+  en Right-click it to turn the other way.
+  nl Met de rechtermuisknop draai je de andere kant op.
+  ru Правый щелчок по кнопке поворачивает в другую сторону.
+set.rotateTurns.o0 seg=rotateTurns (4d)
+  en Right
+  nl Rechtsom
+  ru Вправо
+set.rotateTurns.o1 seg=rotateTurns (4d)
+  en Left
+  nl Linksom
+  ru Влево
+set.keepOnTop.words words (4d)
+  en pin pinned always on top topmost window above
+  nl vastmaken altijd bovenop venster boven
+  ru закрепить поверх всех окон
+set.rotateTurns.words words (4d)
+  en rotate turn left right clockwise counterclockwise button
+  nl draaien links rechts rechtsom linksom knop
+  ru повернуть направление влево вправо по часовой против кнопка
+
+## The first-start card for a 2.0 beta's settings (phase 5, 15 Dec 2026)
+beta.title dlgtitle viewer_beta.rs
+  en Your settings from the 2.0 beta
+  nl Je instellingen uit de 2.0-bèta
+  ru Ваши параметры из бета-версии 2.0
+beta.body dialog viewer_beta.rs
+  en Some settings in the 2.0 beta are different from FastViewer 1.x. Turn on the ones you want to keep from the beta. The others stay as they are in 1.x.
+  nl Deze instellingen stonden in de 2.0-bèta anders dan in FastViewer 1.x. Zet aan wat je uit de bèta wilt houden; de rest blijft zoals in 1.x.
+  ru В бета-версии 2.0 эти параметры были заданы иначе, чем в FastViewer 1.x. Включите те, что хотите оставить из беты; остальные останутся как в 1.x.
+beta.values desc viewer_beta.rs
+  en Beta: {beta} · 1.x: {now}
+  nl Bèta: {beta} · 1.x: {now}
+  ru Бета: {beta} · 1.x: {now}
+beta.valuesUsual desc viewer_beta.rs
+  en Beta: {beta} (2.0 default) · 1.x: {now}
+  nl Bèta: {beta} (standaard in 2.0) · 1.x: {now}
+  ru Бета: {beta} (по умолчанию в 2.0) · 1.x: {now}
+beta.later dlgbtn viewer_beta.rs
+  en Ask me later
+  nl Later vragen
+  ru Спросить позже
+beta.on desc viewer_beta.rs
+  en On
+  nl Aan
+  ru Вкл.
+beta.off desc viewer_beta.rs
+  en Off
+  nl Uit
+  ru Откл.
+beta.seconds desc viewer_beta.rs
+  en {n} s
+  nl {n} s
+  ru {n} с
+beta.gridNames label viewer_beta.rs
+  en File names in All files
+  nl Bestandsnamen in Alle bestanden
+  ru «Все файлы»: имена файлов
+beta.gridSize label viewer_beta.rs
+  en Thumbnail size in All files
+  nl Miniatuurgrootte in Alle bestanden
+  ru «Все файлы»: размер эскизов
+beta.gridSort label viewer_beta.rs
+  en Sort order in All files
+  nl Sortering in Alle bestanden
+  ru «Все файлы»: сортировка
+beta.soundChoice label viewer_beta.rs
+  en Sound of videos with several tracks
+  nl Geluid van video's met meerdere sporen
+  ru Звук видео с несколькими дорожками
+beta.allTracks desc viewer_beta.rs
+  en All tracks
+  nl Alle sporen
+  ru Все дорожки
+beta.trackN desc viewer_beta.rs
+  en Track {n}
+  nl Spoor {n}
+  ru Дорожка {n}
+beta.soundVol label viewer_beta.rs
+  en Volume of each sound track
+  nl Volume per geluidsspoor
+  ru Громкость каждой дорожки
+beta.soundMix label viewer_beta.rs
+  en Keep the tracks separate when saving
+  nl Sporen apart houden bij opslaan
+  ru Сохранять дорожки раздельно
+beta.keepSpeed label viewer_beta.rs
+  en Keep speed when saving
+  nl Snelheid behouden bij opslaan
+  ru Сохранять с текущей скоростью
+beta.discordMb label viewer_beta.rs
+  en Size for Send to Discord
+  nl Grootte voor Discord
+  ru Размер для Discord
+beta.hide label viewer_beta.rs
+  en Buttons shown
+  nl Getoonde knoppen
+  ru Видимые кнопки
+beta.topMenu label viewer_beta.rs
+  en The top bar's menu
+  nl Het menu van de bovenbalk
+  ru Меню верхней панели
+beta.videoMenu label viewer_beta.rs
+  en The video menu
+  nl Het videomenu
+  ru Меню видео
+beta.usualSet desc viewer_beta.rs
+  en Default
+  nl Standaard
+  ru По умолчанию
+beta.ownSet desc viewer_beta.rs
+  en Customized
+  nl Aangepast
+  ru Свой набор
+beta.keysOf label viewer_beta.rs
+  en Keys for {action}
+  nl Toetsen voor {action}
+  ru Клавиши: {action}
+beta.usualKeys desc viewer_beta.rs
+  en Default keys
+  nl De standaardtoetsen
+  ru По умолчанию
+
+## The Info pane's rows for videos and songs (phase 5, 15 Dec 2026: 1.x 1.28's Frame rate / Video format)
+info.length info viewer.rs build_info
+  en Length
+  nl Lengte
+  ru Длительность
+info.frameRate info viewer.rs build_info
+  en Frame rate
+  nl Framesnelheid
+  ru Частота кадров
+info.videoFormat info viewer.rs build_info
+  en Video format
+  nl Videoformaat
+  ru Формат видео
+info.rateFps info vinfo.rs rate_text
+  en {fps} fps
+  nl {fps} fps
+  ru {fps} кадр/с
+info.rateVaries info vinfo.rs rate_text
+  en about {avg} fps (up to {max})
+  nl ongeveer {avg} fps (tot {max})
+  ru около {avg} кадр/с (до {max})
+
+## Settings > About > Screen (phase 5, 15 Dec 2026: 1.x 1.16's screen rate and animation fps)
+about.screen label viewer_about.rs screen_row
+  en Screen
+  nl Scherm
+  ru Экран
+about.screenHz desc viewer_about.rs screen_row
+  en {hz} Hz
+  nl {hz} Hz
+  ru {hz} Гц
+about.screenFps desc viewer_about.rs screen_row
+  en {hz} Hz · last animation: {fps} fps
+  nl {hz} Hz · laatste animatie: {fps} fps
+  ru {hz} Гц; последняя анимация — {fps} кадр/с
+about.screen.words words viewer_about.rs screen_row
+  en screen monitor refresh rate hz fps frames smooth animation
+  nl scherm monitor verversingssnelheid hz fps frames beelden vloeiend animatie
+  ru экран монитор частота обновления гц кадры плавность анимация
+
+## Make a playable copy (phase 5, 15 Dec 2026: 1.x 1.26 SoundFix.cs)
+fix.missing desc viewer.rs show_failed
+  en This file's AAC sound is missing information Windows needs to play it, probably because the app that saved or downloaded it left it out. A playable copy adds it back.
+  nl In dit bestand ontbreken gegevens die Windows nodig heeft om het AAC-geluid af te spelen. Waarschijnlijk zijn ze weggelaten door de app die het opsloeg of downloadde. Een afspeelbare kopie lost dat op.
+  ru Звук в этом файле — AAC, но в файле нет описания, обязательного для дорожки AAC: его не записало приложение, которое сохранило или скачало файл. Поэтому Windows не открывает файл. В исправленной копии описание будет добавлено.
+fix.damaged desc viewer.rs show_failed
+  en Information about this file's AAC sound is damaged, so Windows won't play the file.
+  nl De gegevens over het AAC-geluid in dit bestand zijn beschadigd. Daarom speelt Windows het bestand niet af.
+  ru В этом файле повреждено описание звуковой дорожки AAC, поэтому Windows его не открывает.
+fix.rare desc viewer.rs show_failed
+  en The sound in this file is {kind}, a rare kind of AAC that Windows 10 can't play.
+  nl Het geluid in dit bestand is {kind}, een zeldzame vorm van AAC die Windows 10 niet kan afspelen.
+  ru Звук в этом файле — {kind}, редкий вид AAC, который Windows 10 не воспроизводит.
+fix.other desc viewer.rs show_failed
+  en The sound in this file is {kind}, which Windows can't play in this type of file.
+  nl Het geluid in dit bestand is {kind}. Dat kan Windows niet afspelen uit dit soort bestanden.
+  ru Звук в этом файле — {kind}. Windows не воспроизводит такой звук в файлах этого типа.
+fix.make btn viewer.rs show_failed
+  en Make a playable copy
+  nl Afspeelbare kopie maken
+  ru Создать исправленную копию
+fix.makeTip tip viewer.rs show_failed
+  en Saves a copy with the missing information next to this file. The original isn't changed.
+  nl Slaat naast dit bestand een kopie op met de ontbrekende gegevens. Het origineel verandert niet.
+  ru Сохраняет рядом с этим файлом копию, в которую добавлено недостающее описание. Изображение, звук и исходный файл не меняются.
+fix.making toast viewer_fix.rs make_playable
+  en Making a playable copy of {name}...
+  nl Afspeelbare kopie van {name} maken...
+  ru Создание исправленной копии файла {name}...
+fix.saved toast viewer_fix.rs fix_tick
+  en Saved {name}.
+  nl {name} opgeslagen.
+  ru Сохранено: {name}. Исходный файл не изменен.
+fix.failed toast viewer_fix.rs fix_tick
+  en Couldn't make a playable copy. {e}
+  nl Kan geen afspeelbare kopie maken. {e}
+  ru Не удалось создать исправленную копию. {e}
+fix.busy toast viewer_editor.rs job_busy
+  en Already making a playable copy...
+  nl Er wordt al een afspeelbare kopie gemaakt...
+  ru Исправленная копия уже создается...
+fix.notThisWay toast soundfix.rs make_copy
+  en this file can't be repaired this way.
+  nl dit bestand kan niet op deze manier worden hersteld.
+  ru этот файл нельзя исправить таким способом.
+fix.stillNot toast soundfix.rs make_copy
+  en Windows still can't read the sound in the copy.
+  nl Windows kan het geluid in de kopie nog steeds niet lezen.
+  ru Windows не может прочитать звук и в копии.
+
+## The first-start card: the captions' lines (phase 5, 15 Dec 2026)
+beta.subsOrig label viewer_beta.rs describe
+  en Subtitles in the original language
+  nl Ondertiteling in de oorspronkelijke taal
+  ru Субтитры на языке оригинала
+beta.subsEn label viewer_beta.rs describe
+  en English subtitles
+  nl Engelse ondertiteling
+  ru Английские субтитры
+beta.discordBurn label viewer_beta.rs describe
+  en Subtitles burned into Discord copies
+  nl Ondertiteling inbranden voor Discord
+  ru Субтитры, вшитые в копии для Discord
+
+## Settings > Viewing: Fade between files (phase 5, 1.x's fileTransition=Crossfade)
+set.crossfade row viewer_settings.rs Viewing
+  en Fade between files
+  nl Overvloeien tussen bestanden
+  ru Плавный переход между файлами
+set.crossfade.desc desc viewer_settings.rs Viewing
+  en Quick clicks still switch instantly.
+  nl Klik je snel door, dan wisselt het beeld meteen.
+  ru При быстрых щелчках файлы сменяются сразу.
+set.crossfade.words words viewer_settings.rs Viewing
+  en crossfade fade transition switch smooth dissolve between files
+  nl overvloeien vervagen overgang wisselen vloeiend tussen bestanden
+  ru переход плавно затухание смена между файлами
+
+## The "Can't play" card: HEVC videos (phase 5, 1.x's note)
+fail.hevc card viewer.rs show_failed
+  en This is an HEVC video, which iPhones and many other phones record. To play it, get Microsoft's HEVC Video Extensions from the Store.
+  nl Dit is een HEVC-video (zo nemen iPhones en veel andere telefoons op). Installeer “Uitbreidingen voor HEVC-video” van Microsoft uit de Store om hem af te spelen.
+  ru Это видео в формате HEVC (так снимают iPhone и многие телефоны). Windows воспроизведет его после установки расширений для видео HEVC из Microsoft Store.
+fail.getHevcName name viewer.rs show_failed
+  en Get HEVC Video Extensions
+  nl Uitbreidingen voor HEVC-video downloaden
+  ru Получить расширения для видео HEVC
+
+## The card for a video that plays without sound because of its AAC description (phase 5)
+fix.noSoundMissing card viewer_video.rs video_tick
+  en This video plays without sound because its AAC sound is missing information Windows needs. A playable copy adds it back.
+  nl Deze video speelt zonder geluid, omdat er gegevens ontbreken die Windows voor het AAC-geluid nodig heeft. Een afspeelbare kopie lost dat op.
+  ru Видео воспроизводится без звука: в файле нет описания, обязательного для дорожки AAC (его не записало приложение, которое сохранило или скачало файл). Это исправляется в копии, исходный файл не изменится.
+
+## The Smooth add-on (phase 5: 1.x's RIFE download for Make smoother)
+addon.smoothNeed card viewer_addons.rs addon_offer
+  en Smoother video needs
+  nl Voor vloeiendere video is
+  ru Для плавного видео нужно
+set.smoothAddon row viewer_settings.rs Videos
+  en Smoother video
+  nl Vloeiendere video
+  ru Плавное видео
+set.smoothAddonDesc desc viewer_settings.rs Videos
+  en Adds frames between a video's own frames so motion looks smoother. On the video bar, choose “...” > Make smoother. It uses the graphics card and works offline after the download.
+  nl Voegt frames toe tussen die van de video, zodat beweging vloeiender wordt. Kies op de videobalk “...” > Vloeiender maken. Gebruikt de videokaart en werkt offline na de download.
+  ru Добавляет промежуточные кадры, чтобы движение было плавнее: меню видео «...» > «Сделать плавнее». Использует видеокарту, после загрузки Интернет не нужен.
+set.smoothAddon.words words viewer_settings.rs Videos
+  en smoother smooth rife frames interpolation fps download add-on
+  nl vloeiender vloeiend rife frames beelden interpolatie fps download add-on
+  ru плавнее плавное rife кадры интерполяция fps загрузка дополнение
+sys.crashLoop dialog system.rs (release)
+  en FastViewer 2.0 closed unexpectedly the last two times it ran.
+  nl FastViewer 2.0 is de laatste twee keer onverwacht gesloten.
+  ru FastViewer 2.0 дважды подряд неожиданно закрылся.
+sys.crashLoopAsk dialog system.rs (release)
+  en Go back to FastViewer {v1}? Your settings stay as they are. Choose No to try 2.0 again.
+  nl Teruggaan naar FastViewer {v1}? Je instellingen blijven zoals ze zijn. Kies Nee om 2.0 opnieuw te proberen.
+  ru Вернуться к FastViewer {v1}? Ваши параметры не изменятся. Нажмите «Нет», чтобы снова попробовать 2.0.
+sys.noMedia dialog system.rs media_check
+  en FastViewer can't start because this edition of Windows (Windows "N") has no media features. Add "Media Feature Pack" in Settings > Apps > Apps & features > Optional features, restart the PC, then open FastViewer again.
+  nl FastViewer kan niet starten omdat in deze Windows-versie de mediaonderdelen ontbreken (een N-editie). Voeg “Media Feature Pack” toe via Instellingen > Apps > Apps en onderdelen > Optionele onderdelen, start de pc opnieuw op en open FastViewer opnieuw.
+  ru FastViewer не может запуститься: в этой Windows нет компонентов мультимедиа (выпуск N без пакета Media Feature Pack). Добавьте «Media Feature Pack» в разделе «Параметры» > «Приложения» > «Приложения и возможности» > «Дополнительные компоненты», перезагрузите компьютер и снова откройте FastViewer.

@@ -1,0 +1,219 @@
+# All files (the grid page, viewer_grid.rs) and the thumbnail strip.
+
+## Header
+grid.small gridbtn viewer_grid.rs SIZE_NAMES
+  en Small
+  nl Klein
+  ru Мелкие
+grid.medium gridbtn viewer_grid.rs SIZE_NAMES
+  en Medium
+  nl Middel
+  ru Средние
+grid.large gridbtn viewer_grid.rs SIZE_NAMES
+  en Large
+  nl Groot
+  ru Крупные
+  note The thumbnail size, like File Explorer's View menu (Grote pictogrammen / Крупные значки).
+sort.folder menu viewer_grid.rs SORTS
+  en Folder order
+  nl Mapvolgorde
+  ru Как в папке
+sort.folderShort gridbtn viewer_grid.rs SORTS
+  en Folder order
+  nl Mapvolgorde
+  ru Как в папке
+sort.name menu viewer_grid.rs SORTS
+  en Name
+  nl Naam
+  ru Имя
+sort.nameShort gridbtn viewer_grid.rs SORTS
+  en Name
+  nl Naam
+  ru Имя
+sort.newest menu viewer_grid.rs SORTS
+  en Newest first
+  nl Nieuwste eerst
+  ru Сначала новые
+sort.newestShort gridbtn viewer_grid.rs SORTS
+  en Newest
+  nl Nieuwste
+  ru Новые
+sort.oldest menu viewer_grid.rs SORTS
+  en Oldest first
+  nl Oudste eerst
+  ru Сначала старые
+sort.oldestShort gridbtn viewer_grid.rs SORTS
+  en Oldest
+  nl Oudste
+  ru Старые
+sort.largest menu viewer_grid.rs SORTS
+  en Largest first
+  nl Grootste eerst
+  ru Сначала большие
+sort.largestShort gridbtn viewer_grid.rs SORTS
+  en Largest
+  nl Grootste
+  ru Большие
+sort.smallest menu viewer_grid.rs SORTS
+  en Smallest first
+  nl Kleinste eerst
+  ru Сначала маленькие
+sort.smallestShort gridbtn viewer_grid.rs SORTS
+  en Smallest
+  nl Kleinste
+  ru Маленькие
+sort.longest menu viewer_grid.rs SORTS
+  en Longest first
+  nl Langste eerst
+  ru Сначала длинные
+sort.longestShort gridbtn viewer_grid.rs SORTS
+  en Longest
+  nl Langste
+  ru Длинные
+sort.shortest menu viewer_grid.rs SORTS
+  en Shortest first
+  nl Kortste eerst
+  ru Сначала короткие
+sort.shortestShort gridbtn viewer_grid.rs SORTS
+  en Shortest
+  nl Kortste
+  ru Короткие
+grid.title sub viewer_grid.rs build_grid_page
+  en All files
+  nl Alle bestanden
+  ru Все файлы
+  note The page's title when the folder has no name (and the page's screen-reader name).
+grid.back name viewer_grid.rs build_grid_page
+  en Back
+  nl Terug
+  ru Назад
+grid.backTip tip viewer_grid.rs build_grid_page
+  en Back (Esc)
+  nl Terug (Esc)
+  ru Назад (Esc)
+grid.search label viewer_grid.rs build_grid_page
+  en Search by name
+  nl Zoeken op naam
+  ru Поиск по имени
+  note The search box's grey text; the box is 220 DIPs (about 170 for the text).
+grid.searchTip tip viewer_grid.rs build_grid_page
+  en Search by name (Ctrl+F)
+  nl Zoeken op naam (Ctrl+F)
+  ru Поиск по имени (Ctrl+F)
+grid.sort name viewer_grid.rs build_grid_page
+  en Sort
+  nl Sorteren
+  ru Сортировка
+grid.sortTip tip viewer_grid.rs build_grid_page
+  en Sort files
+  nl Bestanden sorteren
+  ru Сортировка файлов
+grid.names gridbtn viewer_grid.rs build_grid_page
+  en Names
+  nl Namen
+  ru Имена
+grid.hideNames tip viewer_grid.rs build_grid_page
+  en Hide file names
+  nl Bestandsnamen verbergen
+  ru Скрыть имена файлов
+grid.showNames tip viewer_grid.rs build_grid_page
+  en Show file names under the thumbnails
+  nl Bestandsnamen onder de miniaturen tonen
+  ru Показывать имена файлов под эскизами
+grid.size name viewer_grid.rs build_grid_page
+  en Thumbnail size
+  nl Miniatuurgrootte
+  ru Размер эскизов
+grid.sizeTip tip viewer_grid.rs build_grid_page
+  en Thumbnail size (Ctrl + mouse wheel)
+  nl Miniatuurgrootte (Ctrl + muiswiel)
+  ru Размер эскизов (Ctrl + колесико мыши)
+grid.files name viewer_grid.rs build_grid_page
+  en Files
+  nl Bestanden
+  ru Файлы
+
+## Count beside the title
+grid.photos label viewer_grid.rs grid_fill
+  en.one {n} photo
+  en.other {n} photos
+  nl.one {n} foto
+  nl.other {n} foto's
+  ru.one {n} фото
+  ru.few {n} фото
+  ru.many {n} фото
+grid.videos label viewer_grid.rs grid_fill
+  en.one {n} video
+  en.other {n} videos
+  nl.one {n} video
+  nl.other {n} video's
+  ru.one {n} видео
+  ru.few {n} видео
+  ru.many {n} видео
+grid.songs label viewer_grid.rs grid_fill
+  en.one {n} song
+  en.other {n} songs
+  nl.one {n} nummer
+  nl.other {n} nummers
+  ru.one {n} композиция
+  ru.few {n} композиции
+  ru.many {n} композиций
+grid.items label viewer_grid.rs grid_fill
+  en.one {n} item
+  en.other {n} items
+  nl.one {n} bestand
+  nl.other {n} bestanden
+  ru.one {n} файл
+  ru.few {n} файла
+  ru.many {n} файлов
+grid.matches label viewer_grid.rs grid_fill
+  en.one {n} of {total} match “{query}”
+  en.other {n} of {total} match “{query}”
+  nl.one {n} van {total} bevat “{query}”
+  nl.other {n} van {total} bevatten “{query}”
+  ru.one {n} из {total} содержит «{query}»
+  ru.few {n} из {total} содержат «{query}»
+  ru.many {n} из {total} содержат «{query}»
+grid.gettingLengths label viewer_grid.rs grid_fill
+  en   ·  getting lengths…
+  nl   ·  lengtes ophalen…
+  ru   ·  определение длительности…
+  note Starts with two spaces, as now (it is added after the count).
+grid.shuffleStays label viewer_grid.rs grid_fill
+  en   ·  shuffle stays on
+  nl   ·  willekeurige volgorde blijft aan
+  ru   ·  случайный порядок остается
+grid.emptyTitle sub viewer_grid.rs grid_fill
+  en Nothing to show here
+  nl Hier is niets te zien
+  ru Здесь ничего нет
+grid.emptyBody desc viewer_grid.rs grid_fill
+  en To choose which files are listed, go to Settings > Viewing > Show.
+  nl Kies in Instellingen > Weergave > Tonen welke bestanden je ziet.
+  ru Какие файлы показывать, задается в разделе «Параметры» > «Просмотр» > «Показывать».
+grid.noMatchTitle sub viewer_grid.rs grid_fill
+  en No names contain “{query}”
+  nl Geen bestandsnaam met “{query}”
+  ru По запросу «{query}» ничего не найдено
+grid.noMatchBody desc viewer_grid.rs grid_fill
+  en Try fewer letters, or press Esc to clear the search.
+  nl Probeer minder letters, of druk op Esc om de zoekopdracht te wissen.
+  ru Введите меньше букв или нажмите Esc, чтобы очистить поиск.
+
+## Thumbnail strip (filmstrip under the picture)
+strip.name name viewer_grid.rs strip_build
+  en Thumbnail strip
+  nl Miniatuurstrook
+  ru Лента эскизов
+strip.tip tip viewer_grid.rs strip_build
+  en Files before and after this one
+  nl Bestanden voor en na dit bestand
+  ru Файлы до и после текущего
+strip.on toast viewer_grid.rs strip_toggle
+  en Thumbnail strip on
+  nl Miniatuurstrook aan
+  ru Лента эскизов включена
+strip.off toast viewer_grid.rs strip_toggle
+  en Thumbnail strip off
+  nl Miniatuurstrook uit
+  ru Лента эскизов отключена

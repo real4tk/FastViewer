@@ -1,0 +1,5 @@
+﻿[target.x86_64-pc-windows-msvc]
+# A static C runtime: FastViewer.exe needs no Visual C++ redistributable.
+# Releases also pass --remap-path-prefix=<your folders>=src so the builder's paths don't end up in the exe
+# (tools\check-exe.ps1 checks for the builder's user name).
+rustflags = ["-C", "target-feature=+crt-static"]

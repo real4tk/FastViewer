@@ -1,0 +1,77 @@
+﻿FastViewer - what's new
+=======================
+
+2.0.0  (December 2026)
+  FastViewer 2.0 is rebuilt from the ground up: its own window, drawing, video player and editor. It does what 1.33
+  does, apart from the few things listed below, and starts faster (a photo in about 0.46 s instead of 0.74 s on the test PC).
+  It takes the place of 1.33: same FastViewer.exe, same folder, same settings. Your looks, places in videos, rotations
+  and recent files are still there, and "Open with", your default apps, pins and shortcuts keep working.
+
+  New: looks and bars
+  - Three new looks: Halo (dark floating bars and a glowing main button), Ink (bold, with big type) and Neutral
+    (plain Windows 11 gray). Photos, Clean, Liquid Glass and Midnight are redone. You keep the look you had; new users
+    start with Halo.
+  - Glass (Settings > Appearance): one slider for how clear or frosted the bars, menus and Settings are.
+  - Ink can do without its dark shade behind the controls (Settings > Appearance).
+  - Your own bars: with Settings > Buttons > "Arrange the bars" you drag the bars where you want them and drag
+    buttons in or out.
+  - Settings has a search box (Ctrl + F) and works in narrow windows.
+  - Languages: English, Dutch and Russian (Settings > Appearance > Language).
+  New: subtitles
+  - Learn words from Russian and English subtitles: click a word for its meaning, grammar and examples, and a
+    translation of the whole line. Save it, find it back in My words (W), or export it for Anki. You download the
+    dictionary once (50 MB).
+  - Practice your saved Russian words with the scenes they came from.
+  - Subtitles inside MKV and MP4 files show, and you can pick any language the file has.
+  - Ctrl + Left goes back a line and Ctrl + Right skips to the next one. Z shows the subtitles 0.1 s earlier and
+    Shift + Z later. Drag them up or down when they are in the way. Drop a subtitle file on the video to use it.
+  New: player
+  - Chapters show as gaps in the time bar, with the chapter's name next to the time.
+  - Point at the time bar to see the time and a small picture of that moment.
+  - Media keys and headset buttons work, also from Windows' media popup. The video pauses when you unplug your headphones.
+  - The screen stays on while a video plays.
+  - Drag the video to move the window. In full screen, drag the top bar to take the window out of it.
+  - Two screens: a window keeps its size and stays sharp when you drag it to a screen with another scaling, and
+    FastViewer opens again on the screen where you closed it.
+  - The Mini player button is always at the top, also in a narrow window.
+  - Click the time on the right to see how much is left.
+  - Camera and TV videos (.ts, .mts, .m2ts) play smoothly, also after a jump.
+  - If a video needs an extension from Microsoft, a button opens its page in the Microsoft Store.
+  New: files and saving
+  - Undo after Delete brings the file back from the Recycle Bin.
+  - Save clip is much faster and keeps the quality when it can copy the video. HEVC videos from phones stay HEVC.
+  - "Send to Discord" is in the video's "..." menu now, for the whole video. It is still in the trim bar for a part.
+  - The trim bar can also save a smaller file, or save or replace a video without its sound.
+  - File info also shows the length of songs. Click a value to copy it.
+  - Settings > About shows your stats (kept only on your PC) and has Copy diagnostics for bug reports, without file names.
+  - Ctrl + N opens a new window.
+  Changed
+  - Speed is a small button on the video bar. Click it for a slider, click the number for 1x, or turn the mouse wheel over
+    it.
+  - The volume slider is always on the video bar when the window is wide enough. The mouse wheel over it goes up to 200%.
+  - The mouse wheel switches files anywhere on the picture, also over the time bar.
+  - A slideshow (F5) goes full screen, plays videos to the end and waits while FastViewer is minimized.
+  - Double-clicking a photo does what you chose in Settings > Mouse > "Double-click the picture" (at first: full screen).
+  - Zooming with the mouse wheel stops at 100% on the way, like the + and - keys.
+  - The arrow keys change the volume by 5% on the volume slider too.
+  - Holding a trim handle still zooms the strip in to single frames in one step.
+  Not in 2.0 yet (1.33 has it)
+  - A see-through mini player for photos with see-through parts.
+  - Touch gestures: touch works like a mouse.
+  - "Save rotation to file" for PNG, BMP and TIFF. It works for JPEG photos and MP4 or MOV videos.
+  - A check whether your graphics card is fast enough for Make smoother.
+  - The switch to play a file in Windows' own player.
+  Known issues
+  - MPEG-2 and HEVC videos, HEIC and AVIF photos need an extension from the Microsoft Store, as in 1.33.
+  - Windows N (sold in Europe without Media Player) needs Microsoft's Media Feature Pack. FastViewer 2.0 doesn't start
+    without it.
+  - H.264 videos in full color (4:4:4 or 4:2:2) don't play, because Windows can't decode them. Another player may.
+  Going back to 1.33
+  - Settings > Updates > "Go back to FastViewer 1.33" > Go back. FastViewer 1.33 opens on the same file, with your settings.
+    To return, open Settings > Updates in 1.33 and choose "Go to FastViewer 2.0 again".
+  - If 2.0 doesn't start: 1.33 is in the "FastViewer 1.x" folder next to FastViewer.exe, with a "How to go back.txt".
+  - If 2.0 closes unexpectedly twice in a row, it asks whether you want to go back.
+  - What only 2.0 has is saved in "settings-2.0.ini", next to the settings file of 1.33. Nothing in 1.33's settings is lost.
+  If you tested a 2.0 beta (FastViewer2.exe)
+  - The beta updates itself to 2.0.0 in FastViewer.exe, where 1.x was, and removes the beta copy. If you don't have 1.x,
+    FastViewer.exe goes in the beta's folder. If Windows asks which app opens your photos, pick FastViewer.

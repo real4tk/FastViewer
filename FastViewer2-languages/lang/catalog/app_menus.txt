@@ -1,0 +1,361 @@
+# The "..." menus, the right-click menu and the small menus. Items that are the same words as an action use the
+# action.* key (catalog\keys.txt): Save as, Copy, Copy file path, Show in folder, Delete, Rotate right / left,
+# Save rotation to file, Crop, Mini player, Slideshow, File info, New window, Copy frame, Save a frame, Previous /
+# Next frame, Loop from here / until here, Trim, Make compatible copy, Stop A-B loop, Volume up / down, Slower,
+# Faster, Normal speed, Settings, Convert to JPG / PNG, Zoom in / out, Fit to window, Full screen, Open with.
+
+## Top "..." menu (viewer_menus.rs TOP)
+menu.convert menu viewer_menus.rs TOP
+  en Convert to JPG / PNG
+  nl Converteren naar JPG / PNG
+  ru Преобразовать в JPG / PNG
+menu.wallpaper menu viewer_menus.rs TOP, viewer.rs act
+  en Set as desktop background
+  nl Als bureaubladachtergrond instellen
+  ru Сделать фоном рабочего стола
+menu.pin menu viewer_menus.rs TOP
+  en Keep on top
+  nl Altijd bovenop
+  ru Поверх всех окон
+menu.shuffle menu viewer_menus.rs TOP
+  en Shuffle
+  nl Willekeurige volgorde
+  ru Случайный порядок
+menu.grid menu viewer_menus.rs TOP
+  en All files
+  nl Alle bestanden
+  ru Все файлы
+menu.stopSlideshow menu viewer_menus.rs action_item, viewer.rs slide_buttons
+  en Stop slideshow
+  nl Diavoorstelling stoppen
+  ru Остановить слайд-шоу
+menu.jpg menu viewer_menus.rs top_item
+  en JPG
+  nl JPG
+  ru JPG
+menu.png menu viewer_menus.rs top_item
+  en PNG
+  nl PNG
+  ru PNG
+menu.file menuh viewer_menus.rs top_rows, stage_menu_items
+  en File
+  nl Bestand
+  ru Файл
+menu.view menuh viewer_menus.rs top_rows, stage_menu_items
+  en View
+  nl Beeld
+  ru Вид
+  note Windows' own "View" menu: "Beeld" in Dutch, "Вид" in Russian.
+menu.openDots menu viewer_menus.rs hidden_top
+  en Open...
+  nl Openen...
+  ru Открыть...
+menu.openWithDots menu viewer_menus.rs hidden_top
+  en Open with...
+  nl Openen met...
+  ru Открыть с помощью...
+menu.leaveFull menu viewer_menus.rs hidden_top
+  en Exit full screen
+  nl Volledig scherm sluiten
+  ru Выйти из полноэкранного режима
+menu.play menu viewer_menus.rs hidden_video, viewer_bars.rs, viewer_video.rs, taskbar.rs
+  en Play
+  nl Afspelen
+  ru Воспроизвести
+menu.pause menu viewer_menus.rs hidden_video, viewer_bars.rs, viewer_video.rs, taskbar.rs
+  en Pause
+  nl Pauzeren
+  ru Пауза
+menu.backSecs menu viewer_menus.rs hidden_video, viewer_video.rs skip_btn
+  en.one Back {n} second
+  en.other Back {n} seconds
+  nl.one {n} seconde terug
+  nl.other {n} seconden terug
+  ru.one Назад на {n} секунду
+  ru.few Назад на {n} секунды
+  ru.many Назад на {n} секунд
+menu.forwardSecs menu viewer_menus.rs hidden_video, viewer_video.rs skip_btn
+  en.one Forward {n} second
+  en.other Forward {n} seconds
+  nl.one {n} seconde vooruit
+  nl.other {n} seconden vooruit
+  ru.one Вперед на {n} секунду
+  ru.few Вперед на {n} секунды
+  ru.many Вперед на {n} секунд
+menu.unmute menu viewer_menus.rs hidden_video
+  en Unmute
+  nl Dempen opheffen
+  ru Включить звук
+menu.mute menu viewer_menus.rs hidden_video
+  en Mute
+  nl Dempen
+  ru Отключить звук
+menu.hiddenButtons menuh viewer_menus.rs with_hidden
+  en Hidden buttons
+  nl Verborgen knoppen
+  ru Скрытые кнопки
+menu.chooseHere menu viewer_menus.rs video_menu
+  en Choose what's here in Settings > Buttons
+  nl Kies in Instellingen > Knoppen wat hier staat
+  ru Настроить меню: Параметры > Кнопки
+
+## Video "..." menu (viewer_menus.rs VIDEO)
+menu.speed menu viewer_menus.rs VIDEO
+  en Speed
+  nl Snelheid
+  ru Скорость
+menu.repeat menu viewer_menus.rs VIDEO
+  en Repeat
+  nl Herhalen
+  ru Повтор
+menu.samePitch menu viewer_menus.rs VIDEO, viewer_settings.rs
+  en Same pitch at any speed
+  nl Zelfde toonhoogte bij elke snelheid
+  ru Сохранять высоту тона
+menu.playNext menu viewer_menus.rs VIDEO
+  en Play the next file at the end
+  nl Na afloop het volgende bestand afspelen
+  ru В конце включать следующий файл
+menu.startOver menu viewer_menus.rs VIDEO, viewer_video.rs resume_card
+  en Start over
+  nl Opnieuw beginnen
+  ru Начать сначала
+menu.sound menu viewer_menus.rs VIDEO
+  en Sound tracks
+  nl Geluidssporen
+  ru Звуковые дорожки
+menu.changeCover menu viewer_menus.rs VIDEO (later)
+  en Change cover
+  nl Albumhoes wijzigen
+  ru Изменить обложку
+menu.subtitles menu viewer_menus.rs VIDEO (later)
+  en Subtitles
+  nl Ondertiteling
+  ru Субтитры
+  note Dutch and Russian use one word for both subtitles and captions.
+menu.smooth menu viewer_menus.rs VIDEO (later)
+  en Make smoother
+  nl Vloeiender maken
+  ru Сделать плавнее
+menu.discord menu viewer_menus.rs VIDEO
+  en Send to Discord
+  nl Naar Discord sturen
+  ru Отправить в Discord
+
+## Zoom menu, hidden-to-make-room, recent files (viewer.rs)
+menu.fit menu viewer.rs act
+  en Fit
+  nl Passend
+  ru По размеру окна
+menu.allFiles menu viewer.rs hidden_items, viewer_bars.rs, viewer_grid.rs
+  en All files
+  nl Alle bestanden
+  ru Все файлы
+menu.hiddenToMakeRoom menuh viewer.rs hidden_items
+  en Hidden to make room
+  nl Geen plaats op de balk
+  ru Не поместилось на панели
+menu.removeRecent menu viewer.rs recent_context
+  en Remove from Recent
+  nl Verwijderen uit Recent
+  ru Убрать из недавних
+menu.clearRecent menu viewer.rs recent_context, show_welcome
+  en Clear recent
+  nl Lijst wissen
+  ru Очистить список
+
+## Edit mode menus (viewer_edit.rs)
+edit.bars menuh viewer_edit.rs edit_bars_menu
+  en Bars
+  nl Balken
+  ru Панели
+edit.buttonsOfBar menu viewer_edit.rs edit_bars_menu
+  en Choose buttons
+  nl Knoppen kiezen
+  ru Кнопки панели
+edit.undo menu viewer_edit.rs, viewer_settings.rs
+  en Undo
+  nl Ongedaan maken
+  ru Отменить
+edit.redo menu viewer_edit.rs, viewer_settings.rs
+  en Redo
+  nl Opnieuw
+  ru Вернуть
+edit.resetAll menu viewer_edit.rs edit_bars_menu
+  en Reset all bars
+  nl Alle balken herstellen
+  ru Сбросить все панели
+edit.moveLeft menu viewer_edit.rs edit_context
+  en Move left
+  nl Naar links
+  ru Влево
+edit.moveRight menu viewer_edit.rs edit_context
+  en Move right
+  nl Naar rechts
+  ru Вправо
+edit.removeFromBar menu viewer_edit.rs edit_context
+  en Remove from this bar
+  nl Van deze balk halen
+  ru Убрать с панели
+edit.staysInMore key viewer_edit.rs edit_context
+  en stays in “...”
+  nl blijft in “...”
+  ru остается в «...»
+  note Shown in the menu's key column (grey, right side).
+edit.hideBar menu viewer_edit.rs edit_context
+  en Hide this bar
+  nl Deze balk verbergen
+  ru Скрыть панель
+edit.buttons menu viewer_edit.rs edit_context
+  en Buttons...
+  nl Knoppen...
+  ru Кнопки...
+  note Opens the small panel that lists the bar's buttons. (Was not translated until 2.0.0.)
+edit.alwaysWord label viewer_edit.rs edit_build
+  en always
+  nl altijd
+  ru всегда
+  note In the bar's button list, in place of the switch, for the window's own buttons (they can't be taken off). Small text; its room is measured. (Was not translated until 2.0.0.)
+edit.resetBar menu viewer_edit.rs edit_context
+  en Reset this bar
+  nl Deze balk herstellen
+  ru Сбросить панель
+
+## Trim menus (viewer_trim.rs trim_event)
+trim.keepSpeed menu viewer_trim.rs trim_event
+  en Keep speed ({speed})
+  nl Snelheid behouden ({speed})
+  ru Сохранять скорость ({speed})
+trim.saveAsIs menu viewer_trim.rs trim_event
+  en Save clip (as it is)
+  nl Fragment opslaan (zoals het is)
+  ru Сохранить фрагмент (как есть)
+trim.smaller menu viewer_trim.rs trim_event
+  en Smaller file
+  nl Kleiner bestand
+  ru Уменьшить файл
+trim.compatiblePart menu viewer_trim.rs trim_event
+  en Compatible copy of the selection
+  nl Compatibele kopie van de selectie
+  ru Совместимая копия фрагмента
+trim.gifPx menu viewer_trim.rs trim_event
+  en Make GIF, {px} px
+  nl GIF maken, {px} px
+  ru Создать GIF, {px} пикс.
+trim.fits10 menu viewer_trim.rs trim_event
+  en Fits in 10 MB
+  nl Past in 10 MB
+  ru До 10 МБ
+trim.mb20 menu viewer_trim.rs trim_event
+  en 20 MB (without Nitro)
+  nl 20 MB (zonder Nitro)
+  ru 20 МБ (без Nitro)
+trim.mb50 menu viewer_trim.rs trim_event
+  en 50 MB (Nitro Basic)
+  nl 50 MB (Nitro Basic)
+  ru 50 МБ (Nitro Basic)
+trim.mb500 menu viewer_trim.rs trim_event
+  en 500 MB (Nitro)
+  nl 500 MB (Nitro)
+  ru 500 МБ (Nitro)
+trim.soundHeading menuh viewer_video.rs track_rows, viewer_trim.rs
+  en Sound
+  nl Geluid
+  ru Звук
+trim.onlyTrack menu viewer_video.rs track_rows
+  en Only {track}
+  nl Alleen {track}
+  ru Только {track}
+  note {track} = "game", "mic" or "track 2" in lower case (track.* below, lower-cased by the app).
+trim.separate menu viewer_trim.rs trim_sound_toggle
+  en Keep the tracks separate
+  nl Sporen apart houden
+  ru Не смешивать дорожки
+track.game label tracks.rs sources_found
+  en Game
+  nl Game
+  ru Игра
+track.mic label tracks.rs sources_found
+  en Mic
+  nl Microfoon
+  ru Микрофон
+track.n label tracks.rs sources_found
+  en Track {n}
+  nl Spoor {n}
+  ru Дорожка {n}
+
+## The tray icon and Windows' own windows
+tray.open win app.rs tray menu
+  en Open FastViewer
+  nl FastViewer openen
+  ru Открыть FastViewer
+tray.quit win app.rs tray menu
+  en Quit
+  nl Afsluiten
+  ru Выход
+tray.ready win app.rs tray_icon
+  en FastViewer
+  nl FastViewer
+  ru FastViewer
+  note Windows cuts tray tooltips at 127 characters; all three fit.
+tray.stillReady win app.rs run (balloon title)
+  en FastViewer is still running
+  nl FastViewer staat nog klaar
+  ru FastViewer продолжает работать
+tray.stillReadyBody win app.rs run (balloon)
+  en It stays here so the next file opens faster. Right-click this icon to quit, or turn this off in Settings > Speed.
+  nl FastViewer blijft naast de klok klaarstaan, zodat het volgende bestand sneller opent. Klik met rechts op dit pictogram om af te sluiten. Uitzetten kan in Instellingen > Snelheid.
+  ru Он остается в области уведомлений, чтобы следующий файл открылся быстрее. Чтобы выйти, щелкните значок правой кнопкой мыши. Отключить это можно в разделе «Параметры» > «Скорость».
+  note Windows cuts balloon text at 255 characters; the Dutch is 160, the Russian 170.
+taskbar.previous win taskbar.rs
+  en Previous
+  nl Vorige
+  ru Предыдущий файл
+taskbar.next win taskbar.rs
+  en Next
+  nl Volgende
+  ru Следующий файл
+dialog.typeFile win shell.rs save_as_ask
+  en {ext} file
+  nl {ext}-bestand
+  ru Файл {ext}
+dialog.allFiles win shell.rs open_one, open_dialog
+  en All files
+  nl Alle bestanden
+  ru Все файлы
+dialog.media win shell.rs open_dialog
+  en Photos, videos and music
+  nl Foto's, video's en muziek
+  ru Фото, видео и музыка
+dialog.fvlook win viewer_settings.rs (save / open window type)
+  en FastViewer look
+  nl FastViewer-stijl
+  ru Стиль FastViewer
+dialog.mp4 win viewer_crop.rs, viewer_trim.rs, viewer_editor.rs
+  en MP4 video
+  nl MP4-video
+  ru Видео MP4
+dialog.mov win viewer_trim.rs trim_save
+  en MOV video
+  nl MOV-video
+  ru Видео MOV
+dialog.png win viewer_crop.rs, viewer_editor.rs
+  en PNG picture
+  nl PNG-afbeelding
+  ru Изображение PNG
+dialog.jpeg win viewer_crop.rs
+  en JPEG picture
+  nl JPEG-afbeelding
+  ru Изображение JPEG
+dialog.bmp win viewer_crop.rs
+  en BMP picture
+  nl BMP-afbeelding
+  ru Изображение BMP
+dialog.tiff win viewer_crop.rs
+  en TIFF picture
+  nl TIFF-afbeelding
+  ru Изображение TIFF
+dialog.gif win viewer_trim.rs trim_gif
+  en GIF picture
+  nl GIF-afbeelding
+  ru Изображение GIF

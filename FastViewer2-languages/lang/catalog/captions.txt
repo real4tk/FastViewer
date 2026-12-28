@@ -1,0 +1,322 @@
+# FastViewer2-captions' sentences for the user (fvcap). The crate keeps writing English; the app passes what it
+# shows through fvlang::message() (Error's message, Captions::message, progress steps, add-on titles).
+# The caption lines themselves are never translated by this crate (the English translation add-on does that).
+
+## Add-ons (addons.rs AddonId::title, Error::NeedsAddon)
+cap.addon.whisper msgpart addons.rs title
+  en Automatic captions
+  nl Automatische ondertiteling
+  ru Автоматические субтитры
+cap.addon.whisperLarge msgpart addons.rs title
+  en Better quality captions
+  nl Betere ondertiteling
+  ru Более точные субтитры
+cap.addon.parakeet msgpart addons.rs title
+  en Faster captions (Parakeet)
+  nl Snellere ondertiteling (Parakeet)
+  ru Быстрые субтитры (Parakeet)
+cap.addon.translate msgpart addons.rs title
+  en English translation
+  nl Engelse vertaling
+  ru Перевод на английский
+cap.needsAddon msg lib.rs Error::fmt
+  en {title} need a one-time download ({num} MB). After that they work without internet.
+  nl {title}: eenmalige download nodig ({num} MB). Daarna werkt het zonder internet.
+  ru Для функции «{title}» нужно один раз скачать {num} МБ. После этого она работает без Интернета.
+  note Dutch and Russian are written so they fit every title (plural or not).
+cap.cancelled msg lib.rs Error::fmt
+  en Canceled.
+  nl Geannuleerd.
+  ru Отменено.
+
+## Done and failed (lib.rs)
+cap.noSpeechVideo msg lib.rs Captions::message
+  en No speech was found in this video.
+  nl Er is geen spraak gevonden in deze video.
+  ru В этом видео речь не найдена.
+cap.noSpeechSong msg lib.rs Captions::message
+  en No speech was found in this song.
+  nl Er is geen spraak gevonden in dit nummer.
+  ru В этой композиции речь не найдена.
+cap.ready msg lib.rs Captions::message
+  en.one Captions ready ({n} line). Saved for next time.
+  en.other Captions ready ({n} lines). Saved for next time.
+  nl.one Ondertiteling klaar ({n} regel). Bewaard voor de volgende keer.
+  nl.other Ondertiteling klaar ({n} regels). Bewaard voor de volgende keer.
+  ru.one Субтитры готовы и сохранены ({n} строка).
+  ru.few Субтитры готовы и сохранены ({n} строки).
+  ru.many Субтитры готовы и сохранены ({n} строк).
+  note English says "1 lines" today; the one form here is how it should read.
+cap.readyNotKept msg lib.rs Captions::message (the video changed meanwhile, or the disk is full)
+  en.one Captions ready ({n} line). They couldn't be kept for next time.
+  en.other Captions ready ({n} lines). They couldn't be kept for next time.
+  nl.one Ondertiteling klaar ({n} regel). Die kon niet worden bewaard voor de volgende keer.
+  nl.other Ondertiteling klaar ({n} regels). Die kon niet worden bewaard voor de volgende keer.
+  ru.one Субтитры готовы ({n} строка). Сохранить их на следующий раз не удалось.
+  ru.few Субтитры готовы ({n} строки). Сохранить их на следующий раз не удалось.
+  ru.many Субтитры готовы ({n} строк). Сохранить их на следующий раз не удалось.
+cap.failed msg lib.rs failed
+  en Couldn't {what}: {why}.
+  nl Kan {what}: {why}.
+  ru Не удалось {what}: {why}.
+  note {what} is cap.what.*; {why} the reason with its first letter lowered and no full stop (message() finds the reason either way).
+cap.what.make msgpart lib.rs make_captions
+  en make captions
+  nl geen ondertiteling maken
+  ru создать субтитры
+cap.what.translate msgpart lib.rs translate_lines
+  en translate
+  nl niet vertalen
+  ru перевести
+cap.inside msg lib.rs wait
+  en Couldn't make captions: FastViewer ran into a problem.
+  nl Kan geen ondertiteling maken: er is een fout opgetreden in FastViewer.
+  ru Не удалось создать субтитры: внутренняя ошибка FastViewer.
+cap.fileGone msg lib.rs make_captions
+  en Couldn't make captions: the file isn't there anymore.
+  nl Kan geen ondertiteling maken: het bestand is er niet meer.
+  ru Не удалось создать субтитры: файла больше нет.
+
+## Progress (lib.rs make_captions, translate_lines)
+cap.listening msg lib.rs make_captions
+  en Making captions: listening
+  nl Ondertiteling maken: luisteren
+  ru Создание субтитров: прослушивание
+cap.findingLanguage msg lib.rs make_captions
+  en Making captions: detecting the language
+  nl Ondertiteling maken: taal bepalen
+  ru Создание субтитров: определение языка
+cap.writing msg lib.rs make_captions
+  en Making captions: writing
+  nl Ondertiteling maken: schrijven
+  ru Создание субтитров: расшифровка
+cap.writingWhisper msg lib.rs make_captions
+  en Making captions: writing (with Whisper)
+  nl Ondertiteling maken: schrijven (met Whisper)
+  ru Создание субтитров: расшифровка (через Whisper)
+cap.translating msg lib.rs translate_lines
+  en Translating to English
+  nl Vertalen naar het Engels
+  ru Перевод на английский
+cap.translatingOn msg lib.rs translate_lines
+  en Translating to English ({on})
+  nl Vertalen naar het Engels ({on})
+  ru Перевод на английский ({on})
+cap.onGpu msgpart lib.rs Translated::on
+  en graphics card
+  nl videokaart
+  ru видеокарта
+cap.onCpu msgpart lib.rs Translated::on
+  en processor
+  nl processor
+  ru процессор
+
+## Why it failed (speech.rs, subs.rs, store.rs, proc.rs, parakeet.rs, mp4.rs)
+cap.empty msg speech.rs unreadable
+  en The file is empty.
+  nl Het bestand is leeg.
+  ru Файл пустой.
+cap.unreadable msg speech.rs unreadable
+  en Windows can't read this file: it may be damaged, not fully downloaded, or not a video or song.
+  nl Windows kan dit bestand niet lezen. Misschien is het beschadigd, niet helemaal gedownload, of geen video of nummer.
+  ru Windows не может прочитать этот файл: возможно, он поврежден, скачан не полностью или это не видео и не музыка.
+cap.noSoundWebm msg speech.rs no_sound
+  en This file has no sound, or Windows can't decode it. WebM and MKV files may need "Web Media Extensions" from the Microsoft Store.
+  nl Er zit geen geluid in dit bestand, of Windows kan het niet afspelen. Voor WebM- en MKV-bestanden is misschien “Media-uitbreidingen voor het web” uit de Microsoft Store nodig.
+  ru В этом файле нет звука, или Windows не может его декодировать. Для файлов WebM и MKV может понадобиться пакет «Расширения для интернет-мультимедиа» из Microsoft Store.
+cap.noSound msg speech.rs no_sound
+  en This file has no sound, or Windows can't decode it.
+  nl Er zit geen geluid in dit bestand, of Windows kan het niet afspelen.
+  ru В этом файле нет звука, или Windows не может его декодировать.
+cap.cantReadSound msg speech.rs decode
+  en Windows couldn't read the sound of this file
+  nl Windows kon het geluid van dit bestand niet lezen
+  ru Windows не удалось прочитать звук этого файла
+cap.tooBig msg subs.rs load
+  en That file is too big to be a subtitle file.
+  nl Dat bestand is te groot voor ondertiteling.
+  ru Этот файл слишком велик для субтитров.
+cap.subsGone msg subs.rs plain_io
+  en That file isn't there anymore.
+  nl Dat bestand is er niet meer.
+  ru Этого файла больше нет.
+cap.subsDenied msg subs.rs plain_io
+  en Windows doesn't let FastViewer read that file.
+  nl Windows geeft geen toegang tot dat bestand.
+  ru Windows не разрешает читать этот файл.
+cap.subsCantRead msg subs.rs plain_io
+  en Couldn't read that file ({why}).
+  nl Kan dat bestand niet lezen ({why}).
+  ru Не удалось прочитать этот файл ({why}).
+cap.subsCantSave msg subs.rs write_text
+  en The file couldn't be written ({why}).
+  nl Kan het bestand niet opslaan ({why}).
+  ru Не удалось записать файл ({why}).
+cap.cantRemember msg store.rs keep_captions
+  en The video couldn't be read, so its captions weren't saved.
+  nl Kan de ondertiteling niet bewaren: de video kan niet worden gelezen.
+  ru Не удалось прочитать видео, поэтому субтитры не сохранены.
+cap.exit.vcredist msg proc.rs exit_reason
+  en a part of Windows it needs is missing (install "Microsoft Visual C++ Redistributable" x64)
+  nl er ontbreekt een onderdeel van Windows (installeer “Microsoft Visual C++ Redistributable” x64)
+  ru не хватает нужного компонента Windows (установите «Microsoft Visual C++ Redistributable» x64)
+cap.exit.oldCpu msg proc.rs exit_reason
+  en this PC's processor is too old for it
+  nl de processor van deze pc is er te oud voor
+  ru процессор этого компьютера слишком старый
+cap.exit.crashed msg proc.rs exit_reason
+  en it crashed
+  nl het programma is onverwacht gestopt
+  ru произошел сбой
+cap.exit.memory msg proc.rs exit_reason
+  en there isn't enough memory free for it
+  nl er is niet genoeg vrij geheugen
+  ru недостаточно свободной памяти
+cap.dllMissing msg parakeet.rs load_dll
+  en its program files couldn't be loaded
+  nl de programmabestanden konden niet worden geladen
+  ru не удалось загрузить файлы программы
+cap.mp4Index msg mp4.rs open
+  en the file's index is damaged
+  nl de index van het bestand is beschadigd
+  ru служебные данные файла повреждены
+cap.mp4Short msg mp4.rs open
+  en the file is cut short (its index is incomplete)
+  nl het bestand is onvolledig (de index is niet compleet)
+  ru файл записан не полностью
+cap.mp4Not msg mp4.rs open
+  en this isn't an MP4 or MOV file (or it was never finished: it has no index)
+  nl dit is geen MP4- of MOV-bestand (of het is nooit afgemaakt: er is geen index)
+  ru это не файл MP4 или MOV, или его запись не была завершена
+
+## Smoother video (smooth.rs)
+cap.smooth.noRife msg smooth.rs run
+  en Smoother video needs a one-time download first.
+  nl Voor vloeiendere video is eerst een eenmalige download nodig.
+  ru Чтобы сделать видео плавнее, сначала скачайте «Плавное видео» в разделе «Параметры» > «Видео и музыка».
+cap.smooth.space msg smooth.rs run
+  en Making it smoother needs about {num} GB of free disk space, and only {num2} GB is free. Free up some space or trim the video first.
+  nl Voor vloeiender maken is ongeveer {num} GB vrije schijfruimte nodig, en er is maar {num2} GB vrij. Maak ruimte vrij of kort de video eerst in.
+  ru Нужно около {num} ГБ свободного места (сейчас {num2} ГБ). Освободите место или обрежьте видео.
+cap.smooth.cantRead msg smooth.rs probe
+  en Windows can't read this file.
+  nl Windows kan dit bestand niet lezen.
+  ru Windows не может прочитать этот файл.
+cap.smooth.noPicture msg smooth.rs probe
+  en There is no picture in this file that Windows can read.
+  nl Dit bestand heeft geen beeld dat Windows kan lezen.
+  ru Windows не находит в этом файле видео.
+cap.smooth.noSize msg smooth.rs probe
+  en The video's size or frame rate couldn't be read.
+  nl De grootte of framesnelheid van de video kon niet worden gelezen.
+  ru Не удалось прочитать размер или частоту кадров видео.
+cap.smooth.framesUnread msg smooth.rs run
+  en The frames couldn't be read.
+  nl De frames konden niet worden gelezen.
+  ru Не удалось прочитать кадры.
+cap.smooth.gpuMemory msg smooth.rs run
+  en The graphics card ran out of memory for a video this size.
+  nl De videokaart heeft te weinig geheugen voor een video van dit formaat.
+  ru Видеокарте не хватило памяти для видео такого размера.
+cap.smooth.gpuCant msg smooth.rs run
+  en This PC's graphics card can't make the video smoother. Updating its driver may help.
+  nl De videokaart van deze pc kan de video niet vloeiender maken. Misschien helpt het om het stuurprogramma bij te werken.
+  ru Видеокарта этого компьютера не может сделать видео плавнее. Возможно, поможет обновление видеодрайвера.
+cap.smooth.gpuStopped msg smooth.rs run
+  en The graphics card stopped after {num} of {num2} frames. Updating its driver may help.
+  nl De videokaart stopte na {num} van {num2} frames. Misschien helpt het om het stuurprogramma bij te werken.
+  ru Видеокарта остановилась (обработано кадров: {num} из {num2}). Обновите видеодрайвер.
+cap.smooth.cantSave msg smooth.rs run
+  en Couldn't save the new video ({why}).
+  nl Kan de nieuwe video niet opslaan ({why}).
+  ru Не удалось сохранить новое видео ({why}).
+cap.smooth.reading msg smooth.rs run progress
+  en Reading the frames
+  nl frames lezen
+  ru Чтение кадров
+cap.smooth.making msg smooth.rs run progress
+  en Making the new frames
+  nl nieuwe frames maken
+  ru Создание новых кадров
+cap.smooth.almost msg smooth.rs run progress
+  en Making the new frames, almost done
+  nl nieuwe frames maken, bijna klaar
+  ru Создание новых кадров, почти готово
+cap.smooth.minLeft msg smooth.rs run progress
+  en Making the new frames, about {num} min left
+  nl nieuwe frames maken, nog ongeveer {num} min
+  ru Создание новых кадров, осталось около {num} мин
+cap.smooth.secsLeft msg smooth.rs run progress
+  en Making the new frames, about {num} s left
+  nl nieuwe frames maken, nog ongeveer {num} s
+  ru Создание новых кадров, осталось около {num} с
+cap.smooth.saving msg smooth.rs run progress
+  en Saving the video
+  nl video opslaan
+  ru Сохранение видео
+
+## Languages of speech (whisper.rs LANGUAGE_NAMES)
+speech.auto dd whisper.rs LANGUAGE_NAMES
+  en Detect automatically
+  nl Automatisch herkennen
+  ru Автоопределение
+speech.en dd whisper.rs LANGUAGE_NAMES
+  en English
+  nl Engels
+  ru Английский
+speech.nl dd whisper.rs LANGUAGE_NAMES
+  en Dutch
+  nl Nederlands
+  ru Нидерландский
+speech.de dd whisper.rs LANGUAGE_NAMES
+  en German
+  nl Duits
+  ru Немецкий
+speech.ru dd whisper.rs LANGUAGE_NAMES
+  en Russian
+  nl Russisch
+  ru Русский
+speech.sk dd whisper.rs LANGUAGE_NAMES
+  en Slovak
+  nl Slowaaks
+  ru Словацкий
+speech.zh dd whisper.rs LANGUAGE_NAMES
+  en Chinese
+  nl Chinees
+  ru Китайский
+speech.fr dd whisper.rs LANGUAGE_NAMES
+  en French
+  nl Frans
+  ru Французский
+speech.es dd whisper.rs LANGUAGE_NAMES
+  en Spanish
+  nl Spaans
+  ru Испанский
+speech.pl dd whisper.rs LANGUAGE_NAMES
+  en Polish
+  nl Pools
+  ru Польский
+speech.uk dd whisper.rs LANGUAGE_NAMES
+  en Ukrainian
+  nl Oekraïens
+  ru Украинский
+speech.it dd whisper.rs LANGUAGE_NAMES
+  en Italian
+  nl Italiaans
+  ru Итальянский
+speech.pt dd whisper.rs LANGUAGE_NAMES
+  en Portuguese
+  nl Portugees
+  ru Португальский
+speech.tr dd whisper.rs LANGUAGE_NAMES
+  en Turkish
+  nl Turks
+  ru Турецкий
+speech.ja dd whisper.rs LANGUAGE_NAMES
+  en Japanese
+  nl Japans
+  ru Японский
+speech.ko dd whisper.rs LANGUAGE_NAMES
+  en Korean
+  nl Koreaans
+  ru Корейский

@@ -1,0 +1,384 @@
+# The viewer: welcome screen, Info pane, messages, the file that can't be shown.
+
+## Welcome screen (viewer.rs show_welcome)
+welcome.empty title viewer.rs show_welcome
+  en No photos or videos in this folder
+  nl Geen foto's of video's in deze map
+  ru В этой папке нет фото и видео
+welcome.title title viewer.rs show_welcome
+  en Open a photo, video or song
+  nl Open een foto, video of muzieknummer
+  ru Откройте фото, видео или музыку
+welcome.hint label viewer.rs show_welcome
+  en Drag a file or folder here, or use Open.
+  nl Sleep een bestand of map hierheen, of gebruik Openen.
+  ru Перетащите сюда файл или папку либо нажмите «Открыть».
+welcome.hintKey label viewer.rs show_welcome
+  en Drag a file or folder here, or press {key}.
+  nl Sleep een bestand of map hierheen, of druk op {key}.
+  ru Перетащите сюда файл или папку либо нажмите {key}.
+welcome.openFile btn viewer.rs show_welcome, viewer_bars.rs make_item (tooltip)
+  en Open a file
+  nl Bestand openen
+  ru Открыть файл
+welcome.recent strong viewer.rs show_welcome
+  en Recent
+  nl Recent
+  ru Недавние
+welcome.name name viewer.rs show_welcome
+  en Welcome
+  nl Welkom
+  ru Добро пожаловать
+
+## Info pane (viewer.rs build_info, update_texts)
+info.title sub viewer.rs build_info
+  en File info
+  nl Bestandsinfo
+  ru Сведения о файле
+info.clickCopies tip viewer.rs build_info
+  en Click to copy
+  nl Klik om te kopiëren
+  ru Нажмите, чтобы скопировать
+info.clickShows tip viewer.rs update_texts
+  en Click to show in folder
+  nl Klik om de map te openen
+  ru Нажмите, чтобы показать в папке
+  note After the whole path of the folder.
+info.copied info viewer_feel.rs info_click
+  en Copied
+  nl Gekopieerd
+  ru Скопировано
+  note Stands in the place of a row's name for a second.
+info.name info viewer.rs build_info
+  en Name
+  nl Naam
+  ru Имя
+info.folder info viewer.rs build_info
+  en Folder
+  nl Map
+  ru Папка
+info.type info viewer.rs build_info
+  en Type
+  nl Type
+  ru Тип
+info.size info viewer.rs build_info
+  en Size
+  nl Grootte
+  ru Размер
+info.dimensions info viewer.rs build_info
+  en Dimensions
+  nl Afmetingen
+  ru Размеры
+info.modified info viewer.rs build_info
+  en Modified
+  nl Gewijzigd
+  ru Дата изменения
+info.created info viewer.rs build_info
+  en Created
+  nl Gemaakt
+  ru Дата создания
+info.position info viewer.rs build_info
+  en Position
+  nl Positie
+  ru Позиция
+info.pixelsFps label viewer.rs update_texts
+  en {size} pixels, {fps}, {length}
+  nl {size} pixels, {fps}, {length}
+  ru {size} пикс., {fps}, {length}
+  note {size} = "1920 × 1080" (fmt::pixels), {fps} = fmt::fps ("60 fps"), {length} = the clock "1:05".
+info.bytes label viewer.rs update_texts
+  en {size} ({bytes})
+  nl {size} ({bytes})
+  ru {size} ({bytes})
+  note {size} = fmt::size, {bytes} = tn("unit.bytes", n).
+info.of label viewer.rs update_texts
+  en {i} of {n}
+  nl {i} van {n}
+  ru {i} из {n}
+info.fileOf name viewer.rs update_texts
+  en File {i} of {n}
+  nl Bestand {i} van {n}
+  ru Файл {i} из {n}
+
+## Messages (toasts)
+toast.copied toast viewer.rs act
+  en File copied
+  nl Bestand gekopieerd
+  ru Файл скопирован
+toast.pathCopied toast viewer.rs act
+  en File path copied
+  nl Bestandspad gekopieerd
+  ru Путь к файлу скопирован
+toast.wallpaperSet toast viewer.rs act
+  en Set as desktop background
+  nl Ingesteld als bureaubladachtergrond
+  ru Фон рабочего стола изменен
+toast.wallpaperRefused toast viewer.rs act
+  en Couldn't set the desktop background
+  nl Kan de bureaubladachtergrond niet instellen
+  ru Не удалось изменить фон рабочего стола
+toast.cantSave toast viewer.rs act
+  en Couldn't save. {why}
+  nl Kan niet opslaan. {why}
+  ru Не удалось сохранить. {why}
+toast.cantDelete toast viewer.rs delete
+  en Couldn't delete. {why}
+  nl Kan dit bestand niet verwijderen. {why}
+  ru Не удалось удалить. {why}
+toast.goneAlready toast viewer.rs delete
+  en {name} isn't there anymore
+  nl {name} is er niet meer
+  ru Файла {name} больше нет
+toast.inBin toast viewer.rs delete
+  en Moved {name} to the Recycle Bin
+  nl {name} staat in de Prullenbak
+  ru Файл {name} перемещен в корзину
+toast.deleted toast viewer.rs delete (for good, no Recycle Bin there)
+  en Deleted {name}
+  nl {name} is verwijderd
+  ru Файл {name} удален
+card.undoDelete cardbtn viewer.rs delete (the card after Delete: back from the Recycle Bin)
+  en Undo
+  nl Ongedaan maken
+  ru Отменить
+toast.restored toast viewer.rs undo_delete
+  en Restored {name}
+  nl {name} is teruggezet
+  ru Файл {name} восстановлен
+restore.nameTaken msgpart shell.rs restore
+  en there's already a file with that name
+  nl er staat al een bestand met die naam
+  ru в папке уже есть файл с таким именем
+restore.notInBin msgpart shell.rs restore
+  en it isn't in the Recycle Bin anymore
+  nl het staat niet meer in de Prullenbak
+  ru его больше нет в корзине
+toast.cantRestore toast viewer.rs undo_delete
+  en Couldn't restore {name}. {why}
+  nl Kan {name} niet terugzetten. {why}
+  ru Не удалось восстановить файл {name}. {why}
+toast.slideshowStopped toast viewer.rs toggle_slideshow
+  en Slideshow stopped
+  nl Diavoorstelling gestopt
+  ru Слайд-шоу остановлено
+toast.slideshowEvery toast viewer.rs toggle_slideshow
+  en Slideshow: every {secs} (Esc stops)
+  nl Diavoorstelling: {secs} per foto (stoppen met Esc)
+  ru Слайд-шоу: каждые {secs} (Esc — стоп)
+  note {secs} = fmt::secs_whole ("4 s" / "4 с").
+toast.order toast viewer.rs apply_settings
+  en Order: {used}
+  nl Volgorde: {used}
+  ru Порядок: {used}
+order.explorer toast files.rs list
+  en File Explorer
+  nl Verkenner
+  ru как в Проводнике
+order.name toast files.rs list
+  en name
+  nl naam
+  ru по имени
+order.newest toast files.rs list
+  en newest first
+  nl nieuwste eerst
+  ru сначала новые
+order.oldest toast files.rs list
+  en oldest first
+  nl oudste eerst
+  ru сначала старые
+order.explorerNewest toast files.rs list
+  en File Explorer, newest first
+  nl Verkenner, nieuwste eerst
+  ru как в Проводнике, сначала новые
+toast.turnRemembered toast viewer.rs save_turn, viewer_editor.rs video_turn_done
+  en Rotated in FastViewer only (this type of video can't be saved rotated)
+  nl Alleen in FastViewer gedraaid (dit soort video kan niet gedraaid worden opgeslagen)
+  ru Поворот запомнен только в FastViewer (в видео такого типа его не сохранить)
+toast.settingsNotSaved toast viewer.rs save, viewer_beta.rs beta_card_answer
+  en Couldn't save your settings. They'll be lost when you close FastViewer.
+  nl Je instellingen kunnen niet worden opgeslagen en gaan verloren als je FastViewer sluit.
+  ru Не удалось сохранить параметры. После закрытия FastViewer изменения пропадут.
+toast.turnSaved toast viewer.rs save_turn, viewer_editor.rs video_turn_done
+  en Rotation saved to the file
+  nl Draaiing in het bestand opgeslagen
+  ru Поворот сохранен в файле
+toast.turnRememberedWhy toast viewer.rs save_turn, viewer_editor.rs video_turn_done
+  en Rotated in FastViewer only ({why})
+  nl Alleen in FastViewer gedraaid ({why})
+  ru Поворот запомнен только в FastViewer ({why})
+turn.pages msg rotations.rs only_one_picture
+  en the file has more than one page
+  nl het bestand heeft meer dan één pagina
+  ru в файле больше одной страницы
+turn.animated msg rotations.rs only_one_picture
+  en the picture is animated
+  nl de afbeelding is geanimeerd
+  ru это анимированное изображение
+turn.onlyJpeg msg rotations.rs save_into_file
+  en this type of photo can't be saved rotated yet
+  nl dit soort foto kan nog niet gedraaid worden opgeslagen
+  ru поворот фото этого типа пока нельзя сохранить в файл
+turn.onlyJpegTip tip viewer_menus.rs action_row (Save rotation to file, greyed)
+  en Only JPEG photos and videos
+  nl Alleen JPEG-foto's en video's
+  ru Только фото JPEG и видео
+turn.mirrored msg rotations.rs save_into_file
+  en the photo is stored mirrored
+  nl de foto is gespiegeld opgeslagen
+  ru фото хранится в файле зеркально отраженным
+turn.noRoom msg rotations.rs save_into_file
+  en no room for the orientation tag
+  nl in het bestand is geen ruimte om de draaiing op te slaan
+  ru в файле нет места для записи поворота
+turn.readOnly msg rotations.rs resave_turned
+  en the file is read-only
+  nl het bestand is alleen-lezen
+  ru файл доступен только для чтения
+turn.badCopy msg rotations.rs resave_turned
+  en the rotated copy wasn't saved correctly
+  nl de gedraaide kopie is niet goed opgeslagen
+  ru не удалось сохранить повернутое фото, файл не изменен
+toast.nothingTurned toast viewer_keys.rs do_action
+  en Nothing to save: this file isn't rotated
+  nl Niets op te slaan: het bestand is niet gedraaid
+  ru Нечего сохранять: изображение не повернуто
+toast.shuffleOn toast viewer_keys.rs toggle_shuffle
+  en Shuffle on
+  nl Willekeurige volgorde aan
+  ru Случайный порядок включен
+toast.shuffleOff toast viewer_keys.rs toggle_shuffle
+  en Shuffle off
+  nl Willekeurige volgorde uit
+  ru Случайный порядок отключен
+toast.stillInRecycle msg shell.rs recycle
+  en another app may be using the file
+  nl misschien gebruikt een andere app het bestand
+  ru файл остался на месте: возможно, он занят другим приложением
+toast.cantWritePicture msg shell.rs write_png
+  en Couldn't write the picture
+  nl Kan de afbeelding niet opslaan
+  ru Не удалось сохранить изображение
+toast.windowsCantWritePng msg shell.rs write_png
+  en Windows couldn't write the PNG ({e})
+  nl Windows kan de PNG niet opslaan ({e})
+  ru Windows не удалось сохранить PNG ({e})
+
+## Delete (viewer.rs ask_delete)
+delete.title dlgtitle viewer.rs ask_delete
+  en Delete {name}?
+  nl {name} verwijderen?
+  ru Удалить {name}?
+delete.body dialog viewer.rs ask_delete
+  en It goes to the Recycle Bin, where you can get it back.
+  nl Het bestand gaat naar de Prullenbak. Daar kun je het terugzetten.
+  ru Файл попадет в корзину, откуда его можно вернуть.
+delete.goodTitle dlgtitle viewer.rs delete_question (no Recycle Bin there)
+  en Delete {name} for good?
+  nl {name} definitief verwijderen?
+  ru Удалить {name} навсегда?
+delete.goodBody dialog viewer.rs delete_question
+  en There's no Recycle Bin here, so you can't get it back.
+  nl Dit bestand kan niet naar de Prullenbak, dus je kunt het niet terughalen.
+  ru Здесь нет корзины, поэтому вернуть файл не получится.
+btn.deleteForGood dlgbtn viewer.rs delete_question
+  en Delete for good
+  nl Definitief verwijderen
+  ru Удалить навсегда
+btn.delete dlgbtn viewer.rs ask_delete, viewer_bars.rs
+  en Delete
+  nl Verwijderen
+  ru Удалить
+btn.cancel dlgbtn viewer.rs, viewer_settings.rs, viewer_trim.rs, viewer_crop.rs, viewer_editor.rs
+  en Cancel
+  nl Annuleren
+  ru Отмена
+btn.done btn96 viewer_settings.rs, viewer_edit.rs, picker
+  en Done
+  nl Gereed
+  ru Готово
+  note Settings' Done button is 96 wide (72 for the word).
+btn.reset btn viewer_settings.rs, viewer_crop.rs, picker
+  en Reset
+  nl Herstellen
+  ru Сбросить
+btn.close name viewer_edit.rs edit_build
+  en Close
+  nl Sluiten
+  ru Закрыть
+btn.closeEsc tip viewer_edit.rs edit_build
+  en Close (Esc)
+  nl Sluiten (Esc)
+  ru Закрыть (Esc)
+
+## A file that can't be shown (viewer.rs show_failed)
+fail.cantPlay title viewer.rs show_failed
+  en Can't play this file
+  nl Kan dit bestand niet afspelen
+  ru Не удается воспроизвести файл
+fail.cantShow title viewer.rs show_failed
+  en Can't show this file
+  nl Kan dit bestand niet weergeven
+  ru Не удается показать файл
+fail.noDecoder label viewer.rs show_failed
+  en Windows can't open this type of file. You may need an extension from the Microsoft Store. HEIC also needs the paid "HEVC Video Extensions".
+  nl Windows kan dit soort bestand niet openen. Misschien heb je een uitbreiding uit de Microsoft Store nodig. Voor HEIC is ook de betaalde “Uitbreidingen voor HEVC-video” nodig.
+  ru Windows не может открыть файлы этого типа. Возможно, нужно расширение из Microsoft Store. Для HEIC нужны также платные «Расширения для видео HEVC».
+fail.gone label viewer.rs show_failed
+  en The file isn't there anymore. It may have been moved, renamed or deleted.
+  nl Het bestand is er niet meer. Misschien is het verplaatst, hernoemd of verwijderd.
+  ru Файла больше нет. Возможно, он перемещен, переименован или удален.
+fail.empty label viewer.rs show_failed
+  en The file is empty (0 bytes). Try downloading or copying it again.
+  nl Het bestand is leeg (0 bytes). Download of kopieer het opnieuw.
+  ru Файл пуст (0 байт). Скачайте или скопируйте его еще раз.
+fail.inUse label viewer.rs show_failed
+  en Another app is using this file. Close it there and try again.
+  nl Een andere app gebruikt dit bestand. Sluit die app of probeer het later opnieuw.
+  ru Этот файл занят другим приложением. Закройте его там и попробуйте снова.
+fail.noPermission label viewer.rs show_failed
+  en You don't have permission to open this file.
+  nl Je hebt geen toestemming om dit bestand te openen.
+  ru Нет разрешения на чтение этого файла.
+fail.video label viewer.rs show_failed
+  en Windows can't play this video, or the file is damaged or incomplete.
+  nl Windows kan deze video niet afspelen. Misschien is het bestand beschadigd of onvolledig.
+  ru Windows не поддерживает такое видео, либо файл поврежден или скачан не полностью.
+fail.song label viewer.rs show_failed
+  en Windows can't play this song, or the file is damaged or incomplete.
+  nl Windows kan dit nummer niet afspelen. Misschien is het bestand beschadigd of onvolledig.
+  ru Windows не поддерживает такие аудиофайлы, либо файл поврежден или скачан не полностью.
+fail.picture label viewer.rs show_failed
+  en Windows can't open this picture, or the file is damaged or incomplete.
+  nl Windows kan deze foto niet openen. Misschien is het bestand beschadigd of onvolledig.
+  ru Windows не поддерживает такие изображения, либо файл поврежден или скачан не полностью.
+fail.openWithOther btn viewer.rs show_failed, viewer_bars.rs (tooltip)
+  en Open with another app
+  nl Openen met een andere app
+  ru Открыть в другом приложении
+fail.player msg player.rs decode_thread
+  en The graphics card's video decoding isn't available
+  nl De videodecodering van de videokaart is niet beschikbaar
+  ru Декодирование видео на видеокарте недоступно
+fail.noRoomGpu msg player.rs decode_thread
+  en no room on the graphics card for the video ({e})
+  nl te weinig geheugen op de videokaart voor deze video ({e})
+  ru на видеокарте не хватает памяти для видео ({e})
+fail.noPicture msg mf.rs open
+  en no picture in this file
+  nl geen beeld in dit bestand
+  ru в файле нет изображения
+fail.noPictureDecoder msg mf.rs open
+  en no decoder for this picture
+  nl geen decoder voor dit beeld
+  ru нет декодера для этого изображения
+fail.noSound msg sound.rs open_with
+  en no sound
+  nl geen geluid
+  ru нет звука
+
+## Window titles (Windows' title bar and taskbar; FastViewer stays as it is)
+title.file win viewer.rs go_path, title
+  en {name} - FastViewer
+  nl {name} - FastViewer
+  ru {name} - FastViewer
+  note Kept for completeness: the same in every language.

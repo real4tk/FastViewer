@@ -1,0 +1,14 @@
+wait 1.5
+size 900 600
+wait 1
+resizefail
+size 700 500
+wait 0.6
+size 900 600
+wait 0.6
+resizefail off
+press right
+wait 1.2
+grab after
+expect gpu ~ /ok
+end

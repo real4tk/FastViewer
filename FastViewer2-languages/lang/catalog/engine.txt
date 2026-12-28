@@ -1,0 +1,450 @@
+# FastViewer2-engine's sentences for the user (fvengine). The engine keeps writing English; the app passes
+# Error::Failed's message and the progress steps through fvlang::message(). The engine's messages are mostly
+# "What failed: why" (plain_io, plain_open, plain): message() turns both halves. The [detail] in square brackets
+# never reaches the message (Error::from_text cuts it off). The "encoded because ..." lines are only logged.
+
+## Why (lib.rs plain_io, mf.rs plain_open, photo.rs plain, venc.rs plain)
+eng.why.diskFull msgpart lib.rs plain_io
+  en the disk is full
+  nl de schijf is vol
+  ru диск заполнен
+eng.why.inUse msgpart lib.rs plain_io
+  en another app is using the file
+  nl een andere app gebruikt het bestand
+  ru файл занят другим приложением
+eng.why.denied msgpart lib.rs plain_io
+  en Windows won't allow it (the folder is protected, or the file is read-only or open elsewhere)
+  nl Windows staat het niet toe (de map is beveiligd, of het bestand is alleen-lezen of elders geopend)
+  ru нет доступа (папка защищена, файл доступен только для чтения или открыт в другом приложении)
+eng.why.notThere msgpart lib.rs plain_io
+  en the file or folder isn't there
+  nl het bestand of de map bestaat niet
+  ru файла или папки нет
+eng.why.pathLong msgpart lib.rs plain_io
+  en the path is too long
+  nl het pad is te lang
+  ru слишком длинный путь
+eng.why.writeProtected msgpart lib.rs plain_io
+  en the disk is write-protected
+  nl de schijf is tegen schrijven beveiligd
+  ru диск защищен от записи
+eng.why.cutShort msgpart lib.rs plain_io
+  en the file is incomplete
+  nl het bestand is onvolledig
+  ru файл записан не полностью
+eng.why.windowsError msgpart lib.rs plain_io
+  en Windows reported an error
+  nl Windows meldde een fout
+  ru Windows сообщила об ошибке
+eng.why.kind msgpart mf.rs plain_open
+  en Windows can't read this kind of file
+  nl Windows kan dit soort bestand niet lezen
+  ru Windows не может прочитать файлы такого типа
+eng.why.noDecoder msgpart mf.rs plain_open
+  en Windows has no decoder for it (for HEVC videos, install "HEVC Video Extensions" from the Microsoft Store)
+  nl Windows heeft er geen decoder voor (installeer voor HEVC-video's “Uitbreidingen voor HEVC-video” uit de Microsoft Store)
+  ru в Windows нет нужного декодера (для видео HEVC установите «Расширения для видео HEVC» из Microsoft Store)
+eng.why.gone msgpart mf.rs plain_open
+  en the file isn't there anymore
+  nl het bestand is er niet meer
+  ru файла больше нет
+eng.why.noRead msgpart mf.rs plain_open
+  en Windows won't allow reading it
+  nl Windows geeft geen toegang tot het bestand
+  ru Windows не разрешает прочитать файл
+eng.why.damaged msgpart mf.rs plain_open
+  en the file is damaged or incomplete
+  nl het bestand is beschadigd of onvolledig
+  ru файл поврежден или неполный
+eng.why.couldntRead msgpart mf.rs plain_open
+  en Windows couldn't read it
+  nl Windows kon het niet lezen
+  ru Windows не удалось прочитать файл
+eng.noSoundRead msg clip.rs run (ALAC sound in an MP4: Works everywhere, Send to Discord, another speed)
+  en Windows can't read this file's sound, so the copy would be silent
+  nl Windows kan het geluid van dit bestand niet lezen, dus de kopie zou geen geluid hebben
+  ru Windows не может прочитать звук этого файла, поэтому копия была бы без звука
+eng.why.noCodec msgpart photo.rs plain
+  en Windows can't open this kind of photo
+  nl Windows kan dit soort foto niet openen
+  ru в Windows нет кодека для фото этого типа
+eng.why.photoDamaged msgpart photo.rs plain
+  en the photo is damaged
+  nl de foto is beschadigd
+  ru фото повреждено
+eng.why.noWrite msgpart photo.rs plain, venc.rs plain
+  en Windows won't allow writing there
+  nl Windows staat opslaan op die plek niet toe
+  ru Windows не разрешает туда записывать
+eng.why.notThere2 msgpart photo.rs plain
+  en the file isn't there
+  nl het bestand is er niet
+  ru файла нет
+eng.why.imaging msgpart photo.rs plain
+  en Windows' imaging tools reported an error
+  nl het afbeeldingsonderdeel van Windows meldde een fout
+  ru средства обработки изображений Windows сообщили об ошибке
+eng.why.encoder msgpart venc.rs plain
+  en Windows' encoder failed
+  nl de encoder van Windows gaf een fout
+  ru сбой кодировщика Windows
+
+## What failed (clip.rs, gif.rs, photo.rs, song.rs, turn.rs, video.rs, audio.rs, venc.rs, probe.rs, mux.rs)
+eng.originalUnreadable msg clip.rs, song.rs, turn.rs
+  en The original can't be read
+  nl Het origineel kan niet worden gelezen
+  ru Не удается прочитать исходный файл
+eng.cantOpen msg clip.rs probe_length, probe.rs
+  en The file can't be opened
+  nl Het bestand kan niet worden geopend
+  ru Не удается открыть файл
+eng.cantRead msg probe.rs
+  en The file can't be read
+  nl Het bestand kan niet worden gelezen
+  ru Не удается прочитать файл
+eng.originalGone msg clip.rs run
+  en The original file isn't there anymore
+  nl Het origineel is er niet meer
+  ru Исходного файла больше нет
+eng.pickOther msg clip.rs run
+  en Pick a different name: the original can't be replaced while it is being read
+  nl Kies een andere naam: het origineel kan niet worden vervangen terwijl het wordt gelezen
+  ru Выберите другое имя: исходный файл нельзя заменить, пока он читается
+eng.emptyPart msg clip.rs run
+  en The part to save is empty: the end is before the start
+  nl De selectie is leeg: het einde ligt vóór het begin
+  ru Сохранять нечего: конец раньше начала
+eng.nothingInPart msg clip.rs build_copy, build_encode
+  en There is nothing to save
+  nl Er is niets om op te slaan
+  ru В этом фрагменте нечего сохранять
+eng.noPictures msg clip.rs copy_video
+  en There are no frames to save
+  nl Er zijn geen frames om op te slaan
+  ru В этом фрагменте видео нет кадров
+eng.tooLongFit msg clip.rs run
+  en The selection is too long ({length}) to fit in {num} MB. Make it shorter or pick a bigger size
+  nl De selectie is te lang ({length}) voor {num} MB. Maak de selectie korter of kies een hogere limiet
+  ru Фрагмент длится {length} — это слишком много для {num} МБ. Сократите его или выберите размер побольше
+eng.tooLongFit2 msg clip.rs run
+  en The selection is too long to fit in {num} MB. Make it shorter or pick a bigger size
+  nl De selectie is te lang voor {num} MB. Maak de selectie korter of kies een hogere limiet
+  ru Фрагмент слишком длинный для {num} МБ. Сократите его или выберите размер побольше
+eng.keptBigger msg clip.rs run
+  en It can't be made small enough for {num} MB. Make the selection shorter or pick a bigger size
+  nl Het bestand past niet in {num} MB. Maak de selectie korter of kies een hogere limiet
+  ru Не удалось уложиться в {num} МБ. Сократите фрагмент или выберите размер побольше
+eng.encoderFile msg clip.rs encode_piece
+  en The encoder's file can't be read
+  nl Het bestand van de encoder kan niet worden gelezen
+  ru Не удается прочитать временный файл
+eng.existing msg clip.rs, gif.rs, photo.rs, song.rs
+  en The file that is already there can't be replaced
+  nl Het bestaande bestand kan niet worden vervangen
+  ru Не удается заменить уже существующий файл
+eng.putInPlace msg clip.rs write_out, song.rs
+  en The new file can't be saved under that name
+  nl Het nieuwe bestand kan niet onder die naam worden opgeslagen
+  ru Не удается сохранить новый файл
+eng.notMp4 msg clip.rs run
+  en this isn't an MP4 or MOV file inside, so it can't be copied piece by piece
+  nl dit is geen echt MP4- of MOV-bestand, dus het kan niet rechtstreeks worden gekopieerd
+  ru это не файл MP4 или MOV, поэтому фрагмент нельзя скопировать без перекодирования
+eng.gifMinute msg gif.rs make
+  en A GIF can be a minute long at most (longer ones get huge): move the handles closer together
+  nl Een GIF mag hoogstens een minuut duren: zet de grepen dichter bij elkaar
+  ru GIF может длиться не больше минуты: сдвиньте края выделенного фрагмента ближе друг к другу
+eng.gifCant msg gif.rs make
+  en The GIF can't be made
+  nl De GIF kan niet worden gemaakt
+  ru Не удается создать GIF
+eng.noPicturesRead msg gif.rs, video.rs
+  en No frames could be read from this part of the video
+  nl Er konden geen frames uit dit deel van de video worden gelezen
+  ru Не удалось прочитать кадры из этого фрагмента видео
+eng.gifWriteFailed msg gif.rs make
+  en Writing the GIF failed
+  nl Het schrijven van de GIF is mislukt
+  ru Не удалось записать GIF
+eng.gifPlace msg gif.rs make
+  en The GIF can't be saved under that name
+  nl De GIF kan niet onder die naam worden opgeslagen
+  ru Не удается сохранить GIF
+eng.photoType msg photo.rs run_photo
+  en Windows can't save this file type (JPG, PNG, BMP and TIFF can be saved)
+  nl Windows kan dit bestandstype niet opslaan (JPG, PNG, BMP en TIFF wel)
+  ru Windows не может сохранить этот тип файла (можно JPG, PNG, BMP и TIFF)
+eng.photoSave msg photo.rs run_photo
+  en The photo couldn't be saved
+  nl De foto kon niet worden opgeslagen
+  ru Не удалось сохранить фото
+eng.photoCheck msg photo.rs run_photo
+  en The new photo wasn't saved correctly
+  nl De nieuwe foto is niet goed opgeslagen
+  ru Новое фото оказалось повреждено и не сохранено
+eng.photoPlace msg photo.rs run_photo
+  en The new photo can't be saved under that name
+  nl De nieuwe foto kan niet onder die naam worden opgeslagen
+  ru Не удается сохранить новое фото
+eng.songWrite msg song.rs write_all, wav_copy
+  en The new file can't be written
+  nl Het nieuwe bestand kan niet worden geschreven
+  ru Не удается записать новый файл
+eng.songExt msg song.rs try_cut
+  en Only a part of a .{ext} file can be saved as .{ext2}: name the new file .m4a
+  nl Alleen een deel van een .{ext}-bestand kan als .{ext2} worden opgeslagen: noem het nieuwe bestand .m4a
+  ru Как .{ext2} можно сохранить только фрагмент файла .{ext}: выберите для нового файла расширение .m4a
+eng.songInside msg song.rs try_cut
+  en The original is {kind} inside: its part can be saved as .{ext} or as .m4a, not as .{want}
+  nl Het origineel is eigenlijk {kind}: een deel ervan kan als .{ext} of .m4a worden opgeslagen, niet als .{want}
+  ru Звук в исходном файле — {kind}: фрагмент можно сохранить как .{ext} или .m4a, но не как .{want}
+eng.soundOff msg song.rs try_cut, wav_new
+  en There is nothing to save: the sound is switched off
+  nl Er is niets om op te slaan: het geluid staat uit
+  ru Сохранять нечего: звук отключен
+eng.songM4a msg song.rs try_cut
+  en {why}: name the new file .m4a
+  nl {why}: noem het nieuwe bestand .m4a
+  ru {why}: выберите для нового файла расширение .m4a
+eng.songStay msg song.rs try_cut
+  en At another speed or volume the song can't stay {kind}: name the new file .m4a
+  nl Met een andere snelheid of een ander volume kan het nummer geen {kind} blijven: noem het nieuwe bestand .m4a
+  ru При другой скорости или громкости композицию нельзя сохранить как {kind}: выберите для нового файла расширение .m4a
+eng.flacCut msg song.rs try_cut
+  en This FLAC file can't be cut as it is ({why}): name the new file .m4a
+  nl Dit FLAC-bestand kan niet zo worden geknipt ({why}): noem het nieuwe bestand .m4a
+  ru Этот файл FLAC нельзя обрезать без перекодирования ({why}): выберите для нового файла расширение .m4a
+eng.mp3Cut msg song.rs try_cut
+  en This MP3 can't be cut as it is ({why}): name the new file .m4a
+  nl Deze MP3 kan niet zo worden geknipt ({why}): noem het nieuwe bestand .m4a
+  ru Этот MP3 нельзя обрезать без перекодирования ({why}): выберите для нового файла расширение .m4a
+eng.noSoundPart msg song.rs, flac.rs cut
+  en There is no sound in this part of the song
+  nl Er is geen geluid in dit deel van het nummer
+  ru В этой части композиции нет звука
+eng.wavShort msg song.rs wav_open
+  en This WAV file is cut short
+  nl Dit WAV-bestand is onvolledig
+  ru Этот файл WAV записан не полностью
+eng.wavNotPlain msg song.rs wav_open
+  en This isn't a plain WAV file
+  nl Dit is geen gewoon WAV-bestand
+  ru Этот вид файлов WAV не поддерживается
+eng.wavNoSamples msg song.rs wav_open
+  en This WAV file has no samples
+  nl Dit WAV-bestand heeft geen samples
+  ru В этом файле WAV нет звука
+eng.wavLayout msg song.rs wav_open
+  en This WAV file's layout can't be read
+  nl De indeling van dit WAV-bestand kan niet worden gelezen
+  ru Не удается прочитать структуру этого файла WAV
+eng.wavNotPlainSamples msg song.rs wav_open
+  en This WAV file doesn't hold plain samples
+  nl Dit WAV-bestand bevat geen gewone samples
+  ru Формат звука в этом файле WAV не поддерживается
+eng.wav4gb msg song.rs wav_copy, wav_new
+  en This part is over 4 GB: too big for a WAV file
+  nl Dit deel is groter dan 4 GB: te groot voor een WAV-bestand
+  ru Фрагмент больше 4 ГБ: слишком велик для WAV
+eng.turnCant msg turn.rs write_turn
+  en The video can't be changed
+  nl De video kan niet worden gewijzigd
+  ru Не удается изменить видео
+eng.turnNoHeader msg turn.rs write_turn
+  en This kind of video file can't be saved rotated
+  nl Dit soort videobestand kan niet gedraaid worden opgeslagen
+  ru В видеофайле этого типа нельзя сохранить поворот
+eng.turnCopy msg turn.rs save_turn
+  en The rotated copy can't be made
+  nl De gedraaide kopie kan niet worden gemaakt
+  ru Не удается создать повернутую копию
+eng.turnCheck msg turn.rs save_turn
+  en The new file wasn't saved correctly, so the original wasn't changed
+  nl Het nieuwe bestand is niet goed opgeslagen, dus het origineel is niet gewijzigd
+  ru Новый файл оказался поврежден, исходный файл не изменен
+eng.turnInUse msg turn.rs swap_in
+  en The original is in use, so nothing was changed
+  nl Het origineel is in gebruik, dus er is niets gewijzigd
+  ru Исходный файл занят, поэтому ничего не изменено
+eng.turnBack msg turn.rs swap_in
+  en The new file couldn't replace the original, so the original was put back
+  nl Het nieuwe bestand kon het origineel niet vervangen (het origineel is teruggezet)
+  ru Не удалось заменить исходный файл новым, исходный остался на месте
+eng.turnNotBack msg turn.rs swap_in
+  en The new file couldn't take the original's place; the original is now called {name}
+  nl Het nieuwe bestand kon het origineel niet vervangen; het origineel heet nu {name}
+  ru Не удалось заменить исходный файл новым; исходный файл теперь называется {name}
+eng.soundUnread msg audio.rs mix_range
+  en The sound can't be read
+  nl Het geluid kan niet worden gelezen
+  ru Не удается прочитать звук
+eng.soundDecode msg audio.rs mix_range
+  en Windows can't decode this file's sound (track {num})
+  nl Windows kan het geluid van dit bestand niet decoderen (spoor {num})
+  ru Windows не может декодировать звук этого файла (дорожка {num})
+eng.jumpFailed msg audio.rs, video.rs
+  en Jumping to the start of the part failed
+  nl Springen naar het begin van de selectie is mislukt
+  ru Не удалось перейти к началу фрагмента
+eng.soundReadFailed msg audio.rs mix_range
+  en The sound couldn't be read. The file may be damaged
+  nl Het geluid kan niet worden gelezen. Misschien is het bestand beschadigd
+  ru Не удалось прочитать звук. Возможно, файл поврежден
+eng.aacStart msg audio.rs new
+  en Windows' AAC sound encoder couldn't start
+  nl De AAC-geluidsencoder van Windows kon niet starten
+  ru Не удалось запустить кодировщик звука AAC в Windows
+eng.soundEncode msg audio.rs feed
+  en Encoding the sound failed
+  nl Het coderen van het geluid is mislukt
+  ru Сбой кодирования звука
+eng.mfStart msg mf.rs startup
+  en Windows' video tools (Media Foundation) couldn't start
+  nl De video-onderdelen van Windows (Media Foundation) konden niet starten
+  ru Не удалось запустить видеокомпоненты Windows (Media Foundation)
+eng.videoOpen msg mf.rs open
+  en The video can't be opened
+  nl De video kan niet worden geopend
+  ru Не удается открыть видео
+eng.soundOnly msg mf.rs open
+  en This file has no picture (it is sound only)
+  nl Dit bestand heeft geen beeld (alleen geluid)
+  ru В этом файле нет изображения (только звук)
+eng.encoderStart msg venc.rs new
+  en The video encoder couldn't start
+  nl De video-encoder kon niet starten
+  ru Не удалось запустить видеокодировщик
+eng.encoderBuffers msg venc.rs target
+  en The video encoder ran out of picture buffers
+  nl De video-encoder heeft geen beeldbuffers meer
+  ru Видеокодировщику не хватило памяти для кадров
+eng.encodeFailed msg venc.rs write
+  en Encoding the video failed
+  nl Het coderen van de video is mislukt
+  ru Сбой кодирования видео
+eng.finishFailed msg venc.rs finish
+  en Finishing the video failed
+  nl Het afronden van de video is mislukt
+  ru Не удалось завершить запись видео
+eng.noD3d msg video.rs pump
+  en This PC's graphics card can't be used for video (no Direct3D 11 video device)
+  nl De videokaart van deze pc kan geen video verwerken (geen Direct3D 11-videoapparaat)
+  ru Видеокарту этого компьютера нельзя использовать для видео (нет видеоустройства Direct3D 11)
+eng.videoReadFailed msg video.rs pump
+  en The video couldn't be read. The file may be damaged
+  nl De video kan niet worden gelezen. Misschien is het bestand beschadigd
+  ru Не удалось прочитать видео. Возможно, файл поврежден
+eng.gpuCant msg video.rs pump
+  en The graphics card can't process this video
+  nl De videokaart kan deze video niet verwerken
+  ru Видеокарта не может обработать это видео
+eng.gpuRoom msg video.rs pump
+  en The graphics card doesn't have enough memory for this video
+  nl De videokaart heeft te weinig geheugen voor deze video
+  ru На видеокарте не хватает памяти для этого видео
+eng.sizeChanges msg video.rs pump
+  en The picture size changes partway through this video, so it can't be saved
+  nl Het beeldformaat verandert halverwege deze video; zo'n video kan niet worden opgeslagen
+  ru В этом видео меняется размер кадра, такие видео сохранить нельзя
+eng.neverReached msg video.rs pump
+  en Reading the video failed (it never reached the part to save)
+  nl Het lezen van de video is mislukt (de selectie is niet bereikt)
+  ru Не удалось прочитать видео до нужного фрагмента
+eng.gpuCopy msg video.rs pump
+  en Copying a picture on the graphics card failed
+  nl Het kopiëren van een frame op de videokaart is mislukt
+  ru Сбой копирования кадра на видеокарте
+eng.gpuProcess msg video.rs pump
+  en Processing a picture on the graphics card failed
+  nl Het verwerken van een frame op de videokaart is mislukt
+  ru Сбой обработки кадра на видеокарте
+eng.gpuRoomPictures msg video.rs begin
+  en The graphics card doesn't have enough memory for the frames
+  nl De videokaart heeft te weinig geheugen voor de frames
+  ru На видеокарте не хватает памяти для кадров
+eng.gpuReadBack msg video.rs emit
+  en Reading a picture back from the graphics card failed
+  nl Het teruglezen van een frame van de videokaart is mislukt
+  ru Сбой чтения кадра с видеокарты
+eng.mp3None msg mp3.rs open
+  en no MP3 sound found in this file
+  nl geen MP3-geluid gevonden in dit bestand
+  ru в этом файле не найден звук MP3
+eng.notFlac msg flac.rs open
+  en not a FLAC file
+  nl geen FLAC-bestand
+  ru это не файл FLAC
+eng.flacHeader msg flac.rs open
+  en the FLAC file's header is cut short
+  nl de header van het FLAC-bestand is onvolledig
+  ru заголовок файла FLAC неполный
+eng.muxOriginal msg mux.rs write
+  en the original can't be read ({why})
+  nl het origineel kan niet worden gelezen ({why})
+  ru не удается прочитать исходный файл ({why})
+eng.muxNew msg mux.rs write
+  en the new file can't be made
+  nl het nieuwe bestand kan niet worden gemaakt
+  ru не удается создать новый файл
+eng.muxWrite msg mux.rs write
+  en writing the new file failed
+  nl het schrijven van het nieuwe bestand is mislukt
+  ru сбой записи нового файла
+eng.muxRead msg mux.rs write
+  en reading the original failed
+  nl het lezen van het origineel is mislukt
+  ru сбой чтения исходного файла
+eng.stopped msg lib.rs wait
+  en The job stopped unexpectedly
+  nl De taak is onverwacht gestopt
+  ru Задача неожиданно остановилась
+
+## Progress steps (shown in the editor card, lower-cased: "{what}: {step} 45%")
+eng.step.sound msg clip.rs build_copy, build_encode
+  en Sound
+  nl Geluid
+  ru Звук
+eng.step.writing msg clip.rs write_out
+  en Writing the file
+  nl Bestand schrijven
+  ru Запись файла
+eng.step.startOfClip msg clip.rs build_copy
+  en Encoding the start of the clip
+  nl Begin van het fragment coderen
+  ru Кодирование начала фрагмента
+eng.step.fit msg clip.rs run
+  en Making it fit in {num} MB
+  nl Passend maken voor {num} MB
+  ru Уменьшение до {num} МБ
+eng.step.fitAgain msg clip.rs run
+  en Adjusting the size (try {num})
+  nl Grootte aanpassen (poging {num})
+  ru Подбор размера (попытка {num})
+eng.step.compatible msg clip.rs run
+  en Making a compatible copy
+  nl Compatibele kopie maken
+  ru Создание совместимой копии
+eng.step.smaller msg clip.rs run
+  en Saving a smaller clip
+  nl Kleiner fragment opslaan
+  ru Сохранение уменьшенного фрагмента
+eng.step.cropping msg clip.rs run
+  en Cropping
+  nl Bijsnijden
+  ru Кадрирование
+eng.step.clip msg clip.rs run
+  en Saving the clip
+  nl Fragment opslaan
+  ru Сохранение фрагмента
+eng.step.gif msg gif.rs make
+  en Making GIF
+  nl GIF maken
+  ru Создание GIF
+eng.step.song msg song.rs try_cut
+  en Saving the part of the song
+  nl Deel van het nummer opslaan
+  ru Сохранение фрагмента композиции
+eng.putInPlaceKept msg lib.rs put_in_place (4d review)
+  en The new file can't be saved under that name, so it was kept as {name}
+  nl Het nieuwe bestand kan niet onder die naam worden opgeslagen en is bewaard als {name}
+  ru Не удается сохранить новый файл под выбранным именем; он сохранен как {name}

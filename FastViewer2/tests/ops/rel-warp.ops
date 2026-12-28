@@ -1,0 +1,8 @@
+wait 2
+grab warp
+expect gpu ~ /ok/warp
+press right
+wait 1
+grab next
+expect gpu ~ /ok/warp
+end

@@ -1,0 +1,4 @@
+wait 3
+grab gif
+expect peak < 400
+end

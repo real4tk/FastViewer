@@ -1,0 +1,230 @@
+# Settings > About: "Your stats", the health log row and "Copy diagnostics" (FastViewer2-health, built ahead 5 Dec;
+# the place column names the functions in FastViewer2-health\app-preview\src\viewer_about.rs, where they are built).
+# The diagnostics text itself stays English on purpose (pasted into a bug report for the developer, like the error report).
+# Tiles: a big value (fvlang::fmt or the stat.time.* formats) above a short label; plural labels are chosen by the
+# value with tn(key, n, &[]) and carry no {n} (the number is the big value above them);
+# stat.busiest is the one exception: its big value is the date (fvlang::fmt::date), its label carries the count.
+
+## Your stats
+about.stats row viewer_about.rs stats_block
+  en Your stats
+  nl Jouw statistieken
+  ru Ваша статистика
+about.stats.words words viewer_about.rs stats_block
+  en stats statistics fun wrapped files opened hours watched streak days
+  nl statistieken stats leuk overzicht bestanden geopend uren gekeken reeks dagen
+  ru статистика итоги файлы открыто часы просмотр подряд дни
+about.stats.since desc viewer_about.rs stats_block
+  en Since {date} · only on this PC, never sent
+  nl Sinds {date} · alleen op deze pc, nooit verstuurd
+  ru С {date} · только на этом компьютере, никуда не отправляется
+about.stats.empty desc viewer_about.rs stats_block
+  en Your stats show up here once you've opened a few files.
+  nl Je statistieken verschijnen hier zodra je een paar bestanden hebt geopend.
+  ru Статистика появится здесь, когда вы откроете несколько файлов.
+about.stats.off desc viewer_about.rs stats_block
+  en The health log is off, so nothing new is counted.
+  nl Het prestatielogboek staat uit, dus er komt niets bij.
+  ru Журнал работы отключен, поэтому ничего нового не учитывается.
+about.stats.more btn viewer_about.rs stats_block
+  en Show all
+  nl Alles tonen
+  ru Показать все
+about.stats.less btn viewer_about.rs stats_block
+  en Show less
+  nl Minder tonen
+  ru Свернуть
+about.stats.counting desc viewer_about.rs stats_block (while stats() runs on its thread, usually a few ms)
+  en Counting…
+  nl Tellen…
+  ru Подсчет…
+
+## The tiles (big value + label)
+stat.files label viewer_about.rs tiles
+  en.one file opened
+  en.other files opened
+  nl.one bestand geopend
+  nl.other bestanden geopend
+  ru.one файл открыт
+  ru.few файла открыто
+  ru.many файлов открыто
+stat.watched label viewer_about.rs tiles
+  en watched and listened to
+  nl gekeken en geluisterd
+  ru просмотра и прослушивания
+stat.longest label viewer_about.rs tiles
+  en.one day in a row, your record
+  en.other days in a row, your record
+  nl.one dag op rij, je record
+  nl.other dagen op rij, je record
+  ru.one день подряд, ваш рекорд
+  ru.few дня подряд, ваш рекорд
+  ru.many дней подряд, ваш рекорд
+stat.current label viewer_about.rs tiles
+  en.one day in a row so far
+  en.other days in a row so far
+  nl.one dag op rij tot nu toe
+  nl.other dagen op rij tot nu toe
+  ru.one день подряд на сегодня
+  ru.few дня подряд на сегодня
+  ru.many дней подряд на сегодня
+stat.photos label viewer_about.rs tiles
+  en.one photo
+  en.other photos
+  nl.one foto
+  nl.other foto's
+  ru.one фото
+  ru.few фото
+  ru.many фото
+stat.videos label viewer_about.rs tiles
+  en.one video
+  en.other videos
+  nl.one video
+  nl.other video's
+  ru.one видео
+  ru.few видео
+  ru.many видео
+stat.songs label viewer_about.rs tiles
+  en.one song
+  en.other songs
+  nl.one nummer
+  nl.other nummers
+  ru.one композиция
+  ru.few композиции
+  ru.many композиций
+stat.switches label viewer_about.rs tiles
+  en.one switch between files
+  en.other switches between files
+  nl.one keer van bestand gewisseld
+  nl.other keer van bestand gewisseld
+  ru.one переключение между файлами
+  ru.few переключения между файлами
+  ru.many переключений между файлами
+stat.blink label viewer_about.rs tiles
+  en of them faster than a blink
+  nl daarvan sneller dan een oogwenk
+  ru из них быстрее, чем моргнуть глазом
+  note The big value is a percentage (fmt::percent) of all switches shown within 100 ms; a blink takes 100-400 ms.
+stat.topFolder label viewer_about.rs tiles
+  en most-watched folder, {time}
+  nl meest bekeken map, {time}
+  ru самая просматриваемая папка, {time}
+  note The big value is the folder's own name (cut with "…" when long); {time} is stat.time.*.
+stat.topFile label viewer_about.rs tiles
+  en most-watched file, {time}
+  nl meest bekeken bestand, {time}
+  ru самый просматриваемый файл, {time}
+stat.clips label viewer_about.rs tiles
+  en.one clip saved
+  en.other clips saved
+  nl.one fragment opgeslagen
+  nl.other fragmenten opgeslagen
+  ru.one фрагмент сохранен
+  ru.few фрагмента сохранено
+  ru.many фрагментов сохранено
+stat.gifs label viewer_about.rs tiles
+  en.one GIF made
+  en.other GIFs made
+  nl.one GIF gemaakt
+  nl.other GIF's gemaakt
+  ru.one GIF-файл создан
+  ru.few GIF-файла создано
+  ru.many GIF-файлов создано
+stat.space label viewer_about.rs tiles
+  en saved with Smaller file
+  nl bespaard met Kleiner bestand
+  ru сэкономлено функцией «Уменьшить файл»
+  note The big value is fmt::size of the bytes saved; Smaller file = trim.smaller.
+stat.faster label viewer_about.rs tiles
+  en saved by watching faster
+  nl bespaard door sneller te kijken
+  ru сэкономлено ускоренным просмотром
+stat.busiest label viewer_about.rs tiles
+  en.one busiest day, {n} file
+  en.other busiest day, {n} files
+  nl.one drukste dag, {n} bestand
+  nl.other drukste dag, {n} bestanden
+  ru.one самый активный день, {n} файл
+  ru.few самый активный день, {n} файла
+  ru.many самый активный день, {n} файлов
+  note The big value is fmt::date_short of the day.
+stat.hour label viewer_about.rs tiles
+  en your busiest hour
+  nl je drukste uur
+  ru ваш самый активный час
+stat.hourNight label viewer_about.rs tiles (the busiest hour is 22:00-4:00)
+  en night owl: your busiest hour
+  nl nachtbraker: je drukste uur
+  ru сова: ваш самый активный час
+stat.hourMorning label viewer_about.rs tiles (the busiest hour is 5:00-8:00)
+  en early bird: your busiest hour
+  nl vroege vogel: je drukste uur
+  ru жаворонок: ваш самый активный час
+stat.days label viewer_about.rs tiles
+  en.one day with FastViewer
+  en.other days with FastViewer
+  nl.one dag met FastViewer
+  nl.other dagen met FastViewer
+  ru.one день с FastViewer
+  ru.few дня с FastViewer
+  ru.many дней с FastViewer
+stat.time.hm fmt viewer_about.rs time_text
+  en {h} h {m} min
+  nl {h} u {m} min
+  ru {h} ч {m} мин
+stat.time.h fmt viewer_about.rs time_text
+  en {h} h
+  nl {h} u
+  ru {h} ч
+stat.time.m fmt viewer_about.rs time_text
+  en {m} min
+  nl {m} min
+  ru {m} мин
+stat.hourValue fmt viewer_about.rs tiles
+  en {h}:00
+  nl {h}:00
+  ru {h}:00
+  note 24-hour time in every language (the user's decision, 4 Dec).
+
+## Health log and Copy diagnostics
+health.keep row viewer_about.rs health_rows
+  en Keep a health log
+  nl Prestatielogboek bijhouden
+  ru Вести журнал работы
+health.keep.desc desc viewer_about.rs health_rows
+  en Notes how fast FastViewer runs, for Your stats and Copy diagnostics. It stays on this PC and is never sent.
+  nl Houdt bij hoe snel FastViewer werkt, voor Jouw statistieken en Diagnose kopiëren. Het logboek blijft op deze pc en wordt nooit verstuurd.
+  ru Записывает, как быстро работает FastViewer, для статистики и диагностики. Журнал остается на этом компьютере и никуда не отправляется.
+health.keep.words words viewer_about.rs health_rows
+  en health log diagnostics speed performance stats privacy
+  nl prestatielogboek diagnose snelheid prestaties statistieken privacy
+  ru журнал работы диагностика скорость производительность статистика конфиденциальность
+about.errors row viewer_about.rs error_card
+  en Error report
+  nl Foutrapport
+  ru Отчет об ошибках
+  note The card fvsystem's HANDOFF asks phase 4d to build (its summary is sys.noErrors / sys.errors); "Copy diagnostics" sits beside "Copy error report" in it.
+about.copyErrorReport btn viewer_about.rs error_card
+  en Copy error report
+  nl Foutrapport kopiëren
+  ru Копировать отчет
+about.copyErrorReport.tip tip viewer_about.rs error_card
+  en Copies the errors of the last 30 days for a bug report (names of your files left out)
+  nl Kopieert de fouten van de afgelopen 30 dagen om een probleem te melden (zonder bestandsnamen)
+  ru Копирует ошибки за последние 30 дней для отправки разработчику (без имен ваших файлов)
+diag.copy btn viewer_about.rs error_card
+  en Copy diagnostics
+  nl Diagnose kopiëren
+  ru Копировать диагностику
+diag.copy.tip tip viewer_about.rs error_card
+  en Copy how FastViewer ran this week, for a bug report. No file names.
+  nl Kopieert hoe FastViewer deze week werkte, om een probleem te melden. Zonder bestandsnamen.
+  ru Копирует сведения о работе FastViewer на этом компьютере за неделю для отправки разработчику (без имен файлов)
+diag.copied toast viewer_about.rs error_card
+  en Diagnostics copied. Paste them into your bug report.
+  nl Diagnose gekopieerd. Plak die in je bericht.
+  ru Диагностика скопирована. Вставьте ее в сообщение об ошибке.
+about.copied toast viewer_about.rs error_card
+  en Error report copied. Paste it into your bug report.
+  nl Foutrapport gekopieerd. Plak het in je bericht.
+  ru Отчет об ошибках скопирован. Вставьте его в сообщение об ошибке.

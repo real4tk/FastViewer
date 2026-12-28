@@ -1,0 +1,4 @@
+wait 1
+vol 0.3
+wait 1.5
+end

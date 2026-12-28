@@ -1,0 +1,7 @@
+[package]
+name = "fvhealth"
+version = "0.1.0"
+edition = "2024"
+description = "FastViewer 2.0's health log (real-use measurements, only on this PC) and fun stats"
+
+[dependencies]

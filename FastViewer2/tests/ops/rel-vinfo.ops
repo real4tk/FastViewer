@@ -1,0 +1,7 @@
+ready
+act info
+wait 9
+step 1
+wait 2.5
+inforows
+end

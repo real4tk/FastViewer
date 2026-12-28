@@ -1,0 +1,195 @@
+﻿FastViewer 2.0.0 - a fast photo, video and music viewer for Windows 10 and 11
+======================================================================
+
+You don't have to install anything: FastViewer.exe is the whole program.
+"What's new.txt" lists what changed.
+
+Coming from FastViewer 1.33? You don't have to do anything. 2.0 is in the same place and uses your settings, your
+look, your places in videos and your recent files. Your old version is in the "FastViewer 1.x" folder next to
+FastViewer.exe. To go back: Settings > Updates > "Go back to FastViewer 1.33" (or read "How to go back.txt" in
+that folder).
+
+1. Put FastViewer.exe in a folder where it can stay (for example Documents\FastViewer).
+   Don't run it straight from the zip. When there is a new version, FastViewer offers it when it starts; it only
+   updates when you click Update now. Your settings are kept.
+
+2. The first time you open it, Windows may say "Windows protected your PC".
+   It says that because FastViewer isn't signed.
+   Click "More info", then "Run anyway".
+
+3. To open your photos and videos with it when you double-click them:
+   Settings > Default app > "Show FastViewer in Open with" > Add. Then "Make FastViewer the default" >
+   Open Default apps, and pick FastViewer there (on Windows 10: click Photo viewer, Video player and Music player
+   and pick FastViewer for each).
+   (Or start FastViewer.exe on its own: the welcome screen has "Make FastViewer my default viewer", which does
+   the same.) The welcome screen also shows the files you opened last: click one to open it, right-click it to
+   remove it from the list ("Clear recent" empties the list).
+
+Looks
+  "..." at the top > Settings > Appearance picks a look: Halo (dark floating bars), Ink (bold and solid),
+  Liquid Glass, Neutral, Photos, Clean or Midnight, dark or light. "Glass" there sets how clear or
+  frosted the bars and menus are. Custom look lets you make your own (colors, font,
+  corners, motion) and share it as a .fvlook file; drop someone's .fvlook on the window to try it.
+  "Language" on the same page: English, Dutch or Russian.
+
+Your own buttons
+  Settings > Buttons > "Arrange the bars": drag the bars to where you want them, and drag buttons in or out.
+  Right-click a bar or a button for more; "Reset all bars" puts everything back. Or choose the buttons
+  in the list on that page. A button you remove still works with its key and in the "..." menu.
+
+Moving things
+  Drag the picture or the video to move the window. In full screen, drag the top bar to take the window out of it.
+  Hold the mouse still on a video for 2x speed.
+  I shows File info. Press I again to close it, or drag it to the right.
+  Click a value in it to copy it. Click the time on the right of the video bar to see how much is left.
+  Drop a subtitle file on a video to use it. Press Esc while you drag the time bar to go back to
+  where you were.
+
+Mini player
+  Ctrl + M (or the Mini player button at the top) shows just the video in a small
+  window that stays on top of everything. It takes the shape of the video.
+  Drag the video to move it, drag the edges to resize, double-click or Esc to go back.
+
+Trimming a video
+  Ctrl + T (or video "..." > Trim) shows the video as a filmstrip with a handle at each end.
+  Drag the handles to the part you want to keep: the video shows the frame under the handle.
+  Hold a handle still while dragging and the strip zooms in until each picture is one frame,
+  so you can pick the exact first and last frame with the mouse. Let go to zoom back out.
+  "Play selection" plays just that part; "Save clip" saves it as a new video. That is quick and keeps the
+  quality, because most of the video is copied.
+  "Replace original" keeps just that part under the video's own name. It asks first. The clip gets the
+  original's name and dates and keeps every sound track, and the original goes to the Recycle Bin. If something
+  goes wrong, the original stays as it was. For MP4 and MOV videos.
+  The "..." on the trim bar has more: Smaller file, Compatible copy of the selection, Send to Discord (makes it fit in
+  20, 50 or 500 MB and copies it: paste it into a chat with Ctrl + V), Save without sound.
+  "Make GIF" saves the selection as an animated GIF (small, medium or large).
+  Keys: Left / Right move a handle one frame (Shift: one second), Tab picks the other handle,
+  Space plays, Enter saves, Esc cancels.
+
+Sound: game clips, loudness, files that won't play
+  A clip with several sound tracks (Medal: game and microphone apart) plays with the right mix.
+  The Sound tracks button next to the speaker (only there for such a clip) picks all tracks or only one.
+  The volume goes up to 200%. Turn the mouse wheel over the speaker or the volume slider to change it.
+  Settings > Videos and songs > "Even out volume" (on) makes loud and quiet files sound about equally loud;
+  your volume works on top of it.
+  "Sound" in the trim bar sets how loud each track is in what you save; "Keep the tracks separate" saves them
+  as they were.
+  Watching at another speed? "Keep speed" in the Save clip, Make GIF and "..." menus of the trim bar saves the
+  selection at that speed, with its sound.
+  Some downloaded videos have a mistake in their sound, so they don't play. "Make a playable copy" then makes a
+  repaired copy next to the file. The quality stays the same.
+
+Cropping a photo or video
+  C (or "..." > Crop) puts a frame over the picture. Drag its corners or sides, or drag inside it to
+  move it; Shape keeps it square, 16:9 and so on. "Save a copy" makes a new file; "Save" keeps only
+  the cropped part and moves the original to the Recycle Bin. Esc leaves without cropping.
+
+Subtitles and automatic captions
+  A subtitle file (.srt or .vtt) with the same name as the video, in the same folder, shows
+  right away. So do subtitles inside an MKV or MP4; the Subtitles menu lists every language in the file.
+  Ctrl + Left / Right: the previous / next line. Z / Shift + Z: 0.1 s earlier / later, remembered for each file.
+  Drag the subtitles up or down when they are in the way.
+  The CC button on the video bar (or the S key) switches subtitles off and on. Video "..." >
+  Subtitles > Choose subtitles picks another file. No subtitle file? "Make captions automatically" there makes
+  them from the speech, on your own PC. The first time you download 190 MB (also in Settings > Videos and
+  songs > Automatic captions). After that, it works offline.
+  "Better quality captions" in the same place is a larger, slower Whisper model (547 MB) with better results.
+  "Faster captions (Parakeet)" (about 760 MB) is about 6 times faster and knows 25 European languages; Whisper
+  does the other languages. "Caption engine" lets you choose.
+  Made captions before? Video "..." > Subtitles > Make captions again.
+  Captions in Discord: Discord doesn't show subtitle files, so the text has to be in the picture.
+  In "Send to Discord", tick "Burn in subtitles" (shown when the video has subtitles), or
+  use "Save a copy with subtitles..." in the Subtitles menu for a normal copy with the text in the picture.
+  Editing subtitles: Subtitles > Edit subtitles... (Ctrl + E). Click a line to go there, type to
+  change it, - and + move its start or end by 0.1 s (Shift: 0.5 s), "Now" sets it to the
+  current time, "Shift all" moves every line, "Add line here", "Merge with next", Delete.
+  "Save as..." makes a new .srt; your original only changes when you click Save and say yes.
+  English under the subtitles (for learning a language): Subtitles > Translate to English.
+  It starts at the line you're watching, and the English shows under the original as each line is done.
+  "Show original" and "Show English" in the same menu turn either one off. One-time download of about
+  1.2 GB (Settings > Videos and songs > English translation); a movie takes about a minute with a good
+  graphics card, about 5 to 10 minutes on the processor.
+
+Learning words from subtitles (Russian and English)
+  Point at the subtitles: the video pauses. Click a word for its meaning, grammar and examples, and the whole line
+  translated. The first time FastViewer asks to download the word dictionary (50 MB, once). After that, it works
+  offline. "Save" keeps the word with its sentence; saved words are underlined in the subtitles.
+  W (or video "..." > Subtitles > My words) shows the saved words: click one to watch its moment again,
+  or export them for Anki. "Practice" there plays the scene of a word and asks what it meant (Russian words); words
+  you know come back later, the others sooner. Settings > Videos and songs > Learning words has the languages and
+  the translation of the line, and you can turn it off there.
+
+Smoother video
+  Video "..." > Make smoother (2x or 4x the frames) saves a smoother copy next to the original, made
+  on your graphics card. One-time download of about 47 MB (Settings > Videos and songs > Smoother video).
+
+Convert a photo
+  "..." at the top > Convert to JPG / PNG makes a copy next to the original (handy for
+  .webp pictures from the web). The original stays as it is.
+
+All files
+  G (or the All files button) shows every photo and video in the folder as thumbnails, in File Explorer's order.
+  Click one to open it; arrows + Enter work too. Turn on Names to see the file names.
+  Type in the search box (Ctrl + F) to find files by name; Sort orders them by name, date, size or length.
+  Ctrl + mouse wheel makes the thumbnails bigger or smaller. Esc goes back.
+  Settings > Viewing > Thumbnail strip adds a band of small pictures above the controls.
+
+Deleted the wrong file?
+  Delete moves it to the Recycle Bin. Click "Undo" in the message that follows to get it back.
+
+Handy keys
+  Left / Right         previous / next file (instant, also for videos)
+  Mouse wheel          previous / next file (Settings > Mouse can make it zoom)
+  Space / click video  play / pause
+  Hold the mouse       on a video or song: 2x while you hold it
+  J / L                skip back / forward (length set in Settings > Videos and songs)
+  , / .                one frame back / forward
+  [  ]  \              A-B loop: set start, set end, stop
+  Ctrl + T             trim: save part of a video as a new file (or in its place), a GIF or a Discord-sized copy
+  C                    crop a photo or video
+  S                    subtitles on / off
+  Ctrl + E             edit subtitles
+  W                    My words
+  Ctrl + Shift + C     copy the video frame on screen (paste it in Discord, Paint...)
+  Up / Down            volume (up to 200%)
+  M                    mute
+  R                    repeat on / off
+  Ctrl + R             rotate right (also the rotate button at the top)
+  Ctrl + Shift + R     rotate left (or right-click the rotate button)
+  Ctrl + M             mini player
+  G                    All files
+  I                    file info
+  F or F11             full screen
+  F5                   slideshow
+  X                    shuffle
+  Delete               move to Recycle Bin
+  Ctrl + mouse wheel   zoom
+  Ctrl + N             new window
+  Ctrl + ,             Settings
+
+Settings are in the "..." menu at the top (or Ctrl + ,). The search box at the top of Settings finds any
+setting. Every action's keys can be changed in Settings > Keyboard (two keys each), and the mouse buttons
+in Settings > Mouse. Esc always goes back.
+Closing FastViewer keeps it running in the background (icon next to the clock), so files open faster
+(Settings > Speed). Right-click the icon to quit.
+Each file you open from File Explorer while FastViewer is open gets a window of its own.
+Music (.mp3 .m4a .wav .flac ...) plays too, with its album cover, title and artist. On an MP3, right-click >
+"Change cover..." to pick another cover.
+Point at FastViewer's taskbar icon for Previous / Play-Pause / Next buttons.
+File info (I) shows a video's length, frame rate and video format (H.264, HEVC...).
+Right-click a photo, video or song for a menu with everything from the "..." menus (in your order from
+Settings > Buttons). Settings > Viewing > Show picks photos, videos and/or music.
+Save windows (Save clip, GIF, crop, frames, subtitles...) open in the folder of the file you're watching.
+Rotating a video or photo is remembered; Settings > Viewing can save the rotation in the file (JPEG photos without
+losing quality, and MP4 / MOV videos).
+Playback speed (0.25x to 5x): the speed button on the video bar opens a slider; click the number for 1x.
+Other speeds keep the normal pitch; Settings > Videos and songs > "Same pitch at any speed" off makes faster
+sound higher.
+Videos continue where you left off (videos over a minute, songs over ten); the small card has "Start over".
+Don't want double-click for full screen? Settings > Mouse > "Double-click the picture".
+Choppy video? Ctrl + Shift + P shows playback stats (frames shown, skipped, late).
+Videos that don't play or get no thumbnail elsewhere: video "..." > "Make compatible copy".
+Phone videos (HEVC) and DVD videos (MPEG-2) need an extension from the Microsoft Store, same as the Photos
+app. FastViewer has a button that opens its Store page.
+Want to report a problem? Click Settings > About > Copy error report and paste it in your message.
+It has no file names in it, and FastViewer doesn't send it anywhere.

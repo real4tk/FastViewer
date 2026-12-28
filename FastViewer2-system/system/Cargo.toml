@@ -1,0 +1,12 @@
+[package]
+name = "fvsystem"
+version = "0.1.0"
+edition = "2024"
+description = "FastViewer 2.0's system parts (phase 4d): updater, default app, error report, credits. No UI."
+
+[lib]
+name = "fvsystem"
+path = "src/lib.rs"
+
+[dependencies]
+miniz_oxide = "0.8.9"

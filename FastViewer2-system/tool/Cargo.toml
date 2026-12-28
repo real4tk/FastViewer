@@ -1,0 +1,12 @@
+[package]
+name = "fvsys"
+version = "0.1.0"
+edition = "2024"
+description = "Command-line test tool for fvsystem (hidden, silent: no window, no sound device)."
+
+[[bin]]
+name = "fvsys"
+path = "src/main.rs"
+
+[dependencies]
+fvsystem = { path = "../system" }

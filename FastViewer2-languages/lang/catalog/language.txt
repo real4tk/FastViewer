@@ -1,0 +1,133 @@
+# Units, month names, date patterns and the language choice itself.
+# Format: catalog\README.txt.
+
+## The language choice (Settings > Appearance)
+set.language row viewer_settings.rs (new)
+  en Language
+  nl Taal
+  ru Язык
+set.language.words words viewer_settings.rs (new)
+  en language english dutch russian taal язык nederlands русский translate
+  nl taal nederlands engels russisch language язык english русский vertaling
+  ru язык русский английский нидерландский language taal english nederlands перевод
+  note The words always hold all three languages, so the row can be found whatever language is on.
+set.language.windows dd viewer_settings.rs (new)
+  en System ({lang})
+  nl Systeem ({lang})
+  ru Системный ({lang})
+  note {lang} = the language Windows is in, by its short own name (English, Nederlands, Русский): "Like Windows (Nederlands)". Dutch and Russian say "System" / "Системный" (as apps there do) to fit the 220-wide drop-down.
+
+## Units
+unit.bytes unit viewer.rs human_size
+  en.one {n} byte
+  en.other {n} bytes
+  nl.one {n} byte
+  nl.other {n} bytes
+  ru.one {n} байт
+  ru.few {n} байта
+  ru.many {n} байт
+unit.kb unit viewer.rs human_size, error.rs size_words
+  en {n} KB
+  nl {n} kB
+  ru {n} КБ
+  note Dutch Windows writes "kB" in File Explorer's Size column; Russian Windows writes КБ, МБ, ГБ.
+unit.mb unit viewer.rs human_size, viewer_editor.rs mb_text
+  en {n} MB
+  nl {n} MB
+  ru {n} МБ
+unit.gb unit viewer.rs human_size
+  en {n} GB
+  nl {n} GB
+  ru {n} ГБ
+unit.s unit viewer_editor.rs secs_text, viewer_settings.rs slideshow
+  en {n} s
+  nl {n} s
+  ru {n} с
+unit.fps unit viewer.rs facts_text
+  en {n} fps
+  nl {n} fps
+  ru {n} кадр/с
+unit.seconds unit viewer_settings.rs Hide controls after
+  en.one {n} second
+  en.other {n} seconds
+  nl.one {n} seconde
+  nl.other {n} seconden
+  ru.one {n} секунда
+  ru.few {n} секунды
+  ru.many {n} секунд
+  note For whole numbers; "1.5 seconds" uses unit.secondsFrac.
+unit.secondsFrac unit viewer_settings.rs Hide controls after
+  en {n} seconds
+  nl {n} seconden
+  ru {n} секунды
+  note A number with a decimal: "1.5 seconds", "1,5 seconden", "1,5 секунды" (Russian takes the genitive singular after a fraction).
+unit.pixels unit viewer.rs update_texts
+  en {size} pixels
+  nl {size} pixels
+  ru {size} пикс.
+
+## Dates and times
+fmt.date fmt fmt.rs
+  en {mon} {d}, {y}
+  nl {d} {mon} {y}
+  ru {d} {mon} {y} г.
+fmt.dateShort fmt fmt.rs
+  en {m}/{d}/{y}
+  nl {d}-{m}-{y}
+  ru {dd}.{mm}.{y}
+fmt.dateTime fmt fmt.rs
+  en {date}, {time}
+  nl {date} {time}
+  ru {date}, {time}
+fmt.dayTime fmt report.rs day_words
+  en {mon} {d} at {time}
+  nl {d} {mon} om {time}
+  ru {d} {mon} в {time}
+month.1 month
+  en Jan
+  nl jan.
+  ru янв.
+month.2 month
+  en Feb
+  nl feb.
+  ru февр.
+month.3 month
+  en Mar
+  nl mrt.
+  ru мар.
+month.4 month
+  en Apr
+  nl apr.
+  ru апр.
+month.5 month
+  en May
+  nl mei
+  ru мая
+month.6 month
+  en Jun
+  nl jun.
+  ru июн.
+month.7 month
+  en Jul
+  nl jul.
+  ru июл.
+month.8 month
+  en Aug
+  nl aug.
+  ru авг.
+month.9 month
+  en Sep
+  nl sep.
+  ru сент.
+month.10 month
+  en Oct
+  nl okt.
+  ru окт.
+month.11 month
+  en Nov
+  nl nov.
+  ru нояб.
+month.12 month
+  en Dec
+  nl dec.
+  ru дек.

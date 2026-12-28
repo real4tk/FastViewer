@@ -1,0 +1,14 @@
+[package]
+name = "fvpractice"
+version = "0.1.0"
+edition = "2024"
+description = "FastViewer 2.0's word practice: cards from the saved words, FSRS-6 scheduling, the progress file (no UI, no Windows calls)"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "fvpractice"
+path = "src/main.rs"
+
+[dependencies]

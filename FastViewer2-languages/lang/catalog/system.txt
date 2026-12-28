@@ -1,0 +1,237 @@
+# FastViewer2-system's sentences for the user (fvsys). The crate keeps writing English; the app passes what it
+# shows through fvlang::message(). The `detail` strings, logs and the error report (pasted into Discord for the
+# developer) stay English on purpose.
+# kind msg: a whole sentence message() knows; msgpart: only a filled-in part of a bigger sentence (never matched on
+# its own, so "x and y" in an unknown English sentence isn't half translated).
+
+## Updates (error.rs SysError::plain)
+sys.offline msg error.rs plain
+  en No internet connection. Check it and try again.
+  nl Geen internetverbinding. Controleer de verbinding en probeer het opnieuw.
+  ru Нет подключения к Интернету. Проверьте его и повторите попытку.
+sys.timeout msg error.rs plain
+  en GitHub didn't answer in time. Try again later.
+  nl GitHub antwoordde niet op tijd. Probeer het later opnieuw.
+  ru GitHub не ответил вовремя. Повторите попытку позже.
+sys.busy msg error.rs plain
+  en GitHub is busy right now. Try again later.
+  nl Het is nu druk op GitHub. Probeer het later opnieuw.
+  ru GitHub сейчас перегружен. Повторите попытку позже.
+sys.server msg error.rs plain
+  en GitHub had a problem (error {code}). Try again later.
+  nl GitHub gaf een fout ({code}). Probeer het later opnieuw.
+  ru На GitHub произошла ошибка ({code}). Повторите попытку позже.
+sys.secure msg error.rs plain
+  en Couldn't make a secure connection to GitHub. Check that your PC's date and time are right.
+  nl Kan geen beveiligde verbinding maken met GitHub. Controleer of de datum en tijd van je pc kloppen.
+  ru Не удалось установить защищенное подключение к GitHub. Проверьте дату и время на компьютере.
+sys.untrusted msg error.rs plain
+  en The update didn't come from FastViewer's own GitHub page, so it wasn't downloaded.
+  nl De update kwam niet van de GitHub-pagina van FastViewer en is dus niet gedownload.
+  ru Обновление пришло не со страницы FastViewer на GitHub, поэтому не скачано.
+sys.notFound msg error.rs plain
+  en No FastViewer update was found on GitHub.
+  nl Er is geen FastViewer-update gevonden op GitHub.
+  ru Обновление FastViewer на GitHub не найдено.
+sys.damaged msg error.rs plain
+  en The download was damaged, so nothing was changed. Try again.
+  nl De download was beschadigd en is dus niet geïnstalleerd. Probeer het opnieuw.
+  ru Файл обновления поврежден при скачивании, ничего не изменено. Повторите попытку.
+sys.wontRun msg error.rs plain
+  en The new version didn't start on this PC, so you still have version {version}.
+  nl De nieuwe versie startte niet op deze pc. Je houdt versie {version}.
+  ru Новая версия не запустилась на этом компьютере, поэтому осталась версия {version}.
+sys.diskFull msg error.rs plain
+  en The update needs {size} more free space on {place}. Free up some space and try again.
+  nl Voor de update is nog {size} vrije ruimte nodig op {place}. Maak ruimte vrij en probeer het opnieuw.
+  ru На диске {place} недостаточно места для обновления (нужно еще {size}). Освободите место и повторите попытку.
+  note {size} is the system's size_words ("3 MB"); message() writes it the language's way ("3 МБ").
+sys.noPermission msg error.rs plain
+  en Windows doesn't allow changing files in FastViewer's folder. Download the new zip from GitHub instead.
+  nl FastViewer mag van Windows geen bestanden in zijn eigen map wijzigen. Download de nieuwe zip van GitHub.
+  ru Windows не разрешает изменять файлы в папке FastViewer. Скачайте новый ZIP-архив с GitHub.
+sys.inUse msg error.rs plain
+  en Another app is using FastViewer's file. Close it and try again.
+  nl Een andere app gebruikt het bestand van FastViewer. Sluit die en probeer het opnieuw.
+  ru Файл FastViewer занят другим приложением. Закройте это приложение и повторите попытку.
+sys.cancelled msg error.rs plain
+  en Update canceled.
+  nl Update geannuleerd.
+  ru Обновление отменено.
+sys.registryDenied msg error.rs plain
+  en Windows didn't allow the change on this PC.
+  nl Windows staat deze wijziging op deze pc niet toe.
+  ru Windows не разрешила внести изменения на этом компьютере.
+sys.registry msg error.rs plain
+  en Windows reported an error. Try again.
+  nl Windows meldde een fout. Probeer het opnieuw.
+  ru Windows сообщила об ошибке. Повторите попытку.
+sys.io msg error.rs plain
+  en A file couldn't be written. Try again in a moment.
+  nl Een bestand kon niet worden geschreven. Probeer het zo opnieuw.
+  ru Не удалось записать файл. Повторите попытку чуть позже.
+sys.other msg error.rs plain
+  en Something went wrong. Try again in a moment.
+  nl Er is iets misgegaan. Probeer het zo opnieuw.
+  ru Произошла ошибка. Повторите попытку чуть позже.
+
+## Default app (assoc.rs)
+sys.removed msg assoc.rs UnregisterReport::plain
+  en {name} was removed from Open with and Default apps.
+  nl {name} is verwijderd uit Openen met en Standaard-apps.
+  ru Приложение {name} убрано из списков «Открыть с помощью» и «Приложения по умолчанию».
+sys.removedAsk msg assoc.rs UnregisterReport::plain
+  en {name} was removed from Open with and Default apps. Windows will ask which app to use the next time you open {types} files.
+  nl {name} is verwijderd uit Openen met en Standaard-apps. Windows vraagt welke app je wilt gebruiken als je weer {types}-bestanden opent.
+  ru Приложение {name} убрано из списков «Открыть с помощью» и «Приложения по умолчанию». При следующем открытии файлов {types} Windows спросит, какое приложение использовать.
+sys.hint11 msg assoc.rs default_apps_hint
+  en In Windows' Settings, set {name} as the default for the file types you want.
+  nl Stel {name} in de instellingen van Windows in als standaard-app voor de bestandstypen die je wilt.
+  ru В параметрах Windows назначьте {name} по умолчанию для нужных типов файлов.
+sys.hint10 msg assoc.rs default_apps_hint
+  en In Windows' Default apps, click Photo viewer, Video player and Music player and pick {name}.
+  nl Klik in Standaard-apps van Windows op Fotoviewer, Videospeler en Muziekspeler en kies {name}.
+  ru В разделе Windows «Приложения по умолчанию» выберите {name} для пунктов «Просмотр фотографий», «Видеопроигрыватель» и «Музыкальный проигрыватель».
+sys.noDefaultApps msg assoc.rs open_default_apps
+  en Windows didn't open Default apps ({why})
+  nl Windows heeft Standaard-apps niet geopend ({why})
+  ru Не удалось открыть «Приложения по умолчанию» Windows ({why})
+sys.list msgpart assoc.rs list_words
+  en {list} and {last}
+  nl {list} en {last}
+  ru {list} и {last}
+sys.listMore msgpart assoc.rs list_words
+  en {list} and {n} more
+  nl {list} en nog {n}
+  ru {list} и еще {n}
+sys.appDescription win assoc.rs for_exe
+  en A fast photo, video and music viewer
+  nl Een snelle viewer voor foto's, video's en muziek
+  ru Быстрый просмотр фото, видео и музыки
+  note Written into the registry when FastViewer registers; Windows shows it in Default apps. The registering code takes the language in use at that moment.
+
+## Error summary (report.rs) on the About page
+sys.noErrors msg report.rs summary
+  en No errors in the last 30 days.
+  nl Geen fouten in de afgelopen 30 dagen.
+  ru За последние 30 дней ошибок нет.
+sys.errors msg report.rs summary
+  en.one {n} error in the last 30 days, the last on {day}.
+  en.other {n} errors in the last 30 days, the last on {day}.
+  nl.one {n} fout in de afgelopen 30 dagen, de laatste op {day}.
+  nl.other {n} fouten in de afgelopen 30 dagen, de laatste op {day}.
+  ru.one {n} ошибка за последние 30 дней, последняя — {day}.
+  ru.few {n} ошибки за последние 30 дней, последняя — {day}.
+  ru.many {n} ошибок за последние 30 дней, последняя — {day}.
+  note {day} is the system's "30 Nov at 14:05"; message() writes it as "30 nov. om 14:05" / "30 нояб. в 14:05".
+
+## Credits (credits.rs) on the About page
+credit.captions msgpart credits.rs
+  en Automatic captions
+  nl Automatische ondertiteling
+  ru Автоматические субтитры
+credit.whisper msgpart credits.rs
+  en Whisper by OpenAI, run by whisper.cpp
+  nl Whisper van OpenAI, uitgevoerd door whisper.cpp
+  ru Whisper от OpenAI, работает через whisper.cpp
+credit.faster msgpart credits.rs
+  en Faster captions
+  nl Snellere ondertiteling
+  ru Быстрые субтитры
+credit.parakeet msgpart credits.rs
+  en Parakeet TDT 0.6B v3 by NVIDIA, used as the GGUF Q8_0 conversion by handy-computer (changed: converted and made smaller), run by transcribe.cpp (MIT)
+  nl Parakeet TDT 0.6B v3 van NVIDIA, gebruikt als de GGUF Q8_0-conversie van handy-computer (gewijzigd: geconverteerd en verkleind), uitgevoerd door transcribe.cpp (MIT)
+  ru Parakeet TDT 0.6B v3 от NVIDIA в формате GGUF Q8_0 от handy-computer (изменено: преобразовано и уменьшено), работает через transcribe.cpp (MIT)
+credit.translation msgpart credits.rs
+  en English translation
+  nl Engelse vertaling
+  ru Перевод на английский
+credit.hymt msgpart credits.rs
+  en Hy-MT2-1.8B by Tencent, run by llama.cpp (MIT)
+  nl Hy-MT2-1.8B van Tencent, uitgevoerd door llama.cpp (MIT)
+  ru Hy-MT2-1.8B от Tencent, работает через llama.cpp (MIT)
+credit.smoother msgpart credits.rs
+  en Smoother video
+  nl Vloeiendere video
+  ru Плавное видео
+credit.rife msgpart credits.rs
+  en RIFE by hzwer, run by rife-ncnn-vulkan
+  nl RIFE van hzwer, uitgevoerd door rife-ncnn-vulkan
+  ru RIFE от hzwer, работает через rife-ncnn-vulkan
+credit.ffmpeg msgpart credits.rs
+  en FFmpeg (the essentials build by Gyan Doshi), run as a separate program
+  nl FFmpeg (de essentials-build van Gyan Doshi), uitgevoerd als apart programma
+  ru FFmpeg (сборка essentials от Gyan Doshi), работает как отдельная программа
+credit.icons msgpart credits.rs
+  en Icons
+  nl Pictogrammen
+  ru Значки
+credit.tabler msgpart credits.rs
+  en Some icon shapes from Tabler Icons
+  nl Enkele pictogramvormen uit Tabler Icons
+  ru Некоторые формы значков из Tabler Icons
+credit.dict msgpart credits.rs
+  en Word dictionary
+  nl Woordenboek
+  ru Словарь
+credit.dictWhat msgpart credits.rs
+  en Wiktionary, through kaikki.org by Tatu Ylonen, and FrequencyWords by Hermit Dave (changed: put together in one file), read with SQLite (public domain)
+  nl Wiktionary, via kaikki.org van Tatu Ylonen, en FrequencyWords van Hermit Dave (gewijzigd: samengevoegd in één bestand), gelezen met SQLite (publiek domein)
+  ru Викисловарь (через kaikki.org Тату Юлонена) и FrequencyWords Хермита Дейва (изменено: собрано в один файл), чтение через SQLite (общественное достояние)
+credit.examples msgpart credits.rs
+  en Example sentences
+  nl Voorbeeldzinnen
+  ru Примеры предложений
+credit.examplesWhat msgpart credits.rs
+  en Tatoeba (more about the sources in SOURCES.txt, in the dictionary's folder)
+  nl Tatoeba (meer over de bronnen in SOURCES.txt, in de map van het woordenboek)
+  ru Tatoeba (подробнее об источниках в SOURCES.txt, в папке словаря)
+credit.practice msgpart credits.rs
+  en Word practice
+  nl Woorden oefenen
+  ru Повторение слов
+credit.fsrs msgpart credits.rs
+  en FSRS-6 by Open Spaced Repetition, which decides when a word comes back
+  nl FSRS-6 van Open Spaced Repetition, dat bepaalt wanneer een woord terugkomt
+  ru FSRS-6 от Open Spaced Repetition, рассчитывает время следующего повторения
+credit.glosses msgpart credits.rs
+  en Wiktionary's meanings, used to check the wrong answers to pick from
+  nl De betekenissen van Wiktionary, gebruikt om de foute antwoorden te controleren
+  ru Значения из Викисловаря, по ним проверены неверные варианты ответа
+credit.font msgpart credits.rs
+  en Font
+  nl Lettertype
+  ru Шрифт
+credit.inter msgpart credits.rs
+  en Inter by Rasmus Andersson
+  nl Inter van Rasmus Andersson
+  ru Inter от Rasmus Andersson
+credit.windows msgpart credits.rs
+  en Windows access
+  nl Toegang tot Windows
+  ru Доступ к Windows
+credit.windowsRs msgpart credits.rs
+  en windows-rs by Microsoft
+  nl windows-rs van Microsoft
+  ru windows-rs от Microsoft
+credit.readers msgpart credits.rs
+  en Screen readers
+  nl Schermlezers
+  ru Средства чтения с экрана
+credit.unpacking msgpart credits.rs
+  en Unpacking updates
+  nl Updates uitpakken
+  ru Распаковка обновлений
+credit.mitOrApache msgpart credits.rs
+  en MIT or Apache 2.0
+  nl MIT of Apache 2.0
+  ru MIT или Apache 2.0
+credit.mitZlib msgpart credits.rs
+  en MIT, Zlib or Apache 2.0
+  nl MIT, Zlib of Apache 2.0
+  ru MIT, Zlib или Apache 2.0
+credit.line msg credits.rs text
+  en {for}: {what} ({licence}).
+  nl {for}: {what} ({licence}).
+  ru {for}: {what} ({licence}).
+  note The credits card's paragraph: each credit's line, each part turned by message().

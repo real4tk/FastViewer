@@ -1,0 +1,4 @@
+wait 2
+expect lag < 0.5
+wait 4
+end

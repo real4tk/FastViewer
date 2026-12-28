@@ -1,0 +1,863 @@
+# Settings (viewer_settings.rs). Rows: set.<row> (label), .desc (the grey line), .words (search words, never shown:
+# the app searches them in the language in use AND English, fvlang::search_words), options .o<n> (seg or dd).
+
+## Header and pages
+set.title title viewer_settings.rs open_settings
+  en Settings
+  nl Instellingen
+  ru Параметры
+set.search tip viewer_settings.rs open_settings (search box placeholder)
+  en Search settings
+  nl Instellingen zoeken
+  ru Поиск параметров
+set.searchTip tip viewer_settings.rs open_settings
+  en Search settings (Ctrl+F)
+  nl Zoek een instelling op trefwoord (Ctrl+F)
+  ru Поиск параметров (Ctrl+F)
+set.doneTip tip viewer_settings.rs open_settings
+  en Close Settings (Esc)
+  nl Instellingen sluiten (Esc)
+  ru Закрыть параметры (Esc)
+set.found label viewer_settings.rs open_settings
+  en.one {n} setting
+  en.other {n} settings
+  nl.one {n} instelling
+  nl.other {n} instellingen
+  ru.one {n} параметр
+  ru.few {n} параметра
+  ru.many {n} параметров
+set.noMatch sub viewer_settings.rs open_settings
+  en No settings match “{shown}”
+  nl Geen instellingen gevonden voor “{shown}”
+  ru По запросу «{shown}» ничего не найдено
+set.tryOther label viewer_settings.rs open_settings
+  en Try other words, or one of these:
+  nl Probeer andere woorden, of een van deze:
+  ru Попробуйте другие слова или одно из этих:
+set.matches label viewer_settings.rs add_tag
+  en Matches: {tag}
+  nl Gevonden in: {tag}
+  ru Совпадение: {tag}
+page.appearance rail viewer_settings.rs Page::name
+  en Appearance
+  nl Uiterlijk
+  ru Внешний вид
+page.custom rail viewer_settings.rs Page::name
+  en Custom look
+  nl Eigen stijl
+  ru Свой стиль
+page.buttons rail viewer_settings.rs Page::name
+  en Buttons
+  nl Knoppen
+  ru Кнопки
+page.keyboard rail viewer_settings.rs Page::name
+  en Keyboard
+  nl Toetsenbord
+  ru Клавиатура
+page.viewing rail viewer_settings.rs Page::name
+  en Viewing
+  nl Weergave
+  ru Просмотр
+page.videos rail viewer_settings.rs Page::name
+  en Videos and songs
+  nl Video's en muziek
+  ru Видео и музыка
+page.mouse rail viewer_settings.rs Page::name
+  en Mouse
+  nl Muis
+  ru Мышь
+page.speed rail viewer_settings.rs Page::name
+  en Speed
+  nl Snelheid
+  ru Скорость
+page.about rail viewer_settings.rs Page::name
+  en About
+  nl Info
+  ru О программе
+
+## Appearance
+set.look row viewer_settings.rs settings_rows
+  en Look
+  nl Stijl
+  ru Стиль
+set.look.desc desc viewer_settings.rs settings_rows
+  en Each look is shown on the picture you have open.
+  nl Elke stijl zoals die eruitziet op je eigen foto.
+  ru Каждый стиль показан на открытом изображении.
+set.look.words words viewer_settings.rs settings_rows
+  en theme skin style colours colors design halo ink liquid glass photos clean midnight neutral custom
+  nl thema stijl look kleuren ontwerp uiterlijk halo ink liquid glass foto's strak middernacht neutraal eigen
+  ru тема стиль оформление цвета дизайн вид halo ink liquid glass фотографии чистый полночь нейтральный свой
+set.darkLight row viewer_settings.rs settings_rows
+  en Dark or light
+  nl Donker of licht
+  ru Темный или светлый режим
+set.darkLight.words words viewer_settings.rs settings_rows
+  en dark mode light mode night bright white black theme like windows system
+  nl donkere modus lichte modus nacht helder wit zwart thema
+  ru темный режим светлый режим ночь яркий белый черный тема
+set.darkLight.o0 seg=darkLight viewer_settings.rs settings_rows
+  en System
+  nl Systeem
+  ru Системный
+set.darkLight.o1 seg=darkLight viewer_settings.rs settings_rows, app_custom
+  en Dark
+  nl Donker
+  ru Темный
+set.darkLight.o2 seg=darkLight viewer_settings.rs settings_rows, app_custom
+  en Light
+  nl Licht
+  ru Светлый
+set.glow row viewer_settings.rs settings_rows
+  en Glow around the main button
+  nl Gloed rond de hoofdknop
+  ru Свечение вокруг главной кнопки
+set.glow.words words viewer_settings.rs settings_rows
+  en glow light shine halo
+  nl gloed licht glans halo
+  ru свечение свет сияние ореол
+set.glow.o0 seg=glow viewer_settings.rs settings_rows
+  en Off
+  nl Uit
+  ru Откл.
+set.glow.o1 seg=glow viewer_settings.rs settings_rows
+  en Soft
+  nl Zacht
+  ru Мягкое
+set.glow.o2 seg=glow viewer_settings.rs settings_rows
+  en Full
+  nl Vol
+  ru Полное
+set.glass row viewer_settings.rs settings_rows
+  en Glass
+  nl Glas
+  ru Стекло
+set.glass.desc desc viewer_settings.rs settings_rows
+  en Left is clear, right is frosted.
+  nl Links is helder, rechts is mat.
+  ru Слева прозрачное, справа матовое.
+set.glass.words words viewer_settings.rs settings_rows
+  en glass frosted clear transparent see-through blur liquid
+  nl glas mat helder transparant doorzichtig vervagen wazig
+  ru стекло матовое прозрачное прозрачность размытие
+set.glass.ends name viewer_settings.rs settings_rows (the slider's tooltip)
+  en Clear to frosted
+  nl Helder ... Mat
+  ru Прозрачное ... Матовое
+set.counter row viewer_settings.rs settings_rows
+  en Time and photo counter
+  nl Tijd en fototeller
+  ru Время и счетчик фото
+set.counter.words words viewer_settings.rs settings_rows
+  en counter number time clock corner
+  nl teller getal tijd klok hoek
+  ru счетчик число время часы угол
+set.counter.o0 seg=counter viewer_settings.rs settings_rows
+  en Big
+  nl Groot
+  ru Большой
+set.counter.o1 seg=counter viewer_settings.rs settings_rows
+  en Small
+  nl Klein
+  ru Маленький
+set.counter.o2 seg=counter viewer_settings.rs settings_rows
+  en Hidden
+  nl Verborgen
+  ru Скрыт
+set.shade row viewer_settings.rs settings_rows
+  en Dark shade behind the controls
+  nl Donkere schaduw achter de knoppen
+  ru Затемнение под кнопками
+set.shade.desc desc viewer_settings.rs settings_rows
+  en Makes the buttons and text easier to read over bright pictures and videos.
+  nl Maakt de knoppen en tekst beter leesbaar op lichte foto's en video's.
+  ru Кнопки и текст лучше видны на светлых фото и видео.
+set.shade.words words viewer_settings.rs settings_rows
+  en shade shadow vignette dim dark darken gradient scrim controls buttons
+  nl schaduw vignet dimmen donker verloop knoppen
+  ru тень затемнение виньетка темнее градиент кнопки
+set.edgeLine row viewer_settings.rs settings_rows
+  en Position line at the bottom
+  nl Positielijn onderaan
+  ru Индикатор позиции внизу
+set.edgeLine.desc desc viewer_settings.rs settings_rows
+  en Shows where you are in the folder, one segment per file.
+  nl Toont waar je bent in de map, met één stukje per bestand.
+  ru Показывает ваше место в папке: по отрезку на каждый файл.
+set.edgeLine.words words viewer_settings.rs settings_rows
+  en progress line bar edge position
+  nl voortgang lijn balk rand positie
+  ru прогресс линия индикатор полоса край позиция
+set.edgeLine.o0 seg=edgeLine viewer_settings.rs settings_rows
+  en Always
+  nl Altijd
+  ru Всегда
+set.edgeLine.o1 seg=edgeLine viewer_settings.rs settings_rows
+  en With controls
+  nl Met knoppen
+  ru С кнопками
+set.edgeLine.o2 seg=edgeLine viewer_settings.rs settings_rows
+  en Off
+  nl Uit
+  ru Откл.
+set.motion row viewer_settings.rs settings_rows
+  en Animations
+  nl Animaties
+  ru Анимация
+set.motion.desc desc viewer_settings.rs settings_rows
+  en Auto follows Windows' "Animation effects".
+  nl Auto volgt “Animatie-effecten” van Windows.
+  ru «Авто» — как «Эффекты анимации» в Windows.
+set.motion.words words viewer_settings.rs settings_rows
+  en motion movement transitions effects reduce
+  nl beweging overgangen effecten minder animatie
+  ru движение переходы эффекты меньше анимация
+set.motion.o0 seg=motion viewer_settings.rs settings_rows
+  en Auto
+  nl Auto
+  ru Авто
+set.motion.o1 seg=motion viewer_settings.rs settings_rows
+  en Full
+  nl Volledig
+  ru Полная
+set.motion.o2 seg=motion viewer_settings.rs settings_rows
+  en Reduced
+  nl Beperkt
+  ru Упрощенная
+set.motion.o3 seg=motion viewer_settings.rs settings_rows
+  en Off
+  nl Uit
+  ru Откл.
+set.openFade row viewer_settings.rs settings_rows
+  en Fade in new windows
+  nl Nieuwe vensters laten infaden
+  ru Плавное появление окон
+set.openFade.words words viewer_settings.rs settings_rows
+  en open window fade appear
+  nl openen venster vervagen verschijnen
+  ru открытие окно появление плавно
+
+## Viewing
+set.order row viewer_settings.rs settings_rows
+  en Order
+  nl Volgorde
+  ru Порядок
+set.order.words words viewer_settings.rs settings_rows
+  en sort order files name date modified explorer
+  nl sorteren volgorde bestanden naam datum verkenner
+  ru сортировка порядок файлы имя дата проводник
+set.order.o0 dd viewer_settings.rs settings_rows
+  en Same as File Explorer
+  nl Zoals in Verkenner
+  ru Как в Проводнике
+set.order.o1 dd viewer_settings.rs settings_rows
+  en Name
+  nl Naam
+  ru Имя
+set.order.o2 dd viewer_settings.rs settings_rows
+  en Newest first
+  nl Nieuwste eerst
+  ru Сначала новые
+  note "Date modified" left out to fit the drop-down (170 DIPs for the text); English is already cut there (178).
+set.order.o3 dd viewer_settings.rs settings_rows
+  en Oldest first
+  nl Oudste eerst
+  ru Сначала старые
+set.show row viewer_settings.rs settings_rows
+  en Show
+  nl Tonen
+  ru Показывать
+set.show.words words viewer_settings.rs settings_rows
+  en filter only photos videos music files types
+  nl filter alleen foto's video's muziek bestanden typen weergeven tonen
+  ru фильтр только фото видео музыка файлы типы
+set.show.o0 dd viewer_settings.rs settings_rows
+  en Everything
+  nl Alles
+  ru Все
+set.show.o1 dd viewer_settings.rs settings_rows
+  en Photos and videos
+  nl Foto's en video's
+  ru Фото и видео
+set.show.o2 dd viewer_settings.rs settings_rows
+  en Only photos
+  nl Alleen foto's
+  ru Только фото
+set.show.o3 dd viewer_settings.rs settings_rows
+  en Only videos
+  nl Alleen video's
+  ru Только видео
+set.show.o4 dd viewer_settings.rs settings_rows
+  en Only music
+  nl Alleen muziek
+  ru Только музыка
+set.wrap row viewer_settings.rs settings_rows
+  en Go back to the start after the last file
+  nl Na het laatste bestand terug naar het begin
+  ru После последнего файла — снова к первому
+set.wrap.words words viewer_settings.rs settings_rows
+  en wrap around loop folder first last
+  nl rondgaan herhalen map eerste laatste begin
+  ru по кругу цикл папка первый последний начало
+set.slideSpeed row viewer_settings.rs settings_rows
+  en Slideshow speed
+  nl Snelheid diavoorstelling
+  ru Скорость слайд-шоу
+set.slideSpeed.desc desc viewer_settings.rs settings_rows
+  en Videos play to the end.
+  nl Video's worden helemaal afgespeeld.
+  ru Видео воспроизводятся до конца.
+set.slideSpeed.words words viewer_settings.rs settings_rows
+  en slideshow slide show seconds speed photos
+  nl diavoorstelling dia seconden snelheid foto's
+  ru слайд-шоу слайды секунды скорость фото
+set.slideSpeed.o seg=slideSpeed viewer_settings.rs settings_rows
+  en {n} s
+  nl {n} s
+  ru {n} с
+  note Options "2 s", "4 s", "8 s": fmt::secs_whole. (One entry; the measuring tries 2, 4 and 8.)
+set.hideAfter row viewer_settings.rs settings_rows
+  en Hide controls after
+  nl Knoppen verbergen na
+  ru Скрывать кнопки через
+set.hideAfter.desc desc viewer_settings.rs settings_rows
+  en They also hide when the pointer leaves the window.
+  nl Ze verdwijnen ook als de muis het venster verlaat.
+  ru Они скрываются и когда указатель покидает окно.
+set.hideAfter.words words viewer_settings.rs settings_rows
+  en bars buttons fade disappear hide timeout
+  nl balken knoppen vervagen verdwijnen verbergen wachttijd
+  ru панели кнопки исчезать скрыть задержка
+set.hideAfter.never dd viewer_settings.rs settings_rows
+  en Never
+  nl Nooit
+  ru Никогда
+  note The other options are unit.seconds / unit.secondsFrac: "1.5 seconds", "2.5 seconds", "5 seconds".
+set.confirmDelete row viewer_settings.rs settings_rows
+  en Ask before deleting
+  nl Bevestiging vragen bij verwijderen
+  ru Спрашивать перед удалением
+set.confirmDelete.words words viewer_settings.rs settings_rows
+  en delete confirm recycle bin trash
+  nl verwijderen bevestigen prullenbak
+  ru удаление подтверждение корзина
+set.strip row viewer_settings.rs settings_rows
+  en Thumbnail strip
+  nl Miniatuurstrook
+  ru Лента эскизов
+set.strip.desc desc viewer_settings.rs settings_rows
+  en Shows the files before and after this one.
+  nl Toont de bestanden voor en na dit bestand.
+  ru Показывает файлы до и после текущего.
+set.strip.words words viewer_settings.rs settings_rows
+  en strip thumbnails filmstrip band small pictures neighbours
+  nl strook miniaturen filmstrook band kleine afbeeldingen buren
+  ru лента эскизы миниатюры кадры полоса маленькие картинки соседние
+set.actualSize row viewer_settings.rs settings_rows
+  en Show small photos at actual size
+  nl Kleine foto's op werkelijke grootte tonen
+  ru Показывать маленькие фото в фактическом размере
+set.actualSize.words words viewer_settings.rs settings_rows
+  en zoom 100% small pictures fit
+  nl zoom 100% kleine afbeeldingen passend
+  ru масштаб 100% маленькие картинки по размеру
+set.saveTurns row viewer_settings.rs settings_rows
+  en Also save rotation to the file
+  nl Draaiing ook in het bestand opslaan
+  ru Сохранять поворот и в самом файле
+set.saveTurns.desc desc viewer_settings.rs settings_rows
+  en For JPEG photos and MP4 or MOV videos. Other apps then show them rotated too.
+  nl JPEG-foto's en MP4- of MOV-video's. Andere apps tonen ze dan ook gedraaid.
+  ru Фото JPEG и видео MP4 или MOV. Другие приложения тоже покажут их повернутыми.
+set.saveTurns.words words viewer_settings.rs settings_rows
+  en rotate rotation turn save exif
+  nl draaien draaiing roteren opslaan exif
+  ru поворот вращение повернуть сохранить exif
+
+## Videos and songs
+set.autoplay row viewer_settings.rs settings_rows
+  en Play videos and songs automatically
+  nl Video's en muziek automatisch afspelen
+  ru Сразу воспроизводить видео и музыку
+set.autoplay.words words viewer_settings.rs settings_rows
+  en autoplay start automatically play
+  nl automatisch afspelen starten
+  ru автовоспроизведение запуск автоматически играть
+set.repeat row viewer_settings.rs settings_rows
+  en Repeat
+  nl Herhalen
+  ru Повтор
+set.repeat.words words viewer_settings.rs settings_rows
+  en loop replay again repeat
+  nl lus opnieuw herhalen
+  ru цикл заново повтор
+set.samePitch.desc desc viewer_settings.rs settings_rows
+  en When off, faster playback sounds higher.
+  nl Uit: sneller afspelen klinkt hoger.
+  ru Если отключить, при ускорении звук станет выше.
+  note The row's label is menu.samePitch.
+set.samePitch.words words viewer_settings.rs settings_rows
+  en pitch speed tempo chipmunk voice
+  nl toonhoogte snelheid tempo stem
+  ru тон высота скорость темп голос
+set.resume row viewer_settings.rs settings_rows
+  en Continue where you left off
+  nl Verdergaan waar je was gebleven
+  ru Продолжать с того же места
+set.resume.desc desc viewer_settings.rs settings_rows
+  en For videos over a minute and songs over ten minutes.
+  nl Video's langer dan een minuut en nummers langer dan tien minuten.
+  ru Видео длиннее минуты и композиции длиннее 10 минут.
+set.resume.words words viewer_settings.rs settings_rows
+  en resume remember position
+  nl hervatten onthouden positie
+  ru продолжить запомнить позиция
+set.evenVolume row viewer_settings.rs settings_rows
+  en Even out volume
+  nl Volume gelijktrekken
+  ru Выравнивать громкость
+set.evenVolume.words words viewer_settings.rs settings_rows
+  en loudness normalize normalise audio sound level quiet loud
+  nl luidheid normaliseren audio geluid niveau zacht hard
+  ru громкость нормализация звук уровень тихо громко
+set.miniVolume row viewer_settings.rs settings_rows
+  en Volume button in the mini player
+  nl Volumeknop in de minispeler
+  ru Кнопка громкости в мини-проигрывателе
+set.miniVolume.desc desc viewer_settings.rs settings_rows
+  en Click it to mute, scroll on it to change the volume.
+  nl Klik om te dempen, scrol om het volume te wijzigen.
+  ru Щелчок отключает звук, прокрутка меняет громкость.
+set.miniVolume.words words viewer_settings.rs settings_rows
+  en mini player volume speaker mute
+  nl minispeler volume luidspreker dempen
+  ru мини-проигрыватель громкость динамик звук
+set.centerPlay row viewer_settings.rs settings_rows
+  en Play button in the middle
+  nl Afspeelknop in het midden
+  ru Кнопка воспроизведения в центре
+set.centerPlay.words words viewer_settings.rs settings_rows
+  en play pause button middle centre center big
+  nl afspelen pauze knop midden groot
+  ru воспроизведение пауза кнопка центр середина большая
+set.centerPlay.o0 seg=centerPlay viewer_settings.rs settings_rows
+  en Show
+  nl Tonen
+  ru Показывать
+set.centerPlay.o1 seg=centerPlay viewer_settings.rs settings_rows
+  en Only when paused
+  nl Alleen bij pauze
+  ru Только на паузе
+set.centerPlay.o2 seg=centerPlay viewer_settings.rs settings_rows
+  en Hide
+  nl Verbergen
+  ru Не показывать
+set.dim row viewer_settings.rs settings_rows
+  en Dim video while controls are showing
+  nl Video dimmen als de knoppen zichtbaar zijn
+  ru Затемнять видео, пока видны кнопки
+set.dim.words words viewer_settings.rs settings_rows
+  en dim darken scrim shade controls
+  nl dimmen donkerder schaduw knoppen
+  ru затемнение темнее тень кнопки
+set.fadePaused row viewer_settings.rs settings_rows
+  en Hide controls on a paused video too
+  nl Knoppen ook bij een gepauzeerde video verbergen
+  ru Скрывать кнопки и на паузе
+set.fadePaused.words words viewer_settings.rs settings_rows
+  en hide fade controls paused pause bars
+  nl verbergen vervagen knoppen gepauzeerd pauze balken
+  ru скрыть исчезать кнопки пауза панели
+set.atEnd row viewer_settings.rs settings_rows
+  en When a video ends
+  nl Als een video afgelopen is
+  ru По окончании видео
+set.atEnd.words words viewer_settings.rs settings_rows
+  en end next stop autoplay
+  nl einde volgende stoppen automatisch
+  ru конец следующий стоп автовоспроизведение
+set.atEnd.o0 seg=atEnd viewer_settings.rs settings_rows
+  en Stop
+  nl Stoppen
+  ru Остановить
+set.atEnd.o1 seg=atEnd viewer_settings.rs settings_rows
+  en Play the next file
+  nl Volgende afspelen
+  ru Следующий файл
+set.skipBack row viewer_settings.rs settings_rows
+  en Skip back (seconds)
+  nl Terugspringen (seconden)
+  ru Шаг перемотки назад (секунды)
+set.skipBack.words words viewer_settings.rs settings_rows
+  en skip jump back rewind seconds
+  nl springen terug terugspoelen seconden
+  ru переход назад перемотка секунды
+set.skipForward row viewer_settings.rs settings_rows
+  en Skip forward (seconds)
+  nl Vooruitspringen (seconden)
+  ru Шаг перемотки вперед (секунды)
+set.skipForward.words words viewer_settings.rs settings_rows
+  en skip jump forward seconds
+  nl springen vooruit vooruitspoelen seconden
+  ru переход вперед перемотка секунды
+
+## Buttons page
+set.barButtons row viewer_settings.rs settings_rows, buttons_rows
+  en Buttons on the bars
+  nl Knoppen op de balken
+  ru Кнопки на панелях
+set.barButtons.desc desc viewer_settings.rs settings_rows
+  en Choose and order each bar's buttons, switch a bar off, or move the bars on the picture.
+  nl Kies de knoppen van elke balk en hun volgorde, zet een balk uit of verplaats de balken op het beeld.
+  ru Выберите кнопки каждой панели и их порядок, отключите панель или перетащите панели прямо на изображении.
+set.barButtons.words words viewer_settings.rs settings_rows
+  en buttons bars pills toolbar hide show order reorder customize edit arrange menu items
+  nl knoppen balken werkbalk verbergen tonen volgorde aanpassen bewerken schikken indelen menu-items
+  ru кнопки панели панель инструментов скрыть показать порядок настроить изменить расположить пункты меню
+set.barButtons.longDesc desc viewer_settings.rs row_icon (BUTTONS_HELP)
+  en Choose and order each bar's buttons, or turn a whole bar off. Buttons you take off still work with their keys and are in the “...” menus under Hidden buttons. Looks with the same kind of bars share these choices. A look file doesn't include them.
+  nl Kies de knoppen van elke balk en hun volgorde, of zet een hele balk uit. Een knop die je weghaalt, blijft werken met zijn toets en staat in de “...”-menu's onder Verborgen knoppen. Stijlen met hetzelfde soort balken delen deze indeling. In een stijlbestand zit die niet.
+  ru Выберите кнопки каждой панели и их порядок или отключите панель целиком. Убранные кнопки по-прежнему доступны по клавишам и в меню «...», в разделе «Скрытые кнопки». Выбор общий для стилей с панелями одного типа и не входит в файл стиля.
+set.openButtons btn viewer_settings.rs settings_rows
+  en Open Buttons
+  nl Knoppen kiezen
+  ru Открыть «Кнопки»
+set.openButtonsTip tip viewer_settings.rs settings_rows
+  en Go to the Buttons page
+  nl Naar de pagina Knoppen
+  ru Перейти на страницу «Кнопки»
+set.tips row viewer_settings.rs settings_rows
+  en Show tips when pointing at a button
+  nl Knopinfo tonen
+  ru Подсказки при наведении на кнопку
+set.tips.words words viewer_settings.rs settings_rows
+  en tips tooltips hints notes hover
+  nl tips knopinfo hints notities aanwijzen
+  ru подсказки всплывающие советы наведение
+btn.editOnPicture btn viewer_settings.rs buttons_rows
+  en Arrange the bars
+  nl Balken indelen
+  ru Расположить панели
+btn.editOnPictureTip tip viewer_settings.rs buttons_rows
+  en Drag bars and buttons to where you want them
+  nl Sleep balken en knoppen naar de plek waar je ze wilt hebben
+  ru Перетаскивайте панели куда нужно, добавляйте и убирайте кнопки
+btn.resetLookTip tip viewer_settings.rs buttons_rows
+  en Put all bars back the way this look had them
+  nl Alle balken weer zoals ze bij deze stijl horen
+  ru Вернуть панелям вид, заданный этим стилем
+preset.all seg=preset viewer_settings.rs buttons_rows
+  en All buttons
+  nl Alle knoppen
+  ru Все кнопки
+preset.allTip tip viewer_settings.rs buttons_rows
+  en Every button this look comes with
+  nl Alle knoppen die bij de stijl horen
+  ru Все кнопки, предусмотренные стилем
+preset.essentials seg=preset viewer_settings.rs buttons_rows
+  en Essentials
+  nl Basis
+  ru Основные
+preset.essentialsTip tip viewer_settings.rs buttons_rows
+  en Only the buttons you need most
+  nl Alleen de belangrijkste knoppen
+  ru Самые нужные
+preset.minimal seg=preset viewer_settings.rs buttons_rows
+  en Minimal
+  nl Minimaal
+  ru Минимум
+preset.minimalTip tip viewer_settings.rs buttons_rows
+  en Only “...” and play
+  nl Alleen “...” en afspelen
+  ru Только «...» и кнопка воспроизведения
+bars.forVideos strong viewer_settings.rs buttons_rows
+  en {bar} · videos and songs
+  nl {bar} · video's en muziek
+  ru {bar} · видео и музыка
+bars.forPhotos strong viewer_settings.rs buttons_rows
+  en {bar} · photos
+  nl {bar} · foto's
+  ru {bar} · фото
+bars.alwaysHere label viewer_settings.rs buttons_rows
+  en always here
+  nl altijd aan
+  ru всегда здесь
+bars.moveEarlier tip viewer_settings.rs buttons_rows
+  en Move {item} left
+  nl {item} naar links
+  ru {item}: ближе к началу
+bars.moveLater tip viewer_settings.rs buttons_rows
+  en Move {item} right
+  nl {item} naar rechts
+  ru {item}: ближе к концу
+bars.show name viewer_settings.rs buttons_rows
+  en Show: {bar}
+  nl Tonen: {bar}
+  ru Показывать: {bar}
+bars.switchTip tip viewer_settings.rs buttons_rows
+  en Show or hide this bar
+  nl Deze balk tonen of verbergen
+  ru Показать или скрыть панель
+bars.offTip tip viewer_settings.rs buttons_rows
+  en When off, it's still in the “...” menu and its key still works
+  nl Uit: de knop staat nog in het “...”-menu en de toets blijft werken
+  ru Если отключить, кнопка исчезнет с панели, но останется в меню «...», а клавиша будет работать
+menus.title sub viewer_settings.rs buttons_rows
+  en The “...” menus
+  nl De “...”-menu's
+  ru Меню «...»
+menus.choose row viewer_settings.rs buttons_rows
+  en Choose and order the menu items
+  nl Menu-items kiezen en ordenen
+  ru Выбор и порядок пунктов меню
+menus.chooseDesc desc viewer_settings.rs row_icon (MENUS_HELP)
+  en Switch off the items you don't need, or move them up and down. Their keys keep working. Settings always stays at the bottom of the top menu. The right-click menu follows these choices.
+  nl Zet items uit die je niet nodig hebt, of schuif ze omhoog of omlaag. Hun toetsen blijven werken. Instellingen staat altijd onderaan in het bovenste menu. Het rechtsklikmenu volgt deze keuzes.
+  ru Отключайте пункты, чтобы меню были короче, и перемещайте их вверх или вниз. Клавиши отключенных пунктов продолжают работать. «Параметры» всегда внизу верхнего меню. В контекстном меню порядок тот же.
+menus.top strong viewer_settings.rs buttons_rows
+  en Top “...” menu
+  nl Bovenste “...”-menu
+  ru Верхнее меню «...»
+menus.video strong viewer_settings.rs buttons_rows
+  en Video “...” menu
+  nl “...”-menu van de video
+  ru Меню видео «...»
+menus.moveUp tip viewer_settings.rs buttons_rows
+  en Move {item} up
+  nl {item} omhoog
+  ru {item}: выше
+menus.moveDown tip viewer_settings.rs buttons_rows
+  en Move {item} down
+  nl {item} omlaag
+  ru {item}: ниже
+menus.itemName name viewer_settings.rs buttons_rows
+  en {menu}: {item}
+  nl {menu}: {item}
+  ru {menu}: {item}
+menus.offTip tip viewer_settings.rs buttons_rows
+  en When off, its key still works
+  nl Uit: niet in het menu; de toets blijft werken
+  ru Если отключить, пункт исчезнет из меню, но клавиша будет работать
+menus.reset row viewer_settings.rs buttons_rows
+  en Reset the menus
+  nl Menu's herstellen
+  ru Сбросить меню
+menus.resetTip tip viewer_settings.rs buttons_rows
+  en Show every item again, in the original order
+  nl Alle items weer tonen, in de oorspronkelijke volgorde
+  ru Все пункты меню в обычном порядке
+
+## Keyboard page
+keys.title row viewer_settings.rs settings_rows
+  en Keyboard shortcuts
+  nl Sneltoetsen
+  ru Сочетания клавиш
+keys.help desc viewer_settings.rs KEYS_HELP
+  en Every action can have two keys. Click a box, then press the new key, alone or with Ctrl, Shift or Alt. Esc cancels, Delete removes the key. A key that another action already has moves to the new one. Esc always goes back and can't be changed.
+  nl Elke actie kan twee toetsen hebben. Klik op een vak en druk op de nieuwe toets, eventueel met Ctrl, Shift of Alt. Esc annuleert, Delete verwijdert de toets. Hoort een toets al bij een andere actie, dan gaat hij naar de nieuwe. Esc gaat altijd terug en kan niet worden gewijzigd.
+  ru У каждого действия может быть две клавиши. Щелкните поле и нажмите новую клавишу (можно с Ctrl, Shift или Alt); Esc — отмена, Delete — убрать клавишу. Одна клавиша — одно действие: если назначить ее новому действию, у старого она пропадет. Клавиша Esc всегда возвращает назад, поэтому изменить ее нельзя.
+keys.words words viewer_settings.rs settings_rows
+  en keys shortcuts hotkeys keyboard reset all
+  nl toetsen sneltoetsen toetsenbord herstellen alles
+  ru клавиши сочетания горячие клавиатура сброс все
+keys.resetAll btn viewer_settings.rs settings_rows
+  en Reset all
+  nl Alles herstellen
+  ru Сбросить все
+keys.resetAllTip tip viewer_settings.rs settings_rows
+  en Reset every action to its default keys
+  nl Alle acties krijgen weer hun standaardtoetsen
+  ru Вернуть сочетания клавиш по умолчанию
+keys.rowWords words viewer_settings.rs settings_rows
+  en key shortcut hotkey {action}
+  nl toets sneltoets {action}
+  ru клавиша сочетание {action}
+keys.boxEmptyTip tip viewer_settings.rs settings_rows
+  en Click, then press a key
+  nl Klik en druk op een toets
+  ru Щелкните и нажмите клавишу
+keys.boxTip tip viewer_settings.rs settings_rows
+  en Click to change it. To remove it, click and press Delete.
+  nl Klik om te wijzigen. Verwijderen: klik en druk op Delete.
+  ru Щелкните, чтобы изменить. Чтобы убрать клавишу, щелкните и нажмите Delete.
+keys.boxName name viewer_settings.rs settings_rows
+  en {action}, key {n}
+  nl {action}, toets {n}
+  ru {action}, клавиша {n}
+keys.taken toast viewer_settings.rs settings_event
+  en {key} was used for “{action}”; that action has no key now.
+  nl {key} hoorde bij “{action}”; die actie heeft nu geen toets meer.
+  ru Клавиша {key} была назначена действию «{action}»; теперь у него нет клавиши.
+keys.takenKeeps toast viewer_settings.rs settings_event
+  en {key} was used for “{action}”; that action keeps its other key.
+  nl {key} hoorde bij “{action}”; die actie houdt de andere toets.
+  ru Клавиша {key} была назначена действию «{action}»; у него осталась другая клавиша.
+  note Whole sentences replace "{} was used for “{}”; {rest}." with its two {rest} endings.
+keys.resetDone toast viewer_settings.rs settings_event
+  en All keys are back to their defaults
+  nl Alle acties hebben weer hun standaardtoetsen
+  ru Сочетания клавиш сброшены
+
+## Mouse page
+set.wheel row viewer_settings.rs settings_rows
+  en Mouse wheel
+  nl Muiswiel
+  ru Колесико мыши
+set.wheel.desc desc viewer_settings.rs settings_rows
+  en Ctrl + mouse wheel always zooms.
+  nl Ctrl + muiswiel zoomt altijd.
+  ru Ctrl + колесико всегда меняет масштаб.
+set.wheel.words words viewer_settings.rs settings_rows
+  en scroll wheel zoom next previous
+  nl scrollen wiel zoomen volgende vorige
+  ru прокрутка колесико масштаб следующий предыдущий
+set.wheel.o0 dd viewer_settings.rs settings_rows
+  en Next or previous file
+  nl Volgend of vorig bestand
+  ru Листать файлы
+set.wheel.o1 dd viewer_settings.rs settings_rows
+  en Zoom in or out
+  nl In- of uitzoomen
+  ru Менять масштаб
+set.backBtn row viewer_settings.rs settings_rows
+  en Back button
+  nl Terugknop
+  ru Кнопка «Назад»
+set.backBtn.desc desc viewer_settings.rs settings_rows
+  en In All files and Settings it always goes back.
+  nl In Alle bestanden en in Instellingen gaat deze knop altijd terug.
+  ru В режиме «Все файлы» и в параметрах эта кнопка всегда возвращает назад.
+set.backBtn.words words viewer_settings.rs settings_rows
+  en back side button thumb previous
+  nl terug zijknop duim vorige
+  ru назад боковая кнопка большой палец предыдущий
+set.fwdBtn row viewer_settings.rs settings_rows
+  en Forward button
+  nl Vooruitknop
+  ru Кнопка «Вперед»
+set.fwdBtn.words words viewer_settings.rs settings_rows
+  en forward side button thumb next
+  nl vooruit zijknop duim volgende
+  ru вперед боковая кнопка большой палец следующий
+set.middleBtn row viewer_settings.rs settings_rows
+  en Middle button
+  nl Middelste knop
+  ru Средняя кнопка
+set.middleBtn.words words viewer_settings.rs settings_rows
+  en middle button wheel click mute
+  nl middelste knop wiel klikken dempen
+  ru средняя кнопка колесико щелчок звук
+set.doubleClick row viewer_settings.rs settings_rows
+  en Double-click the picture
+  nl Dubbelklikken op het beeld
+  ru Двойной щелчок по изображению
+set.doubleClick.desc desc viewer_settings.rs settings_rows
+  en In the mini player, Full screen takes you back to the normal window.
+  nl In de minispeler ga je met Volledig scherm terug naar het gewone venster.
+  ru В мини-проигрывателе «Во весь экран» возвращает в обычное окно.
+set.doubleClick.words words viewer_settings.rs settings_rows
+  en double click full screen
+  nl dubbelklikken volledig scherm
+  ru двойной щелчок весь экран
+set.clickVideo row viewer_settings.rs settings_rows
+  en Click a video
+  nl Op een video klikken
+  ru Щелчок по видео
+set.clickVideo.desc desc viewer_settings.rs settings_rows
+  en Hold the button to play at 2x.
+  nl Houd de knop ingedrukt om op 2x af te spelen.
+  ru Если удерживать кнопку, видео идет в 2 раза быстрее.
+set.clickVideo.words words viewer_settings.rs settings_rows
+  en click video play pause hold
+  nl klikken video afspelen pauze vasthouden
+  ru щелчок видео воспроизведение пауза удерживать
+set.clickVideo.o0 dd viewer_settings.rs settings_rows
+  en Play / pause
+  nl Afspelen / pauzeren
+  ru Воспроизведение/пауза
+set.clickVideo.o1 dd viewer_settings.rs settings_rows, viewer_keys.rs MOUSE_CHOICES
+  en Nothing
+  nl Niets
+  ru Ничего не делать
+mouse.skipBack dd viewer_keys.rs MOUSE_CHOICES
+  en Skip back
+  nl Terugspringen
+  ru Перемотать назад
+mouse.skipForward dd viewer_keys.rs MOUSE_CHOICES
+  en Skip forward
+  nl Vooruitspringen
+  ru Перемотать вперед
+mouse.play dd viewer_keys.rs MOUSE_CHOICES
+  en Play / pause
+  nl Afspelen / pauzeren
+  ru Воспроизведение/пауза
+mouse.grid dd viewer_keys.rs MOUSE_CHOICES
+  en All files
+  nl Alle bestanden
+  ru Все файлы
+  note The other mouse choices use the action.* names: Previous / Next file, Mute, Full screen, Mini player, Rotate right, Fit to window, File info, Shuffle on/off, Slideshow, Keep on top on/off, Show in folder, Open with, Close window.
+
+## Speed page
+set.preload row viewer_settings.rs settings_rows
+  en Load ahead
+  nl Vooraf laden
+  ru Загружать заранее
+set.preload.desc desc viewer_settings.rs settings_rows
+  en How many files before and after this one. Off saves memory, but switching is slower.
+  nl Aantal bestanden voor en na het huidige. Uit bespaart geheugen, maar bladeren gaat trager.
+  ru Сколько файлов до и после текущего. «Откл.» экономит память, но листание медленнее.
+set.preload.words words viewer_settings.rs settings_rows
+  en preload memory ram fast switching
+  nl vooraf laden geheugen ram snel wisselen bladeren
+  ru предзагрузка память озу быстро переключение
+set.preload.o0 seg=preload viewer_settings.rs settings_rows
+  en Off
+  nl Uit
+  ru Откл.
+  note The other options are the numbers 1, 2, 3.
+set.keepReady row viewer_settings.rs settings_rows
+  en Keep running in the background
+  nl Op de achtergrond klaarstaan
+  ru Работать в фоне после закрытия
+set.keepReady.desc desc viewer_settings.rs settings_rows
+  en After you close it, FastViewer stays next to the clock and the next file opens faster.
+  nl Na het sluiten blijft FastViewer naast de klok klaarstaan, zodat het volgende bestand sneller opent.
+  ru FastViewer остается в области уведомлений, и следующий файл открывается быстрее.
+set.keepReady.words words viewer_settings.rs settings_rows
+  en background tray start fast stay ready
+  nl achtergrond systeemvak starten snel
+  ru фон трей область уведомлений запуск быстро
+set.sleep row viewer_settings.rs settings_rows
+  en Free up memory when minimized
+  nl Geheugen vrijgeven bij minimaliseren
+  ru Освобождать память при сворачивании
+set.sleep.desc desc viewer_settings.rs settings_rows
+  en The picture loads again when you open the window.
+  nl Het beeld wordt opnieuw geladen als je het venster weer opent.
+  ru Изображение загрузится снова, когда вы развернете окно.
+set.sleep.words words viewer_settings.rs settings_rows
+  en sleep memory minimized let go pictures
+  nl slapen geheugen geminimaliseerd minimaliseren vrijgeven loslaten
+  ru сон память свернуто освобождать выгружать изображения
+
+## About page
+set.version row viewer_settings.rs settings_rows
+  en Version
+  nl Versie
+  ru Версия
+set.version.words words viewer_settings.rs settings_rows
+  en about version build
+  nl info versie build
+  ru о программе версия сборка
+set.versionText row viewer_settings.rs settings_rows
+  en FastViewer
+  nl FastViewer
+  ru FastViewer
+set.versionDesc desc viewer_settings.rs settings_rows
+  en Version {version}. Look in use: {look}.
+  nl Versie {version}. Huidige stijl: {look}.
+  ru Версия {version}. Текущий стиль: {look}.
+set.settingsFile row viewer_settings.rs settings_rows
+  en Settings file
+  nl Instellingenbestand
+  ru Файл параметров

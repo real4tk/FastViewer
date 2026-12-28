@@ -1,0 +1,12 @@
+ready
+act rotate
+wait 1.2
+go b.jpg
+wait 0.4
+act rotate
+wait 1.2
+go c.jpg
+wait 0.4
+act rotate
+wait 12
+end

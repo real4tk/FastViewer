@@ -1,0 +1,7 @@
+ready
+act rotate
+wait 1.5
+expect lag < 0.5
+wait 3.5
+expect rot == 0
+end

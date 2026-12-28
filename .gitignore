@@ -1,4 +1,6 @@
-# Build output and release packages (the exe is attached to each GitHub release instead)
-*.exe
-*.zip
-selftest.log
+﻿# build output and local files
+target/
+target-*/
+*.pdb
+tests/results/
+releases/

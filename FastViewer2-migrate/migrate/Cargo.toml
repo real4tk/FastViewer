@@ -1,0 +1,10 @@
+[package]
+name = "fvmigrate"
+version = "0.1.0"
+edition = "2024"
+description = "FastViewer 2.0 phase 5: reads and writes FastViewer 1.x's files in place (settings.ini, Custom look, .fvlook, positions, rotations, recent, loudness) so going back to 1.x keeps working."
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]

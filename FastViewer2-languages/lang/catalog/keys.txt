@@ -1,0 +1,320 @@
+# Actions (Settings > Keyboard, the mouse choices, tooltips) and key names.
+# action.<id>: the id is 1.x's action id in keys.rs ACTIONS (settings lines key.<id>= stay English).
+
+## Actions (Settings > Keyboard)
+action.next row keys.rs ACTIONS
+  en Next file
+  nl Volgend bestand
+  ru Следующий файл
+action.previous row keys.rs ACTIONS
+  en Previous file
+  nl Vorig bestand
+  ru Предыдущий файл
+action.first row keys.rs ACTIONS
+  en First file
+  nl Eerste bestand
+  ru Первый файл
+action.last row keys.rs ACTIONS
+  en Last file
+  nl Laatste bestand
+  ru Последний файл
+action.shuffle row keys.rs ACTIONS
+  en Shuffle on/off
+  nl Willekeurige volgorde aan/uit
+  ru Случайный порядок вкл./откл.
+action.grid row keys.rs ACTIONS
+  en All files
+  nl Alle bestanden
+  ru Все файлы
+action.strip row keys.rs ACTIONS
+  en Thumbnail strip on/off
+  nl Miniatuurstrook aan/uit
+  ru Лента эскизов вкл./откл.
+action.play row keys.rs ACTIONS
+  en Play / pause
+  nl Afspelen / pauzeren
+  ru Воспроизведение/пауза
+action.skipBack row keys.rs ACTIONS
+  en Skip back
+  nl Terugspringen
+  ru Перемотать назад
+action.skipForward row keys.rs ACTIONS
+  en Skip forward
+  nl Vooruitspringen
+  ru Перемотать вперед
+action.back5 row keys.rs ACTIONS
+  en Back 5 seconds
+  nl 5 seconden terug
+  ru Назад на 5 секунд
+action.forward5 row keys.rs ACTIONS
+  en Forward 5 seconds
+  nl 5 seconden vooruit
+  ru Вперед на 5 секунд
+action.frameBack row keys.rs ACTIONS, viewer_menus.rs VIDEO
+  en Previous frame
+  nl Vorig frame
+  ru Предыдущий кадр
+action.frameForward row keys.rs ACTIONS, viewer_menus.rs VIDEO
+  en Next frame
+  nl Volgend frame
+  ru Следующий кадр
+action.loopA row keys.rs ACTIONS, viewer_menus.rs VIDEO
+  en Loop from here (A)
+  nl Herhalen vanaf hier (A)
+  ru Повтор с этого места (A)
+action.loopB row keys.rs ACTIONS, viewer_menus.rs VIDEO
+  en Loop until here (B)
+  nl Herhalen tot hier (B)
+  ru Повтор до этого места (B)
+action.loopStop row keys.rs ACTIONS, viewer_menus.rs video_rows
+  en Stop A-B loop
+  nl A-B-herhaling stoppen
+  ru Остановить повтор A–B
+action.repeat row keys.rs ACTIONS
+  en Repeat video on/off
+  nl Video herhalen aan/uit
+  ru Повтор видео вкл./откл.
+action.stats row keys.rs ACTIONS
+  en Playback stats on/off
+  nl Afspeelstatistieken aan/uit
+  ru Статистика воспроизведения вкл./откл.
+action.volumeUp row keys.rs ACTIONS, viewer_menus.rs hidden_video
+  en Volume up
+  nl Volume omhoog
+  ru Громче
+action.volumeDown row keys.rs ACTIONS, viewer_menus.rs hidden_video
+  en Volume down
+  nl Volume omlaag
+  ru Тише
+action.mute row keys.rs ACTIONS
+  en Mute
+  nl Dempen
+  ru Отключить звук
+action.speedDown row keys.rs ACTIONS, viewer_menus.rs hidden_video
+  en Slower
+  nl Langzamer
+  ru Медленнее
+action.speedUp row keys.rs ACTIONS, viewer_menus.rs hidden_video
+  en Faster
+  nl Sneller
+  ru Быстрее
+action.speedNormal row keys.rs ACTIONS, viewer_menus.rs hidden_video
+  en Normal speed
+  nl Normale snelheid
+  ru Обычная скорость
+action.trim row keys.rs ACTIONS, viewer_menus.rs VIDEO
+  en Trim
+  nl Inkorten
+  ru Обрезать
+  note Trim = cut a video shorter (Windows Photos / Clipchamp: "Inkorten" / "Обрезать"). Crop is a different word: "Bijsnijden" / "Кадрировать".
+action.crop row keys.rs ACTIONS, viewer_menus.rs TOP VIDEO
+  en Crop
+  nl Bijsnijden
+  ru Кадрировать
+action.saveFrame row keys.rs ACTIONS, viewer_menus.rs VIDEO
+  en Save frame
+  nl Frame opslaan
+  ru Сохранить кадр
+action.copyFrame row keys.rs ACTIONS, viewer_menus.rs VIDEO
+  en Copy frame
+  nl Frame kopiëren
+  ru Копировать кадр
+action.compatible row keys.rs ACTIONS, viewer_menus.rs VIDEO
+  en Make compatible copy
+  nl Compatibele kopie maken
+  ru Создать совместимую копию
+action.subtitles row keys.rs ACTIONS (later)
+  en Subtitles on/off
+  nl Ondertiteling aan/uit
+  ru Субтитры вкл./откл.
+action.captions row keys.rs ACTIONS (later)
+  en Make captions automatically
+  nl Ondertiteling automatisch maken
+  ru Создать субтитры автоматически
+action.burn row keys.rs ACTIONS (later)
+  en Save a copy with subtitles
+  nl Kopie met ondertiteling opslaan
+  ru Сохранить копию с субтитрами
+action.editSubs row keys.rs ACTIONS (later)
+  en Edit subtitles
+  nl Ondertiteling bewerken
+  ru Изменить субтитры
+action.toJpg row keys.rs ACTIONS, viewer_menus.rs top_item
+  en Convert to JPG
+  nl Converteren naar JPG
+  ru Преобразовать в JPG
+action.toPng row keys.rs ACTIONS, viewer_menus.rs top_item
+  en Convert to PNG
+  nl Converteren naar PNG
+  ru Преобразовать в PNG
+action.rotate row keys.rs ACTIONS, viewer_menus.rs TOP
+  en Rotate right
+  nl Rechtsom draaien
+  ru Повернуть вправо
+action.rotateLeft row keys.rs ACTIONS, viewer_menus.rs TOP
+  en Rotate left
+  nl Linksom draaien
+  ru Повернуть влево
+action.saveRotation row keys.rs ACTIONS, viewer_menus.rs TOP
+  en Save rotation to file
+  nl Draaiing in bestand opslaan
+  ru Сохранить поворот в файле
+action.zoomIn row keys.rs ACTIONS
+  en Zoom in
+  nl Inzoomen
+  ru Увеличить
+action.zoomOut row keys.rs ACTIONS
+  en Zoom out
+  nl Uitzoomen
+  ru Уменьшить
+action.fit row keys.rs ACTIONS
+  en Fit to window
+  nl Aanpassen aan venster
+  ru По размеру окна
+action.actualSize row keys.rs ACTIONS
+  en Actual size (100%)
+  nl Werkelijke grootte (100%)
+  ru Фактический размер (100 %)
+action.fullscreen row keys.rs ACTIONS
+  en Full screen
+  nl Volledig scherm
+  ru Во весь экран
+action.mini row keys.rs ACTIONS
+  en Mini player
+  nl Minispeler
+  ru Мини-проигрыватель
+action.pin row keys.rs ACTIONS
+  en Keep on top on/off
+  nl Altijd bovenop aan/uit
+  ru Поверх всех окон вкл./откл.
+action.slideshow row keys.rs ACTIONS
+  en Slideshow
+  nl Diavoorstelling
+  ru Слайд-шоу
+action.info row keys.rs ACTIONS
+  en File info
+  nl Bestandsinfo
+  ru Сведения о файле
+action.open row keys.rs ACTIONS
+  en Open
+  nl Openen
+  ru Открыть
+action.saveAs row keys.rs ACTIONS, viewer_menus.rs TOP
+  en Save as
+  nl Opslaan als
+  ru Сохранить как
+action.copy row keys.rs ACTIONS
+  en Copy
+  nl Kopiëren
+  ru Копировать
+action.copyPath row keys.rs ACTIONS, viewer_menus.rs TOP
+  en Copy file path
+  nl Bestandspad kopiëren
+  ru Копировать путь к файлу
+action.showInFolder row keys.rs ACTIONS
+  en Show in folder
+  nl Weergeven in map
+  ru Показать в папке
+action.openWith row keys.rs ACTIONS
+  en Open with
+  nl Openen met
+  ru Открыть с помощью
+action.delete row keys.rs ACTIONS
+  en Delete
+  nl Verwijderen
+  ru Удалить
+action.settings row keys.rs ACTIONS
+  en Settings
+  nl Instellingen
+  ru Параметры
+action.close row keys.rs ACTIONS
+  en Close window
+  nl Venster sluiten
+  ru Закрыть окно
+action.jumpBack row keys.rs ACTIONS
+  en Undo the last jump
+  nl Laatste sprong ongedaan maken
+  ru Вернуться к месту до перехода
+  note After a click or drag on the time bar: back to where the video was; again = forth.
+action.newWindow row keys.rs ACTIONS, viewer_menus.rs TOP
+  en New window
+  nl Nieuw venster
+  ru Новое окно
+
+## Key names (key boxes, menus, tooltips)
+# keys.rs display() and ui.rs key_name(): what the user sees. The settings file keeps 1.x's WPF names (never translated).
+# Letters, digits, F1-F12, Ctrl, Shift, Alt, Tab, Esc, Enter, Home, End, Insert, Delete, Backspace, Page Up / Page Down
+# and Print Screen stay as printed on the keys (Dutch and Russian keyboards print them in English too).
+key.delete key ui.rs key_name (the key cap's own word, not the verb)
+  en Delete
+  nl Delete
+  ru Delete
+key.space key ui.rs key_name, keys.rs display
+  en Space
+  nl Spatie
+  ru Пробел
+key.left key ui.rs key_name
+  en Left
+  nl Links
+  ru Влево
+  note Arrow keys, short so "Shift+Left" fits the key box: Windows' own long names are "Pijl-links" / "Стрелка влево".
+key.right key ui.rs key_name
+  en Right
+  nl Rechts
+  ru Вправо
+key.up key ui.rs key_name
+  en Up
+  nl Omhoog
+  ru Вверх
+key.down key ui.rs key_name
+  en Down
+  nl Omlaag
+  ru Вниз
+key.pause key ui.rs key_name
+  en Pause
+  nl Pause
+  ru Pause
+key.menu key ui.rs key_name
+  en Menu
+  nl Menu
+  ru Меню
+key.browserBack key ui.rs key_name
+  en Browser Back
+  nl Browser terug
+  ru Браузер: назад
+key.browserForward key ui.rs key_name
+  en Browser Forward
+  nl Browser vooruit
+  ru Браузер: вперед
+key.mute key ui.rs key_name
+  en Mute
+  nl Dempen
+  ru Без звука
+key.volumeDown key ui.rs key_name
+  en Volume Down
+  nl Volume omlaag
+  ru Тише
+key.volumeUp key ui.rs key_name
+  en Volume Up
+  nl Volume omhoog
+  ru Громче
+key.nextTrack key ui.rs key_name
+  en Next Track
+  nl Volgend nummer
+  ru Следующий трек
+key.prevTrack key ui.rs key_name
+  en Previous Track
+  nl Vorig nummer
+  ru Предыдущий трек
+key.other key ui.rs key_name
+  en Key {vk}
+  nl Toets {vk}
+  ru Клавиша {vk}
+key.press key paint.rs, a11y.rs
+  en Press a key
+  nl Druk op een toets
+  ru Нажмите клавишу
+key.none name a11y.rs
+  en None
+  nl Geen
+  ru Нет

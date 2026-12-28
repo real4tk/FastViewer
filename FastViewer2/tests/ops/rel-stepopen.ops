@@ -1,0 +1,8 @@
+ready
+wait 0.8
+stepopen IMG_1005.jpg
+wait 1.2
+expect file ~ IMG_1005
+wait 0.5
+expect file ~ IMG_1005
+end

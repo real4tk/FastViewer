@@ -1,0 +1,520 @@
+# The editor: Trim (viewer_trim.rs), Crop (viewer_crop.rs), the job card and saving (viewer_editor.rs) and
+# Replace original (replace.rs). The trim bar's menus are in app_menus.txt (trim.*).
+# Sentences that English builds from pieces ("This {noun} ...", "Couldn't {verb} ...") are whole sentences here,
+# one per case, because Dutch and Russian change the words around the noun.
+
+## Trim bar
+trim.notVideo toast viewer_trim.rs trim_start
+  en Trim is for videos
+  nl Inkorten is voor video's
+  ru Обрезка — только для видео
+trim.tooShort toast viewer_trim.rs trim_start
+  en This video is too short to trim
+  nl Deze video is te kort om in te korten
+  ru Видео слишком короткое для обрезки
+trim.barName name viewer_trim.rs trim_build
+  en Trim bar
+  nl Inkortbalk
+  ru Панель обрезки
+trim.title trimbar viewer_trim.rs trim_build, trim_layout
+  en Trim  {length}
+  nl Inkorten  {length}
+  ru Обрезка  {length}
+  note Two spaces before the length, as now. {length} is "12.5 s" (fvlang::fmt::secs) or "1:05".
+trim.sound trimbar viewer_trim.rs trim_build
+  en Sound
+  nl Geluid
+  ru Звук
+trim.soundTip tip viewer_trim.rs trim_build
+  en The volume of each sound track in the clip
+  nl Het volume van elk geluidsspoor in het fragment
+  ru Громкость каждой звуковой дорожки во фрагменте
+trim.gifTip tip viewer_trim.rs trim_build
+  en Make a GIF of the selection
+  nl Een GIF van de selectie maken
+  ru Создать анимированный GIF из фрагмента
+trim.discord trimbar viewer_trim.rs trim_build
+  en Discord
+  nl Discord
+  ru Discord
+trim.discordTip tip viewer_trim.rs trim_build
+  en Send to Discord: a copy that fits its size, ready to paste
+  nl Naar Discord sturen: een kopie die klein genoeg is, klaar om te plakken
+  ru Отправить в Discord: копия нужного размера, готовая к вставке
+trim.cancel trimbar viewer_trim.rs trim_build
+  en Cancel
+  nl Annuleren
+  ru Отмена
+trim.cancelTip tip viewer_trim.rs trim_build
+  en Leave trimming (Esc)
+  nl Stoppen met inkorten (Esc)
+  ru Выйти из обрезки (Esc)
+trim.replace trimbar viewer_trim.rs trim_build
+  en Replace original
+  nl Vervangen
+  ru Заменить
+  note Shortened in Dutch and Russian so the trim bar's labels fit at 900 DIPs like English's (the tooltip says it in full).
+trim.replaceTip tip viewer_trim.rs trim_build
+  en Replace the original with the clip (the original goes to the Recycle Bin)
+  nl Het origineel vervangen door het fragment (het origineel gaat naar de Prullenbak)
+  ru Поставить фрагмент на место исходного файла (исходный — в корзину)
+trim.save trimbar viewer_trim.rs trim_build
+  en Save clip
+  nl Opslaan
+  ru Сохранить
+  note Shortened like trim.replace; the texts that name these buttons use the short names too.
+trim.saveTip tip viewer_trim.rs trim_build
+  en Save the selection as a new video (Enter)
+  nl De selectie opslaan als nieuwe video (Enter)
+  ru Сохранить фрагмент как новое видео (Enter)
+trim.moreTip tip viewer_trim.rs trim_build
+  en More ways to save
+  nl Meer manieren om op te slaan
+  ru Другие способы сохранения
+trim.playSel name viewer_trim.rs trim_build
+  en Play selection
+  nl Selectie afspelen
+  ru Воспроизвести выделенный фрагмент
+trim.playSelTip tip viewer_trim.rs trim_build
+  en Play the selection on repeat
+  nl Selectie afspelen (steeds opnieuw)
+  ru Воспроизвести выделенный фрагмент (по кругу)
+trim.filmstrip name viewer_trim.rs trim_build
+  en Filmstrip
+  nl Filmstrip
+  ru Кадры
+trim.hintFrames trimhint viewer_trim.rs trim_layout
+  en Single frames. Let go to zoom out
+  nl Losse frames. Loslaten om uit te zoomen
+  ru Отдельные кадры. Отпустите, чтобы отдалить
+trim.hintZoomed trimhint viewer_trim.rs trim_layout
+  en Zoomed in. Hold still for single frames
+  nl Ingezoomd. Stilhouden voor losse frames
+  ru Приближено. Не двигайте мышь, чтобы увидеть отдельные кадры
+trim.hintHold trimhint viewer_trim.rs trim_layout
+  en Hold still to zoom in to single frames
+  nl Stilhouden om in te zoomen op losse frames
+  ru Не двигайте мышь, чтобы увидеть отдельные кадры
+trim.hintDrag trimhint viewer_trim.rs trim_layout
+  en Drag the ends to choose the part to keep
+  nl Sleep de randen om te selecteren
+  ru Перетащите края, чтобы выбрать фрагмент
+trim.saveClipKey menu viewer_trim.rs trim_event
+  en Save clip
+  nl Fragment opslaan
+  ru Сохранить фрагмент
+
+## Trim's Sound card
+trim.trackVolume name viewer_trim.rs sound_card
+  en {track} volume
+  nl Volume {track}
+  ru Громкость: {track}
+trim.trackReset name viewer_trim.rs sound_card
+  en {track}: back to 100%
+  nl {track}: terug naar 100%
+  ru {track}: вернуть 100 %
+trim.resetTip tip viewer_trim.rs sound_card
+  en Back to 100%
+  nl Terug naar 100%
+  ru Вернуть 100 %
+
+## Saving from Trim
+trim.cantOverwrite dialog viewer_trim.rs trim_save
+  en Pick another name. To overwrite the video, use Replace original.
+  nl Kies een andere naam. Gebruik Vervangen als je de video zelf wilt vervangen.
+  ru Выберите другое имя. Чтобы заменить само видео, нажмите «Заменить».
+trim.savingSmaller card viewer_trim.rs trim_save
+  en Saving a smaller clip
+  nl Kleiner fragment opslaan
+  ru Сохранение уменьшенного фрагмента
+trim.makingCompatible card viewer_trim.rs, viewer_editor.rs
+  en Making a compatible copy
+  nl Compatibele kopie maken
+  ru Создание совместимой копии
+trim.savingClip card viewer_trim.rs trim_save
+  en Saving the clip
+  nl Fragment opslaan
+  ru Сохранение фрагмента
+trim.gifTooLong dialog viewer_trim.rs trim_gif
+  en A GIF can be up to a minute long. Make the selection shorter.
+  nl Een GIF kan hoogstens een minuut duren. Maak de selectie korter.
+  ru GIF может длиться не больше минуты. Сократите фрагмент.
+trim.gifOverVideo dialog viewer_trim.rs trim_gif
+  en Pick another name. This one is taken by the video.
+  nl Kies een andere naam: de GIF kan de video zelf niet overschrijven
+  ru GIF нельзя сохранить поверх самого видео. Выберите другое имя.
+trim.makingGif card viewer_trim.rs trim_gif
+  en Making the GIF
+  nl GIF maken
+  ru Создание GIF
+trim.fitting card viewer_trim.rs trim_discord
+  en Making it fit in {mb}
+  nl Passend maken voor {mb}
+  ru Уменьшение до {mb}
+  note {mb} is "10 MB" from fvlang::fmt (with the unit).
+trim.tooLongFor tip viewer_trim.rs discord_row (a size of Send to Discord, greyed)
+  en Too long for {mb}. Trim a part first.
+  nl Te lang voor {mb}. Kort de video eerst in.
+  ru Слишком длинное видео для {mb}. Сначала обрежьте его.
+  note {mb} is "20 MB" from fvlang::fmt (with the unit).
+trim.cantReplaceTitle dlgtitle viewer_trim.rs trim_replace_ask
+  en Can't replace the original
+  nl Kan het origineel niet vervangen
+  ru Не удается заменить исходный файл
+trim.replaceTitle dlgtitle viewer_trim.rs trim_replace_ask
+  en Replace {name}?
+  nl {name} vervangen?
+  ru Заменить {name}?
+trim.replaceBody dialog viewer_trim.rs trim_replace_ask
+  en The clip takes the original's name and dates, so it stays in the same place in the folder, and keeps every sound track as it is. The original goes to the Recycle Bin.
+  nl Het fragment krijgt de naam en datums van het origineel en blijft dus op dezelfde plek in de map. Alle geluidssporen blijven behouden. Het origineel gaat naar de Prullenbak.
+  ru Фрагмент получит имя и даты исходного файла, поэтому останется на том же месте в папке и сохранит все звуковые дорожки. Исходный файл будет перемещен в корзину.
+trim.replaceBodySpeed dialog viewer_trim.rs trim_replace_ask
+  en The clip takes the original's name and dates, so it stays in the same place in the folder, and keeps every sound track as it is. The original goes to the Recycle Bin. It is saved at {speed}.
+  nl Het fragment krijgt de naam en datums van het origineel en blijft dus op dezelfde plek in de map. Alle geluidssporen blijven behouden. Het origineel gaat naar de Prullenbak. Het fragment wordt opgeslagen op {speed}.
+  ru Фрагмент получит имя и даты исходного файла, поэтому останется на том же месте в папке и сохранит все звуковые дорожки. Исходный файл будет перемещен в корзину. Скорость при сохранении: {speed}.
+trim.replaceBtn dlgbtn viewer_trim.rs trim_replace_ask
+  en Replace
+  nl Vervangen
+  ru Заменить
+btn.ok dlgbtn viewer_*.rs dialogs and cards
+  en OK
+  nl OK
+  ru ОК
+  note Windows' own OK: Cyrillic "ОК" in Russian.
+trim.replacing card viewer_trim.rs trim_replace
+  en Replacing {name}
+  nl {name} vervangen
+  ru Замена файла {name}
+
+## Crop bar
+crop.anyShape menu viewer_crop.rs SHAPES
+  en Any shape
+  nl Vrije vorm
+  ru Произвольная
+crop.original menu viewer_crop.rs SHAPES
+  en Original
+  nl Origineel
+  ru Исходные пропорции
+crop.square menu viewer_crop.rs SHAPES
+  en Square
+  nl Vierkant
+  ru Квадрат
+crop.notMedia toast viewer_crop.rs crop_start
+  en Crop is for photos and videos
+  nl Bijsnijden is voor foto's en video's
+  ru Кадрирование — только для фото и видео
+crop.barName name viewer_crop.rs crop_build
+  en Crop bar
+  nl Bijsnijbalk
+  ru Панель кадрирования
+crop.title cropbar viewer_crop.rs crop_build
+  en Crop
+  nl Bijsnijden
+  ru Кадрирование
+crop.shape cropbar viewer_crop.rs crop_build
+  en Shape
+  nl Vorm
+  ru Форма
+crop.shapeTip tip viewer_crop.rs crop_build
+  en Shape of the crop
+  nl De vorm van het kader
+  ru Форма рамки
+crop.reset cropbar viewer_crop.rs crop_build
+  en Reset
+  nl Herstellen
+  ru Сбросить
+  note Only the crop bar's Reset; btn.reset (Settings) has its own words.
+crop.resetTip tip viewer_crop.rs crop_build
+  en Back to the whole picture
+  nl Terug naar het hele beeld
+  ru Вернуться ко всему изображению
+crop.cancel cropbar viewer_crop.rs crop_build
+  en Cancel
+  nl Annuleren
+  ru Отмена
+crop.cancelTip tip viewer_crop.rs crop_build
+  en Leave without saving (Esc)
+  nl Sluiten zonder opslaan (Esc)
+  ru Выйти без сохранения (Esc)
+crop.saveCopy cropbar viewer_crop.rs crop_build
+  en Save a copy
+  nl Kopie opslaan
+  ru Сохранить копию
+crop.saveCopyTip tip viewer_crop.rs crop_build
+  en Save the cropped picture as a new file (Enter)
+  nl De uitsnede als nieuw bestand opslaan (Enter)
+  ru Сохранить кадрированное изображение как новый файл (Enter)
+crop.save cropbar viewer_crop.rs crop_build
+  en Save
+  nl Opslaan
+  ru Сохранить
+crop.saveTip tip viewer_crop.rs crop_build
+  en Crop the file itself (the original goes to the Recycle Bin)
+  nl Het bestand zelf bijsnijden (het origineel gaat naar de Prullenbak)
+  ru Кадрировать сам файл (исходный — в корзину)
+crop.saveOffTip tip viewer_crop.rs crop_build
+  en FastViewer can't save over this type of file. Use Save a copy.
+  nl Dit type bestand kan niet worden overschreven. Gebruik Kopie opslaan.
+  ru Файлы этого типа нельзя перезаписать. Используйте «Сохранить копию».
+crop.nothing toast viewer_crop.rs crop_save
+  en Nothing to crop: the whole picture is selected
+  nl Niets bij te snijden: het kader bevat het hele beeld
+  ru Нечего кадрировать: рамка охватывает все изображение
+crop.cantOverTitle dlgtitle viewer_crop.rs crop_save
+  en Can't save over the original
+  nl Kan het origineel niet overschrijven
+  ru Не удается сохранить поверх исходного файла
+crop.cropping card viewer_crop.rs crop_save
+  en Cropping {name}
+  nl {name} bijsnijden
+  ru Кадрирование файла {name}
+crop.pickOther dialog viewer_crop.rs crop_save
+  en Pick another name. To crop the file itself, use Save.
+  nl Kies een andere naam. Gebruik Opslaan om het bestand zelf bij te snijden.
+  ru Выберите другое имя. Чтобы кадрировать сам файл, нажмите «Сохранить».
+crop.savingVideo card viewer_crop.rs crop_save
+  en Saving the cropped video
+  nl Bijgesneden video opslaan
+  ru Сохранение кадрированного видео
+crop.savingPicture card viewer_crop.rs crop_save
+  en Saving the cropped picture
+  nl Bijgesneden foto opslaan
+  ru Сохранение кадрированного изображения
+
+## Names of saved files: "name (clip).mp4", "name (clip 2).mp4"
+save.tag.clip fmt viewer_trim.rs trim_save, viewer_editor.rs free_name
+  en clip
+  nl fragment
+  ru фрагмент
+save.tag.smaller fmt viewer_trim.rs trim_save
+  en smaller
+  nl kleiner
+  ru уменьшенный
+save.tag.compatible fmt viewer_trim.rs, viewer_editor.rs
+  en compatible
+  nl compatibel
+  ru совместимый
+save.tag.cropped fmt viewer_crop.rs crop_save
+  en cropped
+  nl bijgesneden
+  ru кадрированный
+save.name fmt viewer_editor.rs free_name
+  en {stem} ({tag})
+  nl {stem} ({tag})
+  ru {stem} ({tag})
+save.nameN fmt viewer_editor.rs free_name
+  en {stem} ({tag} {n})
+  nl {stem} ({tag} {n})
+  ru {stem} ({tag} {n})
+
+## The job card (viewer_editor.rs)
+card.oneAtATime toast viewer_editor.rs job_busy
+  en Wait for “{what}” to finish, or cancel it first
+  nl Wacht tot “{what}” klaar is, of annuleer het eerst
+  ru Сначала дождитесь окончания задачи «{what}» или отмените ее
+card.turnSavingVideo toast viewer_editor.rs job_busy
+  en A rotation is still being saved. Try again in a moment.
+  nl Er wordt nog een draaiing opgeslagen. Probeer het zo opnieuw.
+  ru Поворот еще сохраняется. Попробуйте чуть позже.
+card.cancel cardbtn viewer_editor.rs card_show
+  en Cancel
+  nl Annuleren
+  ru Отмена
+card.progress card viewer_editor.rs jobs_tick
+  en {what}  {pct}
+  nl {what}  {pct}
+  ru {what}  {pct}
+  note {pct} from fvlang::fmt::percent. While the engine reports a step: "{what}: {step}" (card.step) comes first.
+card.step card viewer_editor.rs jobs_tick
+  en {what}: {step}
+  nl {what}: {step}
+  ru {what}: {step}
+  note {step} is the engine's step through fvlang::message(), lower-cased in English only (Dutch and Russian lower-case the first letter too).
+card.cancelledFile card viewer_editor.rs jobs_tick
+  en Canceled. {name} wasn't changed.
+  nl Geannuleerd. {name} is niet gewijzigd.
+  ru Отменено. Файл {name} не изменен.
+card.cancelled card viewer_editor.rs jobs_tick
+  en Canceled
+  nl Geannuleerd
+  ru Отменено
+card.couldntReplace card viewer_editor.rs jobs_tick
+  en Couldn't replace {name}. {message}
+  nl Kan {name} niet vervangen. {message}
+  ru Не удалось заменить файл {name}. {message}
+  note {message} is the engine's message through fvlang::message().
+card.couldntFinish card viewer_editor.rs jobs_tick
+  en Couldn't finish. {message}
+  nl Kan niet voltooien. {message}
+  ru Не удалось завершить. {message}
+card.saved card viewer_editor.rs job_done
+  en Saved {name}
+  nl {name} opgeslagen
+  ru Файл {name} сохранен
+card.savedSecs card viewer_editor.rs job_done
+  en Saved {name} ({length})
+  nl {name} opgeslagen ({length})
+  ru Файл {name} сохранен ({length})
+card.showInFolder cardbtn viewer_editor.rs card_show
+  en Show in folder
+  nl Weergeven in map
+  ru Показать в папке
+card.readyToPaste card viewer_editor.rs job_done
+  en Ready to paste: {name} ({size}). Press Ctrl+V in Discord
+  nl Klaar om te plakken: {name} ({size}). Druk op Ctrl+V in Discord
+  ru Готово к вставке: {name} ({size}). Нажмите Ctrl+V в Discord
+card.savedSize card viewer_editor.rs job_done
+  en Saved {name} ({size})
+  nl {name} opgeslagen ({size})
+  ru Файл {name} сохранен ({size})
+card.copyToPaste cardbtn viewer_editor.rs card_show
+  en Copy
+  nl Kopiëren
+  ru Копировать
+card.saving name viewer_editor.rs card_show
+  en Saving
+  nl Opslaan
+  ru Сохранение
+card.copied toast viewer_editor.rs card_event
+  en Copied. Press Ctrl+V to paste it.
+  nl Gekopieerd: druk op Ctrl+V om te plakken
+  ru Скопировано: нажмите Ctrl+V, чтобы вставить
+card.replacingDots card viewer_editor.rs replace_swap
+  en Replacing {name}...
+  nl {name} vervangen...
+  ru Замена файла {name}...
+card.savingDots card viewer_editor.rs crop_swap
+  en Saving {name}...
+  nl {name} opslaan...
+  ru Сохранение файла {name}...
+card.clipBad card viewer_editor.rs replace_swap
+  en the clip wasn't saved correctly, so the original wasn't changed. Try again, or use Save clip.
+  nl het fragment is niet goed opgeslagen, dus het origineel is niet gewijzigd. Probeer het opnieuw of gebruik Opslaan.
+  ru при сохранении фрагмента произошла ошибка, исходный файл не изменен. Попробуйте снова или используйте «Сохранить».
+card.cropBad card viewer_editor.rs crop_swap
+  en the cropped copy wasn't saved correctly, so the original wasn't changed. Try again, or use Save a copy.
+  nl de bijgesneden kopie is niet goed opgeslagen, dus het origineel is niet gewijzigd. Probeer het opnieuw of gebruik Kopie opslaan.
+  ru при сохранении кадрированной копии произошла ошибка, исходный файл не изменен. Попробуйте снова или используйте «Сохранить копию».
+card.replacedClip card viewer_editor.rs swap_done
+  en Replaced {name} with the clip. The original is in the Recycle Bin.
+  nl {name} vervangen door het fragment. Het origineel staat in de Prullenbak.
+  ru Файл {name} заменен фрагментом. Исходный файл в корзине.
+card.replacedClipSecs card viewer_editor.rs swap_done
+  en Replaced {name} with the clip ({length}). The original is in the Recycle Bin.
+  nl {name} vervangen door het fragment ({length}). Het origineel staat in de Prullenbak.
+  ru Файл {name} заменен фрагментом ({length}). Исходный файл в корзине.
+card.replacedCrop card viewer_editor.rs swap_done
+  en Replaced {name} with the cropped picture. The original is in the Recycle Bin.
+  nl {name} vervangen door de uitsnede. Het origineel staat in de Prullenbak.
+  ru Файл {name} заменен кадрированным изображением. Исходный файл в корзине.
+card.couldntReplaceWhy card viewer_editor.rs swap_done
+  en Couldn't replace {name}. {why}
+  nl Kan {name} niet vervangen. {why}
+  ru Не удалось заменить файл {name}. {why}
+card.couldntCropInto card viewer_editor.rs swap_done
+  en Couldn't save the crop into {name}. {why}
+  nl Kan {name} niet bijsnijden. {why}
+  ru Не удалось кадрировать файл {name}. {why}
+card.compatOver dialog viewer_editor.rs save_compatible
+  en Pick another name. This one is taken by the video.
+  nl Kies een andere naam: de kopie kan de video zelf niet overschrijven
+  ru Копию нельзя сохранить поверх самого видео. Выберите другое имя.
+card.noFrame toast viewer_editor.rs save_frame
+  en No frame to save yet
+  nl Nog geen frame om op te slaan
+  ru Пока нечего сохранять
+card.frameFailed card viewer_editor.rs save_frame
+  en Couldn't save the frame. {why}
+  nl Kan het frame niet opslaan. {why}
+  ru Не удалось сохранить кадр. {why}
+card.converting card viewer_editor.rs convert_photo
+  en Converting to {type}
+  nl Converteren naar {type}
+  ru Преобразование в {type}
+card.turnRemembered toast viewer_editor.rs turn_tick
+  en The rotation is remembered in FastViewer ({why})
+  nl Alleen in FastViewer gedraaid ({why})
+  ru Поворот запомнен только в FastViewer ({why})
+card.turnSaved toast viewer_editor.rs turn_tick
+  en Rotation saved to the file
+  nl Draaiing in het bestand opgeslagen
+  ru Поворот сохранен в файле
+card.turnSavingFile toast viewer_editor.rs turn_busy
+  en The rotation is still being saved. Try again in a moment.
+  nl De draaiing wordt nog opgeslagen. Probeer het zo opnieuw.
+  ru Поворот еще сохраняется. Попробуйте чуть позже.
+
+## Replace original: why it can't (replace.rs cant_replace / cant_swap) and what went wrong (swap)
+replace.onlyMp4 dialog replace.rs cant_replace
+  en Only MP4 and MOV videos can be replaced. Use Save clip to save the selection as a new video.
+  nl Vervangen werkt alleen met MP4- en MOV-video's. Gebruik Opslaan om de selectie als nieuwe video te bewaren.
+  ru «Заменить» работает для видео MP4 и MOV. Чтобы сохранить фрагмент как новое видео, нажмите «Сохранить».
+replace.altClip dialog replace.rs cant_replace
+  en Use Save clip to save the selection as a new video.
+  nl Gebruik Opslaan om de selectie als nieuwe video te bewaren.
+  ru Нажмите «Сохранить», чтобы сохранить фрагмент как новое видео.
+replace.altCopy dialog viewer_crop.rs crop_save
+  en Use Save a copy.
+  nl Gebruik Kopie opslaan.
+  ru Используйте «Сохранить копию».
+replace.cantChange.video dialog replace.rs cant_swap
+  en This video can't be changed from here. {alt}
+  nl Deze video kan hier niet worden gewijzigd. {alt}
+  ru Здесь нельзя изменить это видео. {alt}
+replace.cantChange.picture dialog replace.rs cant_swap
+  en This picture can't be changed from here. {alt}
+  nl Deze foto kan hier niet worden gewijzigd. {alt}
+  ru Здесь нельзя изменить это изображение. {alt}
+replace.readOnly.video dialog replace.rs cant_swap
+  en This video is read-only, so it can't be changed. {alt}
+  nl Deze video is alleen-lezen en kan dus niet worden gewijzigd. {alt}
+  ru Это видео доступно только для чтения, его нельзя изменить. {alt}
+replace.readOnly.picture dialog replace.rs cant_swap
+  en This picture is read-only, so it can't be changed. {alt}
+  nl Deze foto is alleen-lezen en kan dus niet worden gewijzigd. {alt}
+  ru Это изображение доступно только для чтения, его нельзя изменить. {alt}
+replace.network dialog replace.rs cant_swap
+  en Network folders have no Recycle Bin to keep the original in. {alt}
+  nl Netwerkmappen hebben geen Prullenbak om het origineel in te bewaren. {alt}
+  ru В сетевых папках нет корзины, поэтому исходный файл нельзя будет вернуть. {alt}
+replace.noBin dialog replace.rs cant_swap
+  en This drive has no Recycle Bin to keep the original in. {alt}
+  nl Dit station heeft geen Prullenbak om het origineel in te bewaren. {alt}
+  ru На этом диске нет корзины, поэтому исходный файл нельзя будет вернуть. {alt}
+replace.notNtfs dialog replace.rs cant_swap
+  en The original can't be replaced safely on this type of drive. {alt}
+  nl Op dit soort station kan het origineel niet veilig worden vervangen. {alt}
+  ru На этом диске нельзя безопасно заменить файл. {alt}
+replace.keptAs card replace.rs put_back
+  en the original is still in the folder, now named {link}. Rename it back to {name}.
+  nl het origineel staat nog in de map als {link}. Geef het weer de naam {name}.
+  ru исходный файл остался в папке под именем {link}. Переименуйте его обратно в {name}.
+replace.cantRead card replace.rs swap
+  en the original can't be read, so nothing was changed.
+  nl het origineel kan niet worden gelezen, dus er is niets gewijzigd.
+  ru не удалось прочитать исходный файл, поэтому ничего не изменено.
+replace.tooManyCopies card replace.rs swap
+  en the folder has too many leftover copies of it (.fvkeep files).
+  nl er staan te veel oude kopieën van het origineel in de map (.fvkeep-bestanden).
+  ru в папке слишком много оставшихся копий этого файла (файлы .fvkeep), поэтому ничего не изменено.
+replace.inUse card replace.rs swap
+  en another app is using the original. Close it there and try again.
+  nl een andere app gebruikt het origineel. Sluit het daar en probeer het opnieuw.
+  ru исходный файл занят другим приложением. Закройте его там и попробуйте снова.
+replace.notSafeCode card replace.rs swap
+  en Windows couldn't make a backup of the original, so nothing was changed (error {code}).
+  nl Windows kon geen reservekopie van het origineel maken, dus er is niets gewijzigd (fout {code}).
+  ru не удалось создать резервную копию исходного файла (ошибка {code}), поэтому ничего не изменено.
+replace.notSafe card replace.rs swap
+  en Windows couldn't make a backup of the original, so nothing was changed.
+  nl Windows kon geen reservekopie van het origineel maken, dus er is niets gewijzigd.
+  ru не удалось создать резервную копию исходного файла, поэтому ничего не изменено.
+replace.binFailed card replace.rs swap
+  en Windows couldn't move the original to the Recycle Bin, so nothing was changed. Save a new file instead.
+  nl Windows kon het origineel niet naar de Prullenbak verplaatsen, dus er is niets gewijzigd. Sla het resultaat op als nieuw bestand.
+  ru Windows не удалось переместить исходный файл в корзину, поэтому он не изменен. Сохраните результат как новый файл.
+replace.putBack card replace.rs swap
+  en the new file couldn't be put in place, so the original was put back. You can delete the extra copy in the Recycle Bin.
+  nl het nieuwe bestand kon het origineel niet vervangen, dus het origineel is teruggezet. De extra kopie in de Prullenbak kun je verwijderen.
+  ru новый файл не удалось поставить на место исходного. Исходный файл возвращен без изменений. (Его лишняя копия осталась в корзине.)

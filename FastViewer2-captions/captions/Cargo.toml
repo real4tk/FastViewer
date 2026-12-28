@@ -1,0 +1,21 @@
+[package]
+name = "fvcaptions"
+version = "0.1.0"
+edition = "2024"
+description = "FastViewer 2.0's captions engine: .srt/.vtt, Whisper and Parakeet captions, tidying, English translation. No UI."
+
+[lib]
+name = "fvcaptions"
+path = "src/lib.rs"
+
+[dependencies]
+windows-numerics = "0.3"
+miniz_oxide = "0.8"
+regex = { version = "1", default-features = false, features = ["std", "unicode", "perf"] }
+windows = { version = "0.62.2", features = [
+  "Win32_Foundation", "Win32_Globalization", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_Variant",
+  "Win32_System_Threading", "Win32_System_JobObjects", "Win32_System_LibraryLoader", "Win32_System_Registry",
+  "Win32_System_SystemInformation", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Pipes", "Win32_System_IO",
+  "Win32_Media", "Win32_Media_MediaFoundation", "Win32_Media_Audio", "Win32_UI_Shell", "Win32_System_Console",
+  "Win32_Graphics_Direct2D", "Win32_Graphics_Direct2D_Common", "Win32_Graphics_DirectWrite", "Win32_Graphics_Imaging",
+  "Win32_Graphics_Dxgi_Common", "Win32_System_Ole" ] }

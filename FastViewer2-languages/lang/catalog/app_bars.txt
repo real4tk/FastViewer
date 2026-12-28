@@ -1,0 +1,333 @@
+# The bars' buttons (viewer_bars.rs), their names on the Buttons page and in edit mode (viewer_baredit.rs,
+# viewer_edit.rs). Tooltips with a key get " (key)" from tipk(): "{text} ({key})" stays the same in every language.
+
+## Bar buttons (labels shown beside the icon in wide windows, tooltips)
+bar.open bar viewer_bars.rs make_item, viewer_baredit.rs item_name
+  en Open
+  nl Openen
+  ru Открыть
+  note Shown as a label beside the icon at 620 DIPs and wider.
+bar.openWith bar viewer_bars.rs make_item
+  en Open with
+  nl Openen met
+  ru Открыть с помощью
+  note Shown as a label at 620 DIPs and wider: the top bar's longest label.
+bar.rotateLeftTip tip viewer_bars.rs make_item
+  en Rotate left{key}. Right-click to rotate right
+  nl Linksom draaien{key}; rechtsklik voor rechtsom
+  ru Повернуть влево{key}; правый щелчок — вправо
+bar.rotateRightTip tip viewer_bars.rs make_item
+  en Rotate right{key}. Right-click to rotate left
+  nl Rechtsom draaien{key}; rechtsklik voor linksom
+  ru Повернуть вправо{key}; правый щелчок — влево
+bar.more name viewer_bars.rs make_item
+  en More
+  nl Meer
+  ru Еще
+bar.moreTip tip viewer_bars.rs make_item
+  en More options
+  nl Meer opties
+  ru Другие действия
+bar.videoMoreTip tip viewer_bars.rs make_item
+  en Video options
+  nl Video-opties
+  ru Параметры видео
+bar.backToWindow name viewer_bars.rs make_item
+  en Back to the window
+  nl Terug naar het venster
+  ru Вернуться в обычное окно
+bar.backToWindowTip tip viewer_bars.rs make_item
+  en Back to the window (Esc)
+  nl Terug naar het venster (Esc)
+  ru Вернуться в обычное окно (Esc)
+bar.gridTip tip viewer_bars.rs make_item
+  en All files
+  nl Alle bestanden
+  ru Все файлы
+bar.minimize name viewer_bars.rs make_item, viewer_baredit.rs
+  en Minimize
+  nl Minimaliseren
+  ru Свернуть
+bar.maximize name viewer_bars.rs make_item, viewer.rs maximized_changed
+  en Maximize
+  nl Maximaliseren
+  ru Развернуть
+bar.restore name viewer.rs maximized_changed
+  en Restore
+  nl Verkleinen
+  ru Свернуть в окно
+  note Windows' own words for the middle window button when the window is maximized.
+bar.close name viewer_bars.rs make_item, viewer_baredit.rs
+  en Close
+  nl Sluiten
+  ru Закрыть
+bar.previous name viewer_bars.rs make_item, viewer_baredit.rs
+  en Previous
+  nl Vorige
+  ru Предыдущий файл
+bar.next name viewer_bars.rs make_item, viewer_baredit.rs
+  en Next
+  nl Volgende
+  ru Следующий файл
+bar.muteTip tip viewer_bars.rs make_item
+  en Mute{key}. Scroll to change the volume
+  nl Dempen{key}. Scrol om het volume te wijzigen
+  ru Отключить звук{key}; колесико — громкость
+bar.tracks name viewer_bars.rs make_item
+  en Sound tracks
+  nl Geluidssporen
+  ru Звуковые дорожки
+bar.tracksTip tip viewer_bars.rs make_item
+  en Choose which sound tracks you hear
+  nl Kiezen welke geluidssporen je hoort
+  ru Выбор звуковых дорожек
+bar.stopSlideshowTip tip viewer.rs slide_buttons
+  en Stop slideshow (Esc)
+  nl Diavoorstelling stoppen (Esc)
+  ru Остановить слайд-шоу (Esc)
+bar.zoom name viewer.rs pct_button, viewer_bars.rs
+  en Zoom
+  nl Zoomen
+  ru Масштаб
+bar.zoomTip tip viewer.rs pct_button
+  en Zoom level
+  nl Zoomniveau
+  ru Масштаб: по размеру, 100 %, 200 %, 400 %
+bar.playPauseTip tip viewer_bars.rs, viewer_video.rs
+  en Play / pause
+  nl Afspelen / pauzeren
+  ru Воспроизведение/пауза
+
+## Names of the bar items (Settings > Buttons, edit mode: viewer_baredit.rs item_name)
+item.rotate menu viewer_baredit.rs item_name
+  en Rotate
+  nl Draaien
+  ru Повернуть
+item.more menu viewer_baredit.rs item_name
+  en More (the "..." menu)
+  nl Meer (het “...”-menu)
+  ru Еще (меню «...»)
+item.grid menu viewer_baredit.rs item_name
+  en All files
+  nl Alle bestanden
+  ru Все файлы
+item.zoomSlider menu viewer_baredit.rs item_name
+  en Zoom slider
+  nl Zoomregelaar
+  ru Ползунок масштаба
+item.zoomLevel menu viewer_baredit.rs item_name
+  en Zoom level
+  nl Zoomniveau
+  ru Масштаб в процентах
+item.skipBack menu viewer_baredit.rs item_name
+  en Skip back
+  nl Terugspringen
+  ru Перемотать назад
+item.skipFwd menu viewer_baredit.rs item_name
+  en Skip forward
+  nl Vooruitspringen
+  ru Перемотать вперед
+item.volume menu viewer_baredit.rs item_name
+  en Volume slider
+  nl Volumeregelaar
+  ru Ползунок громкости
+item.videoMore menu viewer_baredit.rs item_name
+  en More (the video "..." menu)
+  nl Meer (het “...”-menu van de video)
+  ru Еще (меню видео «...»)
+item.time menu viewer_baredit.rs item_name, viewer_bars.rs (name)
+  en Time
+  nl Tijd
+  ru Время
+item.seek menu viewer_baredit.rs item_name
+  en Time bar
+  nl Tijdbalk
+  ru Полоса времени
+item.length menu viewer_baredit.rs item_name
+  en Length
+  nl Lengte
+  ru Длительность
+item.title menu viewer_baredit.rs item_name
+  en File name
+  nl Bestandsnaam
+  ru Имя файла
+item.details menu viewer_baredit.rs item_name
+  en File details (type, size, dimensions)
+  nl Bestandsgegevens (type, grootte, afmetingen)
+  ru Тип, размер и разрешение
+item.divider menu viewer_baredit.rs item_name
+  en Divider
+  nl Scheidingslijn
+  ru Разделитель
+item.gap menu viewer_baredit.rs item_name
+  en Gap
+  nl Tussenruimte
+  ru Отступ
+item.space menu viewer_baredit.rs item_name
+  en Flexible space
+  nl Vrije ruimte
+  ru Растяжимый отступ
+  note The stretchy empty space that pushes buttons apart (not the Space key).
+item.playPause menu viewer_baredit.rs item_name
+  en Play / pause
+  nl Afspelen / pauzeren
+  ru Воспроизведение/пауза
+pill.fileButtons strong viewer_baredit.rs pill_name
+  en File buttons (top left)
+  nl Bestandsknoppen (linksboven)
+  ru Кнопки файла (слева вверху)
+pill.fileName strong viewer_baredit.rs pill_name
+  en File name (top middle)
+  nl Bestandsnaam (midden boven)
+  ru Имя файла (вверху в центре)
+pill.windowButtons strong viewer_baredit.rs pill_name
+  en Window buttons (top right)
+  nl Vensterknoppen (rechtsboven)
+  ru Кнопки окна (справа вверху)
+pill.top strong viewer_baredit.rs pill_name, viewer_bars.rs (name)
+  en Top bar
+  nl Bovenbalk
+  ru Верхняя панель
+pill.bottom strong viewer_baredit.rs pill_name, viewer_bars.rs (name)
+  en Bottom bar
+  nl Onderbalk
+  ru Нижняя панель
+pill.photo strong viewer_baredit.rs pill_name, viewer_bars.rs (name)
+  en Photo bar
+  nl Fotobalk
+  ru Панель фото
+pill.video strong viewer_baredit.rs pill_name, viewer_bars.rs (name)
+  en Video bar
+  nl Videobalk
+  ru Панель видео
+pill.arrowLeft strong viewer_baredit.rs pill_name
+  en Arrow on the left (previous)
+  nl Pijl links (vorige)
+  ru Стрелка слева (предыдущий файл)
+pill.arrowRight strong viewer_baredit.rs pill_name
+  en Arrow on the right (next)
+  nl Pijl rechts (volgende)
+  ru Стрелка справа (следующий файл)
+pill.bar strong viewer_baredit.rs pill_name
+  en Bar
+  nl Balk
+  ru Панель
+pill.fileBar name viewer_bars.rs make_pill
+  en File bar
+  nl Bestandsbalk
+  ru Панель файла
+pill.windowBar name viewer_bars.rs make_pill
+  en Window bar
+  nl Vensterbalk
+  ru Панель окна
+
+## Edit mode (viewer_edit.rs)
+edit.needWindow toast viewer_edit.rs edit_start
+  en Open a file in a normal window first
+  nl Open eerst een bestand in een gewoon venster
+  ru Сначала откройте файл в обычном окне
+edit.hint toast viewer_edit.rs edit_start
+  en Drag a bar to move it. Right-click a bar or a button for more.
+  nl Sleep een balk om hem te verplaatsen. Klik met rechts op een balk of knop voor meer.
+  ru Перетащите панель, чтобы переместить ее. Правый щелчок по панели или кнопке — другие действия.
+edit.title strong viewer_edit.rs edit_build
+  en Arrange the bars
+  nl Balken indelen
+  ru Расположение панелей
+edit.dragMore tip viewer_edit.rs edit_build
+  en Arrange the bars (drag to move, right-click for more)
+  nl Balken indelen (sleep om te verplaatsen, klik met rechts voor meer)
+  ru Расположение панелей (можно перетащить; правый щелчок — меню)
+edit.rightMore tip viewer_edit.rs edit_build
+  en Arrange the bars (right-click for more)
+  nl Balken indelen (klik met rechts voor meer)
+  ru Расположение панелей (правый щелчок — меню)
+  note The two tooltips above replace "Arrange the bars" + " (drag to move, ...)" / " (right-click for more)".
+edit.dragCard tip viewer_edit.rs edit_build
+  en Drag to move this card
+  nl Sleep om deze kaart te verplaatsen
+  ru Перетащите, чтобы сдвинуть карточку
+edit.moveCard name viewer_edit.rs edit_build
+  en Move this card
+  nl Deze kaart verplaatsen
+  ru Переместить карточку
+edit.barsAndButtons name viewer_edit.rs edit_build
+  en Bars and buttons
+  nl Balken en knoppen
+  ru Панели и кнопки
+edit.barsAndButtonsTip tip viewer_edit.rs edit_build
+  en Show or hide a bar, choose its buttons
+  nl Een balk tonen of verbergen, de knoppen kiezen
+  ru Показать или скрыть панель, выбрать кнопки
+edit.resetDesign name viewer_edit.rs edit_build
+  en Reset all bars
+  nl Alle balken herstellen
+  ru Сбросить все панели
+edit.resetDesignTip tip viewer_edit.rs edit_build
+  en Put all bars back the way this look had them
+  nl Alle balken weer zoals ze bij de stijl horen
+  ru Вернуть панелям расположение и кнопки, заданные стилем
+edit.leaveTip tip viewer_edit.rs edit_build
+  en Done (Esc)
+  nl Gereed (Esc)
+  ru Выйти из режима правки (Esc)
+edit.showButtons tip viewer_edit.rs edit_build
+  en Expand
+  nl Uitklappen
+  ru Развернуть карточку
+edit.fold name viewer_edit.rs edit_build
+  en Collapse
+  nl Inklappen
+  ru Свернуть карточку
+edit.unfoldTip tip viewer_edit.rs edit_build
+  en Expand
+  nl Uitklappen
+  ru Развернуть
+edit.foldTip tip viewer_edit.rs edit_build
+  en Collapse
+  nl Inklappen
+  ru Свернуть
+edit.barButtons name viewer_edit.rs edit_build
+  en Buttons: {bar}
+  nl Knoppen: {bar}
+  ru Кнопки: {bar}
+edit.earlier name viewer_edit.rs edit_build
+  en Move {item} left
+  nl {item} naar links
+  ru {item}: ближе к началу
+edit.earlierTip tip viewer_edit.rs edit_build
+  en Move left on the bar
+  nl Naar links
+  ru Ближе к началу панели
+edit.later name viewer_edit.rs edit_build
+  en Move {item} right
+  nl {item} naar rechts
+  ru {item}: ближе к концу
+edit.laterTip tip viewer_edit.rs edit_build
+  en Move right on the bar
+  nl Naar rechts
+  ru Ближе к концу панели
+edit.always name viewer_edit.rs edit_build
+  en {item} is always on this bar
+  nl {item} staat altijd op deze balk
+  ru {item} всегда на этой панели
+edit.alwaysTip tip viewer_edit.rs edit_build
+  en The window buttons can't be removed
+  nl De vensterknoppen kun je niet weghalen
+  ru Кнопки управления окном убрать нельзя
+edit.onBar name viewer_edit.rs edit_build
+  en {item} on this bar
+  nl {item} op deze balk
+  ru {item} на этой панели
+edit.barHidden label viewer_edit.rs edit_build
+  en This bar is hidden. To show it again, right-click beside the bars.
+  nl Deze balk is verborgen. Klik met rechts naast de balken om hem weer te tonen.
+  ru Эта панель скрыта. Чтобы показать ее, щелкните правой кнопкой рядом с панелями.
+edit.resetToast toast viewer_edit.rs edit_reset_all
+  en All bars reset. Ctrl+Z brings yours back.
+  nl Alle balken zijn hersteld. Met Ctrl+Z krijg je die van jou terug.
+  ru Панели сброшены (Ctrl+Z вернет ваши)
+edit.hiddenToast toast viewer_edit.rs edit_menu_pick
+  en Hidden. Right-click beside the bars to show it again, or Ctrl+Z.
+  nl Verborgen. Klik met rechts naast de balken om hem weer te tonen, of Ctrl+Z.
+  ru Панель скрыта. Чтобы вернуть ее, щелкните правой кнопкой рядом с панелями или нажмите Ctrl+Z.

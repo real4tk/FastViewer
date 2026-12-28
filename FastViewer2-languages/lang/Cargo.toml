@@ -1,0 +1,7 @@
+[package]
+name = "fvlang"
+version = "0.1.0"
+edition = "2024"
+description = "FastViewer 2.0's languages: American English, Dutch, Russian (text, plurals, numbers, dates)"
+
+[dependencies]

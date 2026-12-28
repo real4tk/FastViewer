@@ -1,0 +1,104 @@
+# Names for screen readers (set_name, a11y.rs, ui.rs) and the small text formats of the bars and the Info pane.
+# Key names printed on the keys (Backspace, Tab, Enter, Esc, Page Up, Page Down, End, Home, Print Screen, Insert,
+# Delete, Num *, Num 5, F1...) stay as they are in every language: Dutch and Russian keyboards print them in Latin.
+# Only the keys in keys.txt (key.*) are translated.
+
+## Screen-reader names
+name.picture name viewer.rs build_chrome
+  en Picture
+  nl Beeld
+  ru Изображение
+name.posVideo name viewer_bars.rs edge line
+  en Position in the video
+  nl Positie in de video
+  ru Позиция в видео
+name.posFolder name viewer_bars.rs edge line
+  en Position in the folder
+  nl Positie in de map
+  ru Позиция в папке
+name.fileNumber name viewer_bars.rs counter
+  en File number
+  nl Bestandsnummer
+  ru Номер файла
+name.videoControls name viewer_bars.rs islands
+  en Video controls
+  nl Videobediening
+  ru Управление видео
+name.controls name viewer_bars.rs islands
+  en Controls
+  nl Bediening
+  ru Управление
+name.volume name viewer_bars.rs volume slider
+  en Volume
+  nl Volume
+  ru Громкость
+name.contextMenu name ui.rs open_menu
+  en Context menu
+  nl Snelmenu
+  ru Контекстное меню
+  note Windows' own words for the right-click menu.
+name.ownerMenu name ui.rs open_menu
+  en {name} menu
+  nl Menu {name}
+  ru Меню «{name}»
+name.sideMenu name ui.rs open_side_menu
+  en Side menu
+  nl Zijmenu
+  ru Боковое меню
+name.tileOf name a11y.rs grid value
+  en {name} ({i} of {n})
+  nl {name} ({i} van {n})
+  ru {name} ({i} из {n})
+name.files name a11y.rs grid value
+  en.one {n} file
+  en.other {n} files
+  nl.one {n} bestand
+  nl.other {n} bestanden
+  ru.one {n} файл
+  ru.few {n} файла
+  ru.many {n} файлов
+  note English now always says "{n} files"; "1 file" is the plural done properly.
+
+## Window title and the slideshow
+app.name win viewer.rs title, app.rs
+  en FastViewer
+  nl FastViewer
+  ru FastViewer
+  note A name: never translated. Here so the coverage check knows it is meant to stay.
+slide.every toast viewer.rs slideshow_start
+  en.one Slideshow: every {n} s (Esc to stop)
+  en.other Slideshow: every {n} s (Esc to stop)
+  nl.one Diavoorstelling: {n} s per foto (stoppen met Esc)
+  nl.other Diavoorstelling: {n} s per foto (stoppen met Esc)
+  ru.one Слайд-шоу: каждые {n} с (Esc — стоп)
+  ru.few Слайд-шоу: каждые {n} с (Esc — стоп)
+  ru.many Слайд-шоу: каждые {n} с (Esc — стоп)
+  note Russian says "каждую 1 с" for one, which nobody writes; "каждые" for every count reads naturally with "с".
+
+## Bar details line and the Info pane
+info.detailsPhoto label viewer.rs details_text
+  en {type} · {w} × {h} · {size}
+  nl {type} · {w} × {h} · {size}
+  ru {type} · {w} × {h} · {size}
+info.detailsVideo label viewer.rs details_text
+  en {ext} · {w} × {h} · {fps} fps · {size}
+  nl {ext} · {w} × {h} · {fps} fps · {size}
+  ru {ext} · {w} × {h} · {fps} кадр/с · {size}
+  note {fps} is fvlang::fmt::fps ("30 fps", Russian "30 кадр/с"), {size} fvlang::fmt::size.
+info.detailsOther label viewer.rs details_text
+  en {type} · {size}
+  nl {type} · {size}
+  ru {type} · {size}
+info.dims info viewer.rs info_values
+  en {w} × {h} pixels
+  nl {w} × {h} pixels
+  ru {w} × {h} пикс.
+info.dimsVideo info viewer.rs info_values
+  en {w} × {h} pixels, {fps} fps, {dur}
+  nl {w} × {h} pixels, {fps} fps, {dur}
+  ru {w} × {h} пикс., {fps} кадр/с, {dur}
+info.sizeBytes info viewer.rs info_values
+  en {size} ({bytes})
+  nl {size} ({bytes})
+  ru {size} ({bytes})
+  note {bytes} is tn("unit.bytes", n) with fvlang::fmt::int: "1,234,567 bytes", "1.234.567 bytes", "1 234 567 байт".

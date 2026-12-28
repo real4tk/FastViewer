@@ -1,0 +1,779 @@
+# Clickable words in the subtitles (2.0.0-beta.5; FastViewer 1.34.0's Learn.cs and Words.cs): the word card, My words,
+# the Anki export, Settings > Videos and songs > Learning words, the dictionary's grammar phrases.
+
+## The word card (viewer_words.rs)
+cap.addon.dictionary msgpart addons.rs title
+  en Word dictionary
+  nl Woordenboek
+  ru Словарь
+words.card name viewer_words.rs card
+  en Word
+  nl Woord
+  ru Слово
+words.inLine sub viewer_words.rs card
+  en {word} in this line
+  nl {word} in deze regel
+  ru в этой строке: {word}
+words.save btn viewer_words.rs card
+  en Save
+  nl Bewaren
+  ru Сохранить
+  note Dutch "Bewaren" (keep this word), as "Opslaan" is saving a file.
+words.saved btn viewer_words.rs card
+  en Saved
+  nl Bewaard
+  ru Сохранено
+words.saveTip tip viewer_words.rs card
+  en Keep this word in My words, with this line and moment
+  nl Bewaar dit woord in Mijn woorden, met deze regel en dit moment
+  ru Сохранить слово в список «Мои слова» вместе с этой строкой и моментом видео
+words.savedTip tip viewer_words.rs card
+  en In My words{key}. Click to remove it.
+  nl Staat in Mijn woorden{key}. Klik om het te verwijderen.
+  ru Уже в списке «Мои слова»{key}. Нажмите, чтобы убрать.
+words.saveName name viewer_words.rs card
+  en Save word
+  nl Woord bewaren
+  ru Сохранить слово
+words.savedName name viewer_words.rs card
+  en Saved. Click to remove it from My words
+  nl Bewaard. Klik om het te verwijderen uit Mijn woorden
+  ru Сохранено; нажмите, чтобы убрать из списка «Мои слова»
+words.noAnswer info viewer_words.rs card
+  en The dictionary didn't answer. Try again in a moment.
+  nl Het woordenboek reageert niet. Probeer het zo opnieuw.
+  ru Словарь не ответил. Повторите попытку чуть позже.
+words.maybeName info viewer_words.rs card
+  en Not in the dictionary: probably a name.
+  nl Niet in het woordenboek: waarschijnlijk een naam.
+  ru Нет в словаре: вероятно, это имя или название.
+words.notFound info viewer_words.rs card
+  en Not in the dictionary.
+  nl Niet in het woordenboek.
+  ru Нет в словаре.
+words.bestGuess sub viewer_words.rs card
+  en best guess
+  nl vermoedelijk
+  ru предположительно
+words.here strong viewer_words.rs card
+  en Here:
+  nl Hier:
+  ru Здесь:
+words.hereProbably strong viewer_words.rs card
+  en Here, probably:
+  nl Hier waarschijnlijk:
+  ru Здесь, вероятно:
+words.otherForms btn viewer_words.rs card
+  en Other forms ({n})
+  nl Andere vormen ({n})
+  ru Другие формы ({n})
+words.showForms name viewer_words.rs card
+  en Show other forms with this spelling
+  nl Andere vormen met deze spelling tonen
+  ru Показать другие формы с таким же написанием
+words.hideForms name viewer_words.rs card
+  en Hide other forms with this spelling
+  nl Andere vormen met deze spelling verbergen
+  ru Скрыть другие формы с таким же написанием
+words.partner sub viewer_words.rs card
+  en Partner: {pair} ({kind}).
+  nl Tegenhanger: {pair} ({kind}).
+  ru Парный глагол: {pair} ({kind}).
+words.partnerPlain sub viewer_words.rs card
+  en Partner: {pair}.
+  nl Tegenhanger: {pair}.
+  ru Парный глагол: {pair}.
+words.fits name viewer_words.rs card
+  en Fits this line
+  nl Past bij deze regel
+  ru Подходит к этой строке
+words.noDutch sub viewer_words.rs card
+  en No Dutch translation for this word yet. Shown in English.
+  nl Nog geen Nederlandse vertaling voor dit woord. Dit is de Engelse.
+  ru Нидерландского перевода этого слова пока нет, показан английский.
+words.noRussian sub viewer_words.rs card
+  en No Russian translation for this word yet. Shown in English.
+  nl Nog geen Russische vertaling voor dit woord. Dit is de Engelse.
+  ru Русского перевода этого слова пока нет, показан английский.
+words.examples strong viewer_words.rs card
+  en Examples
+  nl Voorbeelden
+  ru Примеры
+words.thisLine strong viewer_words.rs card
+  en This line
+  nl Deze regel
+  ru Эта строка
+words.translating info viewer_words.rs card
+  en Translating...
+  nl Vertalen...
+  ru Перевод...
+words.couldBe strong viewer_words.rs card
+  en Could also be
+  nl Kan ook zijn
+  ru Также может быть
+words.showInstead name viewer_words.rs card
+  en Show {word} instead
+  nl In plaats daarvan {word} tonen
+  ru Показать вместо этого {word}
+words.srcOriginal strong viewer_words.rs card
+  en Original subtitles
+  nl Originele ondertiteling
+  ru Исходные субтитры
+words.srcEnglish strong viewer_words.rs card
+  en English subtitles
+  nl Engelse ondertiteling
+  ru Английские субтитры
+words.srcPc strong viewer_words.rs card
+  en Translated on this PC
+  nl Vertaald op deze pc
+  ru Переведено на этом компьютере
+words.srcYandex strong viewer_words.rs card
+  en Yandex Translate
+  nl Yandex Translate
+  ru Яндекс Переводчик
+words.needKey info viewer_words.rs card
+  en Add your Yandex key in Settings > Videos and songs to see the whole line translated.
+  nl Voeg je Yandex-sleutel toe in Instellingen > Video's en muziek om de hele regel vertaald te zien.
+  ru Чтобы видеть перевод всей строки, добавьте ключ Яндекса в разделе «Параметры» > «Видео и музыка».
+words.needTranslator info viewer_words.rs card
+  en To see the whole line translated, download English translation in Settings > Videos and songs.
+  nl Download Engelse vertaling in Instellingen > Video's en muziek om de hele regel vertaald te zien.
+  ru Чтобы видеть перевод всей строки, скачайте «Перевод на английский» в разделе «Параметры» > «Видео и музыка».
+words.lineFailed info viewer_words.rs card
+  en Couldn't translate the line ({why}).
+  nl Kan de regel niet vertalen ({why}).
+  ru Не удалось перевести строку ({why}).
+words.yandexNoNet info dict.rs yandex
+  en Couldn't reach Yandex. Check the internet connection.
+  nl Yandex is niet bereikbaar. Controleer de internetverbinding.
+  ru Не удалось связаться с Яндексом. Проверьте подключение к Интернету.
+words.yandexKeyRefused info dict.rs yandex
+  en Yandex didn't accept the key. Check it in Settings > Videos and songs.
+  nl Yandex accepteerde de sleutel niet. Controleer hem in Instellingen > Video's en muziek.
+  ru Яндекс не принял ключ. Проверьте его в разделе «Параметры» > «Видео и музыка».
+words.yandexTooMany info dict.rs yandex
+  en Too many requests to Yandex. Try again in a minute.
+  nl Te veel aanvragen bij Yandex. Probeer het over een minuut opnieuw.
+  ru Слишком много запросов к Яндексу. Повторите попытку через минуту.
+words.yandexAnswered info dict.rs yandex
+  en Yandex returned error {code}. Try again later.
+  nl Yandex gaf foutcode {code}. Probeer het later opnieuw.
+  ru Яндекс сообщил об ошибке {code}. Повторите попытку позже.
+words.yandexNothing info dict.rs yandex
+  en Yandex sent no translation.
+  nl Yandex stuurde geen vertaling.
+  ru Яндекс не прислал перевод.
+addon.wordNeed card viewer_addons.rs addon_offer
+  en Word meanings need
+  nl Voor woordbetekenissen is
+  ru Чтобы видеть значения слов, нужно
+addon.wordUpdate card viewer_addons.rs addon_offer
+  en An update for the word dictionary is available ({size}).
+  nl Er is een update voor het woordenboek ({size}).
+  ru Доступно обновление словаря ({size}).
+addon.serverSaid card addon_dl.rs install
+  en The download server returned error {code}. Try again later.
+  nl De downloadserver gaf foutcode {code}. Probeer het later opnieuw.
+  ru Сервер загрузки сообщил об ошибке {code}. Повторите попытку позже.
+addon.gone card addon_dl.rs install
+  en The file isn't on the download server ({host}, error {code}).
+  nl Het bestand staat niet op de downloadserver ({host}, foutcode {code}).
+  ru Файла нет на сервере загрузки ({host}, ошибка {code}).
+addon.goneCopy card addon_dl.rs install
+  en The file isn't on the download server ({host}, error {code}). If you have {file}, put it next to {exe} or in Downloads, then click Download again.
+  nl Het bestand staat niet op de downloadserver ({host}, foutcode {code}). Heb je {file}, zet het dan naast {exe} of in Downloads en klik opnieuw op Downloaden.
+  ru Файла нет на сервере загрузки ({host}, ошибка {code}). Если у вас есть {file}, положите его рядом с {exe} или в папку «Загрузки» и снова нажмите «Скачать».
+
+## My words (viewer_words.rs)
+words.title title viewer_words.rs pane, viewer_settings.rs
+  en My words
+  nl Mijn woorden
+  ru Мои слова
+action.words row keys.rs ACTIONS
+  en My words (saved subtitle words)
+  nl Mijn woorden (bewaard uit ondertiteling)
+  ru Мои слова (сохраненные из субтитров)
+words.menu menu viewer_captions.rs subs_rows
+  en My words...
+  nl Mijn woorden...
+  ru Мои слова...
+words.export name viewer_words.rs pane
+  en Export for Anki...
+  nl Exporteren voor Anki...
+  ru Экспорт для Anki...
+words.none sub viewer_words.rs pane
+  en No words yet. Point at the subtitles, click a word and choose Save.
+  nl Nog geen woorden. Wijs de ondertiteling aan, klik op een woord en kies Bewaren.
+  ru Слов пока нет. Наведите указатель на субтитры, щелкните слово и выберите «Сохранить».
+words.count sub viewer_words.rs pane, viewer_settings.rs
+  en.one {n} word
+  en.other {n} words
+  nl.one {n} woord
+  nl.other {n} woorden
+  ru.one {n} слово
+  ru.few {n} слова
+  ru.many {n} слов
+words.hint sub viewer_words.rs pane
+  en {count}. Click one to watch its moment again.
+  nl {count}. Klik op een woord om het moment terug te zien.
+  ru {count}. Щелкните слово, чтобы пересмотреть этот момент.
+words.takeOut name viewer_words.rs pane
+  en Remove from My words
+  nl Verwijderen uit Mijn woorden
+  ru Убрать из списка «Мои слова»
+words.rowName name viewer_words.rs pane
+  en {word}, {meaning}. Play its moment
+  nl {word}, {meaning}. Het moment afspelen
+  ru {word}, {meaning}. Воспроизвести момент
+words.tookOut toast viewer_words.rs
+  en Removed {word} from My words.
+  nl {word} is verwijderd uit Mijn woorden.
+  ru Слово «{word}» убрано из списка «Мои слова».
+words.couldntSave toast viewer_words.rs
+  en Couldn't save the word. {e}
+  nl Kan het woord niet bewaren. {e}
+  ru Не удалось сохранить слово. {e}
+words.couldntChange toast viewer_words.rs
+  en Couldn't change My words. {e}
+  nl Kan Mijn woorden niet wijzigen. {e}
+  ru Не удалось изменить список «Мои слова». {e}
+words.videoGone toast viewer_words.rs
+  en That video isn't there anymore ({name}).
+  nl Die video is er niet meer ({name}).
+  ru Этого видео больше нет ({name}).
+words.nothingToExport toast viewer_words.rs
+  en No words to export yet.
+  nl Nog geen woorden om te exporteren.
+  ru Пока нет слов для экспорта.
+words.fileName msgpart viewer_words.rs export
+  en FastViewer words
+  nl FastViewer-woorden
+  ru Слова FastViewer
+words.fileKind win viewer_words.rs export
+  en Anki text file
+  nl Anki-tekstbestand
+  ru Текстовый файл Anki
+words.exported toast viewer_words.rs
+  en.one Exported {n} word. In Anki: File > Import, choose {file}.
+  en.other Exported {n} words. In Anki: File > Import, choose {file}.
+  nl.one {n} woord geëxporteerd. In Anki: Bestand > Importeren, kies {file}.
+  nl.other {n} woorden geëxporteerd. In Anki: Bestand > Importeren, kies {file}.
+  ru.one Экспортировано {n} слово. В Anki: «Файл» > «Импортировать», выберите {file}.
+  ru.few Экспортировано {n} слова. В Anki: «Файл» > «Импортировать», выберите {file}.
+  ru.many Экспортировано {n} слов. В Anki: «Файл» > «Импортировать», выберите {file}.
+words.couldntExport toast viewer_words.rs
+  en Couldn't export. {e}
+  nl Kan de woorden niet exporteren. {e}
+  ru Не удалось экспортировать. {e}
+
+## Settings > Videos and songs > Learning words (viewer_settings.rs)
+set.learn title viewer_settings.rs Videos
+  en Learning words
+  nl Woorden leren
+  ru Изучение слов
+set.dict row viewer_settings.rs Videos
+  en Word dictionary
+  nl Woordenboek
+  ru Словарь
+set.dictDesc desc viewer_settings.rs Videos
+  en Point at the subtitles and click a word to see its base form with stress marks, its meaning, its grammar in this line and a few examples. Save keeps it in My words. For Russian and English, from Wiktionary and Tatoeba. Works offline after the download.
+  nl Wijs de ondertiteling aan en klik op een woord: je ziet de basisvorm met klemtoon, de betekenis, de grammatica in deze regel en een paar voorbeelden. Met Bewaren zet je het in Mijn woorden. Voor Russisch en Engels, uit Wiktionary en Tatoeba. Na de download werkt het offline.
+  ru Наведите указатель на субтитры и щелкните слово, чтобы увидеть начальную форму с ударением, значение, грамматику в этой строке и примеры. Кнопка «Сохранить» добавит слово в список «Мои слова». Русский и английский, из Викисловаря и Tatoeba. После загрузки Интернет не нужен.
+set.dictShort desc viewer_settings.rs SHORT
+  en Click a word in the subtitles for its meaning. A one-time download.
+  nl Klik op een woord in de ondertiteling voor de betekenis. Eenmalige download.
+  ru Щелкните слово в субтитрах, чтобы узнать значение. Скачивается один раз.
+set.dict.words words viewer_settings.rs Videos
+  en word dictionary meaning wiktionary russian english learn language vocabulary click subtitles download add-on tatoeba
+  nl woordenboek betekenis russisch engels leren taal woordenschat klikken ondertiteling downloaden
+  ru словарь значение перевод русский английский учить язык лексика щелчок субтитры скачать викисловарь
+set.clickWords row viewer_settings.rs Videos
+  en Click words in subtitles
+  nl Woorden in de ondertiteling aanklikken
+  ru Щелчок по словам в субтитрах
+set.clickWordsDesc desc viewer_settings.rs Videos
+  en Point at the subtitles, then click a word to see what it means.
+  nl Wijs de ondertiteling aan en klik op een woord voor de betekenis.
+  ru Наведите указатель на субтитры и щелкните слово, чтобы узнать его значение. Когда вы уберете указатель, видео продолжится.
+set.clickWords.words words viewer_settings.rs Videos
+  en click word subtitles meaning translate learn language vocabulary
+  nl klik woord ondertiteling betekenis vertalen leren taal
+  ru щелчок слово субтитры значение перевод учить язык
+set.pauseWords row viewer_settings.rs Videos
+  en Pause while pointing at subtitles
+  nl Pauzeren als je de ondertiteling aanwijst
+  ru Пауза при наведении на субтитры
+set.pauseWordsDesc desc viewer_settings.rs Videos
+  en The video plays on when you move the mouse away.
+  nl De video speelt verder zodra je de muis weghaalt.
+  ru Когда вы уберете указатель, видео продолжится.
+set.pauseWords.words words viewer_settings.rs Videos
+  en pause hover point subtitles word learn
+  nl pauze aanwijzen ondertiteling woord leren
+  ru пауза наведение субтитры слово учить
+set.ruInto row viewer_settings.rs Videos
+  en Translate Russian words into
+  nl Russische woorden vertalen naar het
+  ru Перевод русских слов
+set.ruIntoDesc desc viewer_settings.rs Videos
+  en Dutch covers fewer words. The rest are shown in English.
+  nl In het Nederlands zijn er minder woorden. De rest zie je in het Engels.
+  ru На нидерландский переведено меньше слов; если перевода нет, показан английский.
+set.enInto row viewer_settings.rs Videos
+  en Translate English words into
+  nl Engelse woorden vertalen naar het
+  ru Перевод английских слов
+set.into.words words viewer_settings.rs Videos
+  en translate meaning language russian dutch english words learn
+  nl vertalen betekenis taal russisch nederlands engels woorden leren
+  ru перевод значение язык русский нидерландский английский слова учить
+set.lang.en dd viewer_settings.rs Videos
+  en English
+  nl Engels
+  ru Английский
+set.lang.nl dd viewer_settings.rs Videos
+  en Dutch
+  nl Nederlands
+  ru Нидерландский
+set.lang.ru dd viewer_settings.rs Videos
+  en Russian
+  nl Russisch
+  ru Русский
+set.wholeLine row viewer_settings.rs Videos
+  en Translate the whole line
+  nl De hele regel vertalen
+  ru Перевод всей строки
+set.wholeLineDesc desc viewer_settings.rs Videos
+  en The word card also shows the whole line, translated. “On this PC” uses the English translation download above, and nothing leaves your PC. Yandex Translate gets only the line of the word you click, with your own key.
+  nl Toont op het kaartje ook de vertaling van de hele regel. “Op deze pc” gebruikt de download Engelse vertaling hierboven; er gaat niets naar internet. “Yandex Translate” verstuurt alleen de regel van het woord waarop je klikt, met je eigen sleutel.
+  ru В карточке слова показан и перевод всей строки. «На этом компьютере»: нужно скачать «Перевод на английский» (см. выше), в Интернет ничего не отправляется. «Яндекс Переводчик»: Яндексу отправляется только строка, в которой вы щелкнули слово; нужен ваш ключ.
+set.wholeLineShort desc viewer_settings.rs SHORT
+  en The card also shows the word's whole line, translated.
+  nl Toont op het kaartje ook de vertaling van de hele regel.
+  ru В карточке показан и перевод всей строки.
+set.wholeLine.words words viewer_settings.rs Videos
+  en translate line sentence yandex online whole learn
+  nl vertalen regel zin yandex online hele leren
+  ru перевод строка предложение яндекс онлайн вся учить
+set.line.pc dd viewer_settings.rs Videos
+  en On this PC
+  nl Op deze pc
+  ru На этом компьютере
+set.line.yandex dd viewer_settings.rs Videos
+  en Yandex Translate (online)
+  nl Yandex Translate (online)
+  ru Яндекс Переводчик
+set.line.off dd viewer_settings.rs Videos
+  en Off
+  nl Uit
+  ru Откл.
+set.yandexKey row viewer_settings.rs Videos
+  en Yandex API key
+  nl Yandex-API-sleutel
+  ru API-ключ Яндекса
+set.yandexKeyDesc desc viewer_settings.rs Videos
+  en In Yandex Cloud (console.yandex.cloud), make a service account with the role ai.translate.user, then an API key for it. The key is kept encrypted, for your Windows account only. Check sends one word (“привет”) to test it.
+  nl Je eigen API-sleutel van Yandex Cloud: maak op console.yandex.cloud een serviceaccount met de rol ai.translate.user en daarna een API-sleutel. De sleutel wordt versleuteld bewaard, alleen voor jouw Windows-account. Controleren verstuurt één woord (“привет”) als test.
+  ru Создайте на console.yandex.cloud сервисный аккаунт с ролью ai.translate.user, а для него API-ключ. Ключ хранится в зашифрованном виде и доступен только вашей учетной записи Windows. Кнопка «Проверить» отправляет Яндексу одно слово («привет»).
+set.yandexKeyShort desc viewer_settings.rs SHORT
+  en Your own key from Yandex Cloud, kept encrypted on this PC.
+  nl Je eigen sleutel van Yandex Cloud, versleuteld bewaard op deze pc.
+  ru Ваш ключ из Yandex Cloud, хранится на этом компьютере в зашифрованном виде.
+set.yandexKey.words words viewer_settings.rs Videos
+  en yandex api key cloud translate
+  nl yandex api sleutel vertalen
+  ru яндекс ключ api облако перевод
+set.yandexKeyBox name viewer_settings.rs Videos
+  en Paste your key here
+  nl Plak hier je sleutel
+  ru Вставьте сюда ключ
+set.keyCheck btn viewer_settings.rs Videos
+  en Check
+  nl Controleren
+  ru Проверить
+set.keyForget btn viewer_settings.rs Videos
+  en Remove key
+  nl Sleutel verwijderen
+  ru Удалить ключ
+set.keySaved sub viewer_settings.rs Videos
+  en Key saved.
+  nl Sleutel bewaard.
+  ru Ключ сохранен.
+set.keyForgotten sub viewer_settings.rs Videos
+  en Key removed.
+  nl Sleutel verwijderd.
+  ru Ключ удален.
+set.keyChecking sub viewer_settings.rs Videos
+  en Checking...
+  nl Controleren...
+  ru Проверка...
+set.keyWorks sub viewer_settings.rs Videos
+  en Works: привет = {tr}
+  nl Werkt: привет = {tr}
+  ru Работает: привет = {tr}
+set.myWordsDesc desc viewer_settings.rs Videos
+  en The words you saved, each with its scene. Watch them again, or export them for Anki.
+  nl De woorden die je hebt bewaard, elk met het moment uit de video. Bekijk ze opnieuw of exporteer ze voor Anki.
+  ru Сохраненные слова с их строкой и моментом видео. Щелкните слово, чтобы пересмотреть момент. Там же есть экспорт для Anki.
+set.myWords.words words viewer_settings.rs Videos
+  en my words saved vocabulary list anki export flashcards learn
+  nl mijn woorden bewaard lijst anki exporteren flashcards leren
+  ru мои слова сохраненные список anki экспорт карточки учить
+set.openWords btn viewer_settings.rs Videos
+  en Open
+  nl Openen
+  ru Открыть
+set.addonUpdate btn viewer_settings.rs addon_row
+  en Update ({size})
+  nl Bijwerken ({size})
+  ru Обновить ({size})
+set.addonUpdateName name viewer_settings.rs addon_row
+  en Update {title}
+  nl {title} bijwerken
+  ru Обновить: {title}
+set.addonNewer sub viewer_settings.rs addon_row
+  en A newer version is available.
+  nl Er is een nieuwere versie.
+  ru Доступна новая версия.
+
+## The dictionary's grammar phrases (fvdict's grammar.rs and context.rs write English; viewer_words.rs `gram` puts them over)
+gram.001 gram viewer_words.rs gram
+  en noun
+  nl zelfstandig naamwoord
+  ru существительное
+gram.002 gram viewer_words.rs gram
+  en verb
+  nl werkwoord
+  ru глагол
+gram.003 gram viewer_words.rs gram
+  en adjective
+  nl bijvoeglijk naamwoord
+  ru прилагательное
+gram.004 gram viewer_words.rs gram
+  en adverb
+  nl bijwoord
+  ru наречие
+gram.005 gram viewer_words.rs gram
+  en pronoun
+  nl voornaamwoord
+  ru местоимение
+gram.006 gram viewer_words.rs gram
+  en preposition
+  nl voorzetsel
+  ru предлог
+gram.007 gram viewer_words.rs gram
+  en conjunction
+  nl voegwoord
+  ru союз
+gram.008 gram viewer_words.rs gram
+  en interjection
+  nl tussenwerpsel
+  ru междометие
+gram.009 gram viewer_words.rs gram
+  en particle
+  nl partikel
+  ru частица
+gram.010 gram viewer_words.rs gram
+  en number
+  nl telwoord
+  ru числительное
+gram.011 gram viewer_words.rs gram
+  en determiner
+  nl determinator
+  ru определитель
+gram.012 gram viewer_words.rs gram
+  en phrase
+  nl uitdrukking
+  ru выражение
+gram.013 gram viewer_words.rs gram
+  en short form
+  nl korte vorm
+  ru краткая форма
+gram.014 gram viewer_words.rs gram
+  en predicative
+  nl predicatief
+  ru предикатив
+gram.015 gram viewer_words.rs gram
+  en abbreviation
+  nl afkorting
+  ru сокращение
+gram.016 gram viewer_words.rs gram
+  en masculine
+  nl mannelijk
+  ru мужской род
+gram.017 gram viewer_words.rs gram
+  en feminine
+  nl vrouwelijk
+  ru женский род
+gram.018 gram viewer_words.rs gram
+  en neuter
+  nl onzijdig
+  ru средний род
+gram.019 gram viewer_words.rs gram
+  en both aspects
+  nl beide aspecten
+  ru двувидовой
+gram.020 gram viewer_words.rs gram
+  en imperfective
+  nl onvoltooid aspect
+  ru несовершенный вид
+gram.021 gram viewer_words.rs gram
+  en perfective
+  nl voltooid aspect
+  ru совершенный вид
+gram.022 gram viewer_words.rs gram
+  en never changes its ending
+  nl onverbuigbaar
+  ru не склоняется
+gram.023 gram viewer_words.rs gram
+  en only plural
+  nl alleen meervoud
+  ru только множественное число
+gram.024 gram viewer_words.rs gram
+  en Works for ongoing and for completed actions.
+  nl Voor handelingen die aan de gang zijn én voor voltooide.
+  ru И для длящихся, и для завершенных действий.
+gram.025 gram viewer_words.rs gram
+  en Imperfective: an action that goes on, repeats, or isn't finished.
+  nl Onvoltooid aspect: een handeling die aan de gang is, zich herhaalt of niet af is.
+  ru Несовершенный вид: действие длится, повторяется или не завершено.
+gram.026 gram viewer_words.rs gram
+  en Perfective: one action that gets done (finished, or will be).
+  nl Voltooid aspect: één handeling die is afgerond of wordt afgerond.
+  ru Совершенный вид: одно действие, которое завершено или будет завершено.
+gram.027 gram viewer_words.rs gram
+  en nominative (the subject)
+  nl nominatief (het onderwerp)
+  ru именительный (подлежащее)
+gram.028 gram viewer_words.rs gram
+  en genitive (of …, some, after numbers, нет)
+  nl genitief (van …, een beetje …, na getallen en нет)
+  ru родительный (кого? чего?; после чисел и «нет»)
+gram.029 gram viewer_words.rs gram
+  en dative (to/for …)
+  nl datief (aan/voor …)
+  ru дательный (кому? чему?)
+gram.030 gram viewer_words.rs gram
+  en accusative (the object)
+  nl accusatief (het lijdend voorwerp)
+  ru винительный (кого? что?)
+gram.031 gram viewer_words.rs gram
+  en instrumental (with/by …)
+  nl instrumentalis (met/door …)
+  ru творительный (кем? чем?)
+gram.032 gram viewer_words.rs gram
+  en prepositional (about/in/at …)
+  nl prepositief (over/in/op …)
+  ru предложный (о ком? о чем?)
+gram.033 gram viewer_words.rs gram
+  en locative (in/on …, after в/на)
+  nl locatief (in/op …, na в/на)
+  ru местный (где?; после «в» и «на»)
+gram.034 gram viewer_words.rs gram
+  en vocative (calling someone)
+  nl vocatief (iemand aanspreken)
+  ru звательный (обращение)
+gram.035 gram viewer_words.rs gram
+  en partitive (some of …)
+  nl partitief (een beetje …)
+  ru разделительный (немного чего?)
+gram.036 gram viewer_words.rs gram
+  en nominative
+  nl nominatief
+  ru именительный
+gram.037 gram viewer_words.rs gram
+  en genitive
+  nl genitief
+  ru родительный
+gram.038 gram viewer_words.rs gram
+  en dative
+  nl datief
+  ru дательный
+gram.039 gram viewer_words.rs gram
+  en accusative
+  nl accusatief
+  ru винительный
+gram.040 gram viewer_words.rs gram
+  en instrumental
+  nl instrumentalis
+  ru творительный
+gram.041 gram viewer_words.rs gram
+  en prepositional
+  nl prepositief
+  ru предложный
+gram.042 gram viewer_words.rs gram
+  en locative
+  nl locatief
+  ru местный
+gram.043 gram viewer_words.rs gram
+  en vocative
+  nl vocatief
+  ru звательный
+gram.044 gram viewer_words.rs gram
+  en partitive
+  nl partitief
+  ru разделительный
+gram.045 gram viewer_words.rs gram
+  en we
+  nl wij
+  ru мы
+gram.046 gram viewer_words.rs gram
+  en I
+  nl ik
+  ru я
+gram.047 gram viewer_words.rs gram
+  en you (several people, or polite)
+  nl jullie (of beleefd: u)
+  ru вы (несколько человек или вежливо)
+gram.048 gram viewer_words.rs gram
+  en you (one person)
+  nl jij
+  ru ты
+gram.049 gram viewer_words.rs gram
+  en you
+  nl jij/jullie
+  ru ты/вы
+gram.050 gram viewer_words.rs gram
+  en they
+  nl zij
+  ru они
+gram.051 gram viewer_words.rs gram
+  en he, she or it
+  nl hij, zij of het
+  ru он, она или оно
+gram.052 gram viewer_words.rs gram
+  en the dictionary form (to …)
+  nl infinitief (het hele werkwoord)
+  ru начальная форма (инфинитив)
+gram.053 gram viewer_words.rs gram
+  en adverbial participle: having done it
+  nl bijwoordelijk deelwoord: na het gedaan te hebben
+  ru деепричастие совершенного вида (как «сделав»)
+gram.054 gram viewer_words.rs gram
+  en adverbial participle: while doing it
+  nl bijwoordelijk deelwoord: terwijl je het doet
+  ru деепричастие несовершенного вида (как «делая»)
+gram.055 gram viewer_words.rs gram
+  en participle: (that was) done
+  nl deelwoord: (die/dat is) gedaan
+  ru страдательное причастие прошедшего времени (как «сделанный»)
+gram.056 gram viewer_words.rs gram
+  en participle: (that is being) done
+  nl deelwoord: (die/dat wordt) gedaan
+  ru страдательное причастие настоящего времени (как «делаемый»)
+gram.057 gram viewer_words.rs gram
+  en participle: who/which did (was doing)
+  nl deelwoord: die/dat deed
+  ru действительное причастие прошедшего времени (как «делавший»)
+gram.058 gram viewer_words.rs gram
+  en participle: who/which is doing
+  nl deelwoord: die/dat doet
+  ru действительное причастие настоящего времени (как «делающий»)
+gram.059 gram viewer_words.rs gram
+  en a command (to several people, or polite)
+  nl gebiedende wijs (tegen meer mensen, of beleefd)
+  ru повелительное наклонение (вы)
+gram.060 gram viewer_words.rs gram
+  en a command (to one person)
+  nl gebiedende wijs (tegen één persoon)
+  ru повелительное наклонение (ты)
+gram.061 gram viewer_words.rs gram
+  en they (or polite you)
+  nl zij (of beleefd u)
+  ru они (или вежливое «вы»)
+gram.062 gram viewer_words.rs gram
+  en he (or a man: I/you)
+  nl hij (of een man: ik/jij)
+  ru он (или я/ты о мужчине)
+gram.063 gram viewer_words.rs gram
+  en she (or a woman: I/you)
+  nl zij (of een vrouw: ik/jij)
+  ru она (или я/ты о женщине)
+gram.064 gram viewer_words.rs gram
+  en it
+  nl het
+  ru оно
+gram.065 gram viewer_words.rs gram
+  en past tense
+  nl verleden tijd
+  ru прошедшее время
+gram.066 gram viewer_words.rs gram
+  en future
+  nl toekomende tijd
+  ru будущее время
+gram.067 gram viewer_words.rs gram
+  en present tense
+  nl tegenwoordige tijd
+  ru настоящее время
+gram.068 gram viewer_words.rs gram
+  en comparative (more …)
+  nl vergrotende trap (meer …)
+  ru сравнительная степень (более …)
+gram.069 gram viewer_words.rs gram
+  en superlative (the most …)
+  nl overtreffende trap (het meest …)
+  ru превосходная степень (самый …)
+gram.070 gram viewer_words.rs gram
+  en short form (after 'is': он рад)
+  nl korte vorm (na “is”: он рад)
+  ru краткая форма (он рад)
+gram.071 gram viewer_words.rs gram
+  en plural
+  nl meervoud
+  ru множественное число
+gram.072 gram viewer_words.rs gram
+  en singular
+  nl enkelvoud
+  ru единственное число
+gram.073 gram viewer_words.rs gram
+  en masculine singular
+  nl mannelijk enkelvoud
+  ru мужской род, единственное число
+gram.074 gram viewer_words.rs gram
+  en feminine singular
+  nl vrouwelijk enkelvoud
+  ru женский род, единственное число
+gram.075 gram viewer_words.rs gram
+  en neuter singular
+  nl onzijdig enkelvoud
+  ru средний род, единственное число
+gram.076 gram viewer_words.rs gram
+  en masculine or neuter singular
+  nl mannelijk of onzijdig enkelvoud
+  ru мужской или средний род, единственное число
+gram.077 gram viewer_words.rs gram
+  en past participle (has …ed / was …ed)
+  nl voltooid deelwoord (heeft/is ge…)
+  ru причастие прошедшего времени (has …ed / was …ed)
+gram.078 gram viewer_words.rs gram
+  en -ing form
+  nl -ing-vorm
+  ru форма на -ing
+gram.079 gram viewer_words.rs gram
+  en or
+  nl of
+  ru или
+gram.080 gram viewer_words.rs gram
+  en after «{w}»
+  nl na “{w}”
+  ru после «{w}»
+gram.081 gram viewer_words.rs gram
+  en before «{w}»
+  nl vóór “{w}”
+  ru перед «{w}»
+gram.082 gram viewer_words.rs gram
+  en goes with «{w}»
+  nl hoort bij “{w}”
+  ru относится к «{w}»
+gram.083 gram viewer_words.rs gram
+  en agrees with «{w}»
+  nl richt zich naar “{w}”
+  ru согласуется с «{w}»
+gram.084 gram viewer_words.rs gram
+  en completed (perfective)
+  nl afgeronde handeling (voltooid aspect)
+  ru завершенное действие (совершенный вид)
+gram.085 gram viewer_words.rs gram
+  en ongoing (imperfective)
+  nl handeling aan de gang (onvoltooid aspect)
+  ru длящееся действие (несовершенный вид)

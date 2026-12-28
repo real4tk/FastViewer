@@ -1,29 +1,62 @@
-# FastViewer
+# FastViewer 2
 
-A fast photo and video viewer for Windows 10 and 11, laid out like the Windows 11 Photos app.
-Switching between files is instant, videos too. Four looks (Photos, Clean, Liquid Glass, Midnight; dark or light)
-and a choice of which buttons you see.
+A fast photo, video and music viewer for Windows 10 and 11. FastViewer 2.0 is a rewrite in Rust of FastViewer 1.x
+(C#/WPF): one small exe, no installer, files switch instantly.
+
+What it does and how it is built: [FastViewer2/FEATURES.md](FastViewer2/FEATURES.md).
 
 ## Download
 
-Get **FastViewer-x.y.z.zip** from the [latest release](https://github.com/real4tk/FastViewer/releases/latest),
-unzip it, put `FastViewer.exe` in a folder where it can stay, and run it. No install needed.
-Windows may say "Windows protected your PC" the first time because the app isn't signed:
-click **More info** → **Run anyway**. After that FastViewer offers new versions by itself.
+Get **FastViewer-2.0.0.zip** from the [2.0.0 release](https://github.com/real4tk/FastViewer/releases/tag/v2.0.0), unzip it, put
+`FastViewer.exe` in a folder where it can stay, and run it. No install needed. Windows may say "Windows protected your PC" the
+first time because the app isn't signed: click **More info**, then **Run anyway**. FastViewer 1.33 offers the update by itself.
 
-See [How to use FastViewer.txt](How%20to%20use%20FastViewer.txt) and [What's new.txt](What's%20new.txt).
+The source of FastViewer 1.x is in the folder [FastViewer 1.x](FastViewer%201.x/).
 
 ## Building
 
-No SDK needed: `build.cmd` compiles `FastViewer.exe` with the C# compiler that ships with Windows
-(.NET Framework 4.8). The XAML files are embedded as resources and loaded at startup.
+Needs Windows 10 or 11 (x64), Rust (stable, edition 2024) and the Windows 10/11 SDK (its `rc.exe` puts the icon and
+version into the exe; a release build stops without it).
 
-## How it's fast
+```
+cd FastViewer2\app
+cargo build --release
+```
 
-The files before and after the current one are preloaded into hidden players, so "next" only swaps which
-player is visible, and the old picture stays up until the new one is ready (no black flash).
-`FastViewer.exe <file> --selftest 80` presses next quickly and logs how long each switch took.
+The exe is `FastViewer2\app\target\release\FastViewer2.exe`. Released copies are named `FastViewer.exe`.
 
-## License
+`tools\release.ps1` builds a release the way the published ones are made: it remakes "Third-party licences.txt",
+builds, checks the exe (version resource, icon, no builder's user name inside) and makes the zip. It publishes nothing.
 
-[MIT](LICENSE). The Inter font in `fonts/` is by Rasmus Andersson, under the SIL Open Font License ([fonts/Inter-LICENSE.txt](fonts/Inter-LICENSE.txt)).
+## Layout
+
+| Folder | What |
+|---|---|
+| `FastViewer2\app` | the app (window, drawing, viewer, editor, settings) |
+| `FastViewer2-engine\engine` | `fvengine`: Save clip, compatible copy, crop, GIF, saved turns (Media Foundation) |
+| `FastViewer2-captions\captions` | `fvcaptions`: .srt / .vtt, automatic captions, translation, smoother video |
+| `FastViewer2-system\system` | `fvsystem`: updater, default app, error report, credits |
+| `FastViewer2-languages\lang` | `fvlang`: the text catalog (English, Dutch, Russian), plurals, numbers, dates |
+| `FastViewer2-health\health` | `fvhealth`: the health log and stats, kept only on the PC |
+| `FastViewer2-migrate\migrate` | `fvmigrate`: reads and writes FastViewer 1.x's settings files in place |
+| `FastViewer2-practice\practice` | `fvpractice`: word practice: cards, when a word comes back (FSRS-6), the progress file |
+
+The libraries sit beside `FastViewer2` because `app\Cargo.toml` refers to them by relative path.
+
+## Tests
+
+The app has hidden test modes (`--test <name>`, `--test ops --ops-file <script>`): windows are cloaked and sound goes
+nowhere. `tools\make-test-media.ps1` makes the test media from ffmpeg's test patterns (no real photos or videos are
+in this repository). Examples:
+
+```
+.\FastViewer2\tools\make-test-media.ps1
+.\FastViewer2\tests\release\release-tests.ps1
+```
+
+Every fix's test has an `--...-old` switch that brings the old behaviour back; the test must fail with it.
+
+## Licence
+
+FastViewer is MIT licensed ([LICENSE.txt](LICENSE.txt)). The libraries it contains and the add-ons it can download
+are listed with their licences in `FastViewer2\app\res\licences\Third-party licences.txt`.

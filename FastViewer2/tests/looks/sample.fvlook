@@ -1,0 +1,6 @@
+﻿FastViewer look
+name=Sample
+base=Halo
+Dark.Accent=#000000
+Dark.AccentText=#FFFFFF
+roundness=12

@@ -1,0 +1,177 @@
+# The video and song player (viewer_video.rs). The Playback stats panel (Ctrl+Shift+S) is a developer tool:
+# its lines stay English on purpose, only its screen-reader name is translated.
+
+## Small pops and toasts
+video.muted toast viewer_video.rs volume_pop, set_mute
+  en Muted
+  nl Gedempt
+  ru Звук отключен
+video.soundOn toast viewer_video.rs set_mute
+  en Sound on
+  nl Geluid aan
+  ru Звук включен
+video.volume toast viewer_video.rs set_volume
+  en Volume {pct}
+  nl Volume {pct}
+  ru Громкость {pct}
+  note {pct} is fvlang::fmt::percent(), so Russian gets "80 %".
+video.repeatOn toast viewer_video.rs toggle_repeat
+  en Repeat on
+  nl Herhalen aan
+  ru Повтор включен
+video.repeatOff toast viewer_video.rs toggle_repeat
+  en Repeat off
+  nl Herhalen uit
+  ru Повтор отключен
+video.speed toast viewer_video.rs set_speed
+  en Speed {speed}
+  nl Snelheid {speed}
+  ru Скорость {speed}
+video.speedName name viewer_video.rs speed_pop, speed button
+  en Speed
+  nl Snelheid
+  ru Скорость
+video.normalSpeed name viewer_video.rs speed_pop
+  en Back to normal speed
+  nl Terug naar normale snelheid
+  ru Обычная скорость
+video.normalSpeedTip tip viewer_video.rs speed_pop
+  en Back to 1x
+  nl Terug naar 1x
+  ru Вернуть 1x
+video.loopFrom toast viewer_video.rs ab_loop
+  en Loop from {a}
+  nl Herhalen vanaf {a}
+  ru Повтор с {a}
+video.loopAB toast viewer_video.rs ab_loop
+  en Loop {a} - {b}
+  nl Herhalen {a} - {b}
+  ru Повтор {a} – {b}
+video.loopOff toast viewer_video.rs ab_loop
+  en A-B loop off
+  nl A-B-herhaling uit
+  ru Повтор A–B отключен
+video.frameCopied toast viewer_video.rs copy_frame
+  en Frame copied
+  nl Frame gekopieerd
+  ru Кадр скопирован
+video.frameCopyFailed toast viewer_video.rs copy_frame
+  en Couldn't copy the frame
+  nl Kan het frame niet kopiëren
+  ru Не удалось скопировать кадр
+video.noFrameYet toast viewer_video.rs copy_frame
+  en No frame to copy yet
+  nl Nog geen frame om te kopiëren
+  ru Пока нечего копировать
+video.soundGone toast viewer_feel.rs feel_tick
+  en Paused because the sound device was disconnected
+  nl Gepauzeerd: het geluidsapparaat is losgekoppeld
+  ru Пауза: звуковое устройство отключено
+  note Headphones were pulled out or switched off while something played.
+time.showLeft tip viewer_feel.rs time_clicks
+  en Show the time left
+  nl Resterende tijd tonen
+  ru Показать оставшееся время
+  note The tip on the length at the end of the time bar; a click changes it to "-1:23".
+time.showLength tip viewer_feel.rs time_clicks
+  en Show the length
+  nl Lengte tonen
+  ru Показать длительность
+drop.asSubtitles label viewer_feel.rs drop_says
+  en Use as subtitles
+  nl Als ondertiteling gebruiken
+  ru Использовать как субтитры
+  note Shown in the middle of the window while a subtitle file is dragged over a video.
+drop.needsVideo toast viewer_feel.rs dropped_files
+  en Open a video first, then drop its subtitles here
+  nl Open eerst een video en sleep dan de ondertiteling hierheen
+  ru Сначала откройте видео, затем перетащите сюда субтитры
+video.noSound toast viewer_video.rs open_video
+  en This video's sound can't be played
+  nl Kan het geluid van deze video niet afspelen
+  ru Звук этого видео воспроизвести не удается
+video.hold2x toast viewer_video.rs hold_fast
+  en 2x while you hold
+  nl 2x zolang je vasthoudt
+  ru 2x, пока удерживаете
+video.miniOnly toast viewer_video.rs mini_toggle
+  en The mini player is for photos and videos
+  nl De minispeler is voor foto's en video's
+  ru Мини-проигрыватель — только для фото и видео
+video.skipToast toast viewer_video.rs skip
+  en {secs} s  {at} / {length}
+  nl {secs} s  {at} / {length}
+  ru {secs} с  {at} / {length}
+  note {secs} is "+5" or "-5" (with the sign); two spaces before the times, as now.
+video.timeCounter label viewer_video.rs video_update
+  en / {length}
+  nl / {length}
+  ru / {length}
+
+## Resume card
+video.resumed name viewer_video.rs resume_pop
+  en Resumed
+  nl Hervat
+  ru Продолжено
+video.resumedAt label viewer_video.rs resume_pop
+  en Resumed at {time}
+  nl Verder vanaf {time}
+  ru Продолжено с {time}
+video.startOver fixed=84 viewer_video.rs resume_pop
+  en Start over
+  nl Opnieuw
+  ru Сначала
+  note The button is a fixed 108 DIPs wide (84 for the text).
+video.startOverTip tip viewer_video.rs resume_pop
+  en Play from the beginning
+  nl Vanaf het begin afspelen
+  ru Воспроизвести с начала
+video.backSecs name viewer_video.rs skip_btn
+  en Back {n} seconds
+  nl {n} seconden terug
+  ru Назад на {n} с
+video.forwardSecs name viewer_video.rs skip_btn
+  en Forward {n} seconds
+  nl {n} seconden vooruit
+  ru Вперед на {n} с
+  note Seconds are an abbreviation in Russian here, so no plural forms are needed.
+video.play name viewer_video.rs play button
+  en Play
+  nl Afspelen
+  ru Воспроизвести
+video.pause name viewer_video.rs play button
+  en Pause
+  nl Pauzeren
+  ru Пауза
+video.repeat name viewer_video.rs repeat_btn
+  en Repeat
+  nl Herhalen
+  ru Повтор
+
+## Songs
+video.song name viewer_video.rs song_card
+  en Song
+  nl Nummer
+  ru Композиция
+video.cover name viewer_video.rs song_card
+  en Cover
+  nl Albumhoes
+  ru Обложка
+video.noCover name viewer_video.rs song_card
+  en No cover
+  nl Geen albumhoes
+  ru Нет обложки
+
+## Sound track menu (video "..." menu)
+list.and words viewer_video.rs video_menu, system assoc list_words
+  en {a} and {b}
+  nl {a} en {b}
+  ru {a} и {b}
+list.comma words system assoc list_words
+  en {a}, {b}
+  nl {a}, {b}
+  ru {a}, {b}
+video.stats name viewer_video.rs stats
+  en Playback stats
+  nl Afspeelstatistieken
+  ru Статистика воспроизведения
