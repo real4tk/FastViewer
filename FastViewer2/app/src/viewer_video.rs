@@ -91,6 +91,8 @@ pub struct Vid {
     /// pointer is elsewhere (1 Dec 2026, the real screen: the shifts added up, the window wandered off its corner).
     /// Set on entering and when the user moves or resizes the window.
     pub mini_home: Option<(bool, bool, i32, i32)>,
+    /// The window that is exactly the picture (Windows 11): an edge was really dragged, not only the window moved.
+    pub mini_sized: bool,
     /// The neighbours' sound tracks (and loudness, with Even out volume) are learnt then (0.6 s after the last switch).
     pub ahead_due: Option<f64>,
     /// The place is written down then (every half minute while it plays, and after a jump on a paused one: a power cut or a
@@ -2079,6 +2081,31 @@ impl Viewer {
         c.acts.push(Act::Call(Box::new(move |h| crate::window::reshape_mini(h, sq, old, n))));
     }
 
+    /// The window that is exactly the picture (Windows 11), let go or put at `p` (screen pixels): on a screen with
+    /// another scale than it is drawn for it gets that one's size.
+    fn mini_put(&mut self, c: &mut Ctx, p: RECT) {
+        let on = crate::screens::of_rect(&p);
+        let k = crate::screens::drawn(&on) / c.ui.scale;
+        let same = (k - 1.0).abs() <= 0.01;
+        if same && p == mini_box(self.hwnd, None) {
+            return;
+        }
+        let p = if same {
+            p
+        } else {
+            self.vid.mini_long *= k;
+            let (w, h) = (((p.right - p.left) as f32 * k).round() as i32, ((p.bottom - p.top) as f32 * k).round() as i32);
+            let (x, y) = crate::window::keep_inside(((p.left + p.right - w) / 2, (p.top + p.bottom - h) / 2, w, h), on.work);
+            RECT { left: x, top: y, right: x + w, bottom: y + h }
+        };
+        c.acts.push(Act::Shape(Box::new(move |h| {
+            crate::window::placing(|| unsafe {
+                let _ = SetWindowPos(h, None, p.left, p.top, p.right - p.left, p.bottom - p.top, SWP_NOZORDER | SWP_NOACTIVATE);
+            })
+        })));
+        c.acts.push(Act::Rescale);
+    }
+
     /// A new file came on screen in the mini player: its picture shows at once in the shape the window has, and the
     /// window takes the file's shape once switching stops (`MINI_SETTLE` after the last switch). A reshape takes ~7
     /// screen refreshes (`reshape_covered`); done on every switch it made fast switching late (30 Nov 2026, the
@@ -2247,6 +2274,33 @@ impl Viewer {
         });
     }
 
+    /// Tests: an edge (its hit code) dragged by (dx, dy) in ten steps, with the messages of Windows' own sizing loop.
+    pub fn t_size_window(&self, edge: u32, dx: i32, dy: i32) {
+        let hwnd = self.hwnd as isize;
+        std::thread::spawn(move || unsafe {
+            let h = HWND(hwnd as _);
+            // (the press itself would start the real loop, which waits for a real mouse: the square window needs it, so
+            // these steps are for the window that is the picture)
+            SendMessageW(h, WM_ENTERSIZEMOVE, None, None);
+            let mut from = RECT::default();
+            let _ = GetWindowRect(h, &mut from);
+            let (l, r) = (matches!(edge, HTLEFT | HTTOPLEFT | HTBOTTOMLEFT), matches!(edge, HTRIGHT | HTTOPRIGHT | HTBOTTOMRIGHT));
+            let (t, b) = (matches!(edge, HTTOP | HTTOPLEFT | HTTOPRIGHT), matches!(edge, HTBOTTOM | HTBOTTOMLEFT | HTBOTTOMRIGHT));
+            for i in 1..=10 {
+                std::thread::sleep(std::time::Duration::from_millis(16));
+                let (x, y) = (dx * i / 10, dy * i / 10);
+                let mut q = from;
+                if l { q.left += x }
+                if r { q.right += x }
+                if t { q.top += y }
+                if b { q.bottom += y }
+                SendMessageW(h, WM_SIZING, Some(WPARAM((edge - HTLEFT + 1) as usize)), Some(LPARAM(&mut q as *mut _ as isize)));
+                let _ = SetWindowPos(h, None, q.left, q.top, q.right - q.left, q.bottom - q.top, SWP_NOZORDER | SWP_NOACTIVATE);
+            }
+            SendMessageW(h, WM_EXITSIZEMOVE, None, None);
+        });
+    }
+
     /// Mini player: edges resize keeping the shape; it may be small.
     pub(super) fn mini_msg(&mut self, c: &mut Ctx, msg: u32, wp: WPARAM, lp: LPARAM) -> Option<LRESULT> {
         if !self.vid.mini {
@@ -2285,6 +2339,12 @@ impl Viewer {
                     let (x, y) = crate::window::keep_inside((b.left, b.top, w, h), on.work);
                     self.vid.mini_home = None;
                     self.mini_square_again(c, RECT { left: x, top: y, right: x + w, bottom: y + h });
+                } else if util::win11() {
+                    let on = crate::screens::of_rect(&b);
+                    let (w, h) = (b.right - b.left, b.bottom - b.top);
+                    let (x, y) = crate::window::keep_inside((b.left, b.top, w, h), on.work);
+                    self.vid.mini_home = None;
+                    self.mini_put(c, RECT { left: x, top: y, right: x + w, bottom: y + h });
                 }
                 Some(LRESULT(0))
             }
@@ -2316,19 +2376,26 @@ impl Viewer {
                 self.vid.mini_home = None;
                 let (bw, bh) = crate::window::border_size(hwnd);
                 let long = (r.right - r.left - bw).max(r.bottom - r.top - bh) as f32;
-                if long > 1.0 {
+                // (Windows 11, only moved: a panorama's window is longer than the size the user gave it, and the next
+                // file would have come that much bigger)
+                let sized = std::mem::take(&mut self.vid.mini_sized) || !util::win11();
+                if long > 1.0 && sized {
                     self.vid.mini_long = long;
                 }
                 // (sized as the picture alone: the square window around it again)
                 if mini_square() {
                     let b = mini_box(self.hwnd, None);
                     self.mini_square_again(c, b);
+                } else if util::win11() {
+                    let b = mini_box(self.hwnd, None);
+                    self.mini_put(c, b);
                 }
                 None
             }
             // (the square window: its size is the square's, not the picture's)
             WM_SIZING | WM_GETMINMAXINFO if c.ui.view_px.is_some() => None,
             WM_SIZING => {
+                self.vid.mini_sized = true;
                 let r = unsafe { &mut *(lp.0 as *mut RECT) };
                 let a = self.vid.mini_aspect.max(0.1);
                 // the inside keeps the picture's shape (the invisible resize borders come on top)
@@ -2832,8 +2899,10 @@ impl Viewer {
 
 /// The mini player as a square window with the picture drawn in it (window.rs `mini_region`); `--mini-old`: the
 /// window takes each picture's shape as before (Windows' own frame, `--frame-fix 0`, too).
+/// Never on Windows 11: it draws its border, corners and shadow around the whole square, and the empty part took the
+/// clicks (30 Dec 2026, a friend's report on 2.0.0). There the window is exactly the picture, always.
 pub(super) fn mini_square() -> bool {
-    crate::window::frame_fix() && !util::flag("--mini-old")
+    crate::window::frame_fix() && !util::flag("--mini-old") && !util::win11()
 }
 
 /// The picture's box on the screen (screen pixels): `view` in the window (the square window), or the window's inside.

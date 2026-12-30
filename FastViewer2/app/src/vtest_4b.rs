@@ -36,7 +36,7 @@ pub fn pill(c: &Ctx) -> Option<Rect> {
         if !ui.alive(i) || !ui.nodes[i].shown {
             continue;
         }
-        if let Kind::Panel { fill: Fill::Glass, .. } = ui.nodes[i].kind {
+        if let Kind::Panel { fill: Fill::Glass | Fill::GlassBar(_), .. } = ui.nodes[i].kind {
             let r = ui.nodes[i].rect;
             let (cx, cy) = (r.x + r.w / 2.0, r.y + r.h / 2.0);
             if r.w > 40.0 && cy > ui.h * 0.66 && cx > ui.w * 0.33 && cx < ui.w * 0.67 && best.map(|b| r.w > b.w).unwrap_or(true) {

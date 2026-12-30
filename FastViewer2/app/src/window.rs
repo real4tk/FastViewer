@@ -1829,6 +1829,35 @@ fn pull_out(hwnd: HWND, at: POINT) {
     }
 }
 
+thread_local! {
+    static BARE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+/// Windows 11 only: none of Windows' own border and rounded corners (full screen, the mini player), or both again as
+/// for the normal window (`create`). 2.0.0 left them on: a friend saw a border around the mini player's whole
+/// square, and full screen asked for rounded corners too.
+fn bare(hwnd: HWND, on: bool) {
+    if !util::win11() {
+        return;
+    }
+    BARE.with(|b| b.set(on));
+    let corner = if on { DWMWCP_DONOTROUND } else { DWMWCP_ROUND };
+    let border: u32 = if on { 0xFFFF_FFFE } else { 0xFFFF_FFFF }; // DWMWA_COLOR_NONE / DWMWA_COLOR_DEFAULT
+    unsafe {
+        let _ = DwmSetWindowAttribute(hwnd, DWMWA_WINDOW_CORNER_PREFERENCE, &corner as *const _ as _, 4);
+        let _ = DwmSetWindowAttribute(hwnd, DWMWA_BORDER_COLOR, &border as *const _ as _, 4);
+    }
+}
+/// Tests: is Windows 11's border and rounding off, and has the window a region?
+pub fn t_frame(hwnd: HWND) -> (bool, bool) {
+    use windows::Win32::Graphics::Gdi::{CreateRectRgn, DeleteObject, GetWindowRgn, RGN_ERROR};
+    unsafe {
+        let r = CreateRectRgn(0, 0, 0, 0);
+        let has = GetWindowRgn(hwnd, r) != RGN_ERROR;
+        let _ = DeleteObject(r.into());
+        (BARE.with(|b| b.get()), has)
+    }
+}
+
 /// Full screen: the window covers its monitor (no frame); off: back to where it was (maximized or not), on the screen it
 /// is on now. Seen as one step: `Unseen` around it (`run_acts`).
 fn full_screen(hwnd: HWND, on: bool) {
@@ -1845,6 +1874,7 @@ fn full_screen(hwnd: HWND, on: bool) {
             let scr = crate::screens::of_window(hwnd);
             FULL_SAVED.with(|s| s.set(Some((wp, IsZoomed(hwnd).as_bool(), scr))));
             let r = scr.full;
+            bare(hwnd, true);
             SetWindowLongPtrW(hwnd, GWL_STYLE, (WS_POPUP | WS_VISIBLE).0 as isize);
             // (told at once: Windows' own look for a full-screen window comes a moment late, and the taskbar lay over
             // the picture until then)
@@ -1854,6 +1884,7 @@ fn full_screen(hwnd: HWND, on: bool) {
             let now = crate::screens::of_window(hwnd);
             let saved = FULL_SAVED.with(|s| s.take());
             mark_full(hwnd, false);
+            bare(hwnd, false);
             SetWindowLongPtrW(hwnd, GWL_STYLE, (WS_OVERLAPPEDWINDOW | WS_VISIBLE).0 as isize);
             if let Some((mut wp, zoomed, from)) = saved {
                 wp.rcNormalPosition = home_place(&wp.rcNormalPosition, &from, Some(now));
@@ -2537,6 +2568,7 @@ pub fn mini_mode(hwnd: HWND, on: bool, r: Option<RECT>, topmost_after: bool) {
                 MINI_SAVED.with(|s| s.set(Some(wp)));
                 MINI_FROM.with(|s| s.set(Some(crate::screens::of_window(hwnd))));
             }
+            bare(hwnd, true);
             SetWindowLongPtrW(hwnd, GWL_STYLE, (WS_POPUP | WS_THICKFRAME | WS_VISIBLE).0 as isize);
             if let Some(r) = r {
                 let _ = SetWindowPos(hwnd, Some(HWND_TOPMOST), r.left, r.top, r.right - r.left, r.bottom - r.top, SWP_FRAMECHANGED | SWP_NOOWNERZORDER | no_act());
@@ -2548,6 +2580,7 @@ pub fn mini_mode(hwnd: HWND, on: bool, r: Option<RECT>, topmost_after: bool) {
                 }
             }
         } else {
+            bare(hwnd, false);
             SetWindowLongPtrW(hwnd, GWL_STYLE, (WS_OVERLAPPEDWINDOW | WS_VISIBLE).0 as isize);
             let _ = SetWindowPos(hwnd, Some(if topmost_after { HWND_TOPMOST } else { HWND_NOTOPMOST }), 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOOWNERZORDER | no_act());
             if let Some(mut wp) = MINI_SAVED.with(|s| s.take()) {

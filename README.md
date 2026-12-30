@@ -7,7 +7,7 @@ What it does and how it is built: [FastViewer2/FEATURES.md](FastViewer2/FEATURES
 
 ## Download
 
-Get **FastViewer-2.0.0.zip** from the [2.0.0 release](https://github.com/real4tk/FastViewer/releases/tag/v2.0.0), unzip it, put
+Get **FastViewer-2.0.1.zip** from the [2.0.1 release](https://github.com/real4tk/FastViewer/releases/tag/v2.0.1), unzip it, put
 `FastViewer.exe` in a folder where it can stay, and run it. No install needed. Windows may say "Windows protected your PC" the
 first time because the app isn't signed: click **More info**, then **Run anyway**. FastViewer 1.33 offers the update by itself.
 

@@ -1,4 +1,4 @@
-﻿FastViewer 2.0.0 - a fast photo, video and music viewer for Windows 10 and 11
+﻿FastViewer 2.0.1 - a fast photo, video and music viewer for Windows 10 and 11
 ======================================================================
 
 You don't have to install anything: FastViewer.exe is the whole program.

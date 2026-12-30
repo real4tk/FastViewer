@@ -174,6 +174,13 @@ pub fn flag(name: &str) -> bool {
     args().iter().any(|x| x == name)
 }
 
+/// Windows 11 (build 22000 and newer): it draws its own border, corners and shadow around every window with a frame.
+/// `--win-build 22631`: behaves as on that build (tests; Windows 10 itself still draws none of it).
+pub fn win11() -> bool {
+    static A: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *A.get_or_init(|| arg("--win-build").and_then(|v| v.parse().ok()).unwrap_or_else(fvsystem::assoc::windows_build) >= 22000)
+}
+
 pub fn wide(s: &str) -> Vec<u16> {
     s.encode_utf16().collect()
 }

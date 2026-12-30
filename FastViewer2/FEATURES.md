@@ -1,4 +1,4 @@
-# FastViewer 2.0: complete feature list (version 2.0.0)
+# FastViewer 2.0: complete feature list (version 2.0.1)
 
 FastViewer is a fast photo, video and music viewer for Windows 10 and 11. Version 2.0 is a rewrite from the ground up:
 the 1.x line was C# / WPF, 2.0 is Rust with its own window, drawing, player and editor. Its main point is still that
@@ -338,6 +338,10 @@ Public on GitHub: github.com/real4tk/FastViewer (MIT licence).
   Drag to move, drag the edges to resize, double-click or Esc to go back. It
   stays exactly where it is let go. Its place and size are remembered. Settings
   > Videos and songs > Volume button in the mini player adds a speaker.
+  On Windows 10 its window is a square with the picture in it, so a file of another shape changes picture and shape in the same frame. On
+  Windows 11 (build 22000 and newer, `util::win11`) the window is exactly the picture and takes a new shape about 0.2 s after switching stops,
+  because Windows 11 draws its border and shadow around the whole window (2.0.1).
+- No Windows 11 border or rounded corners in full screen and the mini player (window.rs `bare`; 2.0.1). The normal window has both.
 - Slideshow (F5; waits while a menu, a crop or a trim is open): goes full screen, every 2, 4 (default) or 8 seconds (Settings > Viewing > Slideshow speed); videos
   play to their end; Esc stops it. While the window is minimized it waits: no step to the next file (a playing video goes on to its end); back again,
   the same file gets its full time (1.x goes on). A window that is only behind another one goes on.

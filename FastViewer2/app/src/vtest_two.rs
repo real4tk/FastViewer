@@ -45,7 +45,7 @@ pub fn state(v: &Viewer, c: &Ctx) -> String {
     let p = v.t_mini_box(c.ui);
     let t = |r: &RECT| format!("{},{},{},{}", r.left, r.top, r.right - r.left, r.bottom - r.top);
     format!(
-        "scr={} picscr={} wscale={:.2} wdip={:.0}x{:.0} wrect={} pic={} fullfits={} hz={:.0} poster={}x{}",
+        "scr={} picscr={} wscale={:.2} wdip={:.0}x{:.0} wrect={} pic={} fullfits={} hz={:.0} poster={}x{} exact={} bare={} region={} top={}",
         number(&on),
         number(&screens::of_rect(&p)),
         c.ui.scale,
@@ -56,7 +56,11 @@ pub fn state(v: &Viewer, c: &Ctx) -> String {
         r == on.full,
         util::screen_hz(h.0 as isize),
         screens::largest().0,
-        screens::largest().1
+        screens::largest().1,
+        r == p,
+        crate::window::t_frame(h).0,
+        crate::window::t_frame(h).1,
+        unsafe { GetWindowLongPtrW(h, GWL_EXSTYLE) } as u32 & WS_EX_TOPMOST.0 != 0
     )
 }
 
@@ -119,6 +123,12 @@ pub fn op(v: &mut Viewer, c: &mut Ctx, cmd: &str, rest: &[&str]) -> Option<Strin
                 let _ = PostMessageW(Some(HWND(hwnd as _)), WM_DISPLAYCHANGE, WPARAM(32), LPARAM(0));
             }
             cmd.into()
+        }
+        // sizeby <hit code> <dx> <dy>: an edge or corner dragged, as Windows' own sizing loop sends it
+        "sizeby" => {
+            let f = |k: usize| rest.get(k).and_then(|s| s.parse::<i32>().ok()).unwrap_or(0);
+            v.t_size_window(f(0) as u32, f(1), f(2));
+            format!("edge {} by {},{}", f(0), f(1), f(2))
         }
         // minimize, restore: really, as the taskbar does it, without becoming the active window
         "minimize" | "restore" => {

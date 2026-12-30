@@ -1,6 +1,12 @@
 ﻿FastViewer - what's new
 =======================
 
+2.0.1  (December 2026)
+  Fixed on Windows 11: the mini player showed a square frame with an empty part beside the picture, and clicks on that part
+  didn't reach the window behind it. Now the mini player is only the picture.
+  Full screen on Windows 11 no longer asks for Windows' rounded corners and border.
+  On Windows 10 nothing changes.
+
 2.0.0  (December 2026)
   FastViewer 2.0 is rebuilt from the ground up: its own window, drawing, video player and editor. It does what 1.33
   does, apart from the few things listed below, and starts faster (a photo in about 0.46 s instead of 0.74 s on the test PC).
